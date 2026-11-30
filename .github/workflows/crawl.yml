@@ -1,0 +1,39 @@
+name: 自家直播自动更新
+
+on:
+  schedule:
+    # 每天跑 3 次（UTC 时间 1:23 / 9:23 / 17:23，即北京时间 9:23 / 17:23 / 次日 1:23）
+    # 直播源变化比代理节点慢，一天 3 次足够；错开整点高峰用 23 分
+    - cron: "23 1,9,17 * * *"
+  workflow_dispatch: # 允许在 Actions 页面手动点运行
+
+permissions:
+  contents: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行爬虫（纯标准库，无需装依赖）
+        run: python iptv_crawler.py
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add result.m3u result.txt stats.txt
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+          else
+            git commit -m "自动更新直播源 $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
