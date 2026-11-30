@@ -7,8 +7,8 @@
   1. 从公开大聚合直播列表抓取全部频道（m3u / txt 两种格式都认），
      频道名清洗归一（去高清/4K/频道/直播等噪声词、括号内容、分隔符，
      含港澳台英文台名、浙江全套各种叫法的别名对表），只保留自家
-     频道模板里的 84 个台（央视 19 + 卫视 35 + 地方 18 + 浙江全套 8
-     + 港澳台 4），模板外的台一律丢弃
+     频道模板里的 96 个台（央视 19 + 卫视 35 + 地方 18 + 浙江全套 8
+     + 港澳台 4 + 台湾 12），模板外的台一律丢弃
      ——求精不求多。IPv6 地址剔除，只留 IPv4。
   2. 逐个候选实拉测速：先取播放列表，再拉首个分片测短时吞吐；
      超时没响应、拉不到数据（真死）才淘汰；速率只用来排序、不当
@@ -55,6 +55,7 @@ SOURCES = [
     ("iptv-org-cn", "https://iptv-org.github.io/iptv/countries/cn.m3u"),
     ("iptv-org-hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
     ("iptv-org-mo", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
+    ("iptv-org-tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
     ("YanG-1989", "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"),
 ]
 
@@ -84,6 +85,11 @@ TEMPLATE = [
     ]),
     ("🌏港澳台", [
         "凤凰中文", "凤凰资讯", "澳视澳门", "翡翠台",
+    ]),
+    ("🏝️台湾", [
+        "台视", "中视", "华视", "民视", "公视",
+        "TVBS亚洲", "TVBS新闻", "中天新闻", "东森新闻", "东森超视",
+        "三立新闻", "年代新闻",
     ]),
 ]
 
@@ -140,6 +146,16 @@ _ALIASES = {
     "浙江教科影视": "浙江教育科技",
     "浙江教育": "浙江教育科技",
     "浙江民生": "浙江民生休闲",
+    # 台湾台名归一（同一路信号在各源里叫法不一，统一到模板名）
+    "TVBSASIA": "TVBS亚洲",
+    "TVBS新闻台": "TVBS新闻",
+    "台视新闻": "台视",
+    "三立": "三立新闻",
+    "TTV": "台视",
+    "CTV": "中视",
+    "CTS": "华视",
+    "FTV": "民视",
+    "PTS": "公视",
     # 港澳台英文台名（iptv-org 地区列表里的写法）
     "JADE": "翡翠台",
     "PHOENIXCHINESECHANNEL": "凤凰中文",
