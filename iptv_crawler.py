@@ -7,7 +7,7 @@
   1. 从公开大聚合直播列表抓取全部频道（m3u / txt 两种格式都认），
      频道名清洗归一（去高清/4K/频道/直播等噪声词、括号内容、分隔符，
      含港澳台英文台名、浙江全套各种叫法的别名对表），只保留自家
-     频道模板里的 172 个台（央视 19 + 卫视 35 + 地方精选 18 + 浙江
+     频道模板里的 179 个台（央视 19 + 卫视 35 + 地方精选 18 + 浙江
      全套 8 + 港澳台 4 + 台湾 14 + 浙江地方 74），模板外的台一律丢弃
      ——求精不求多。IPv6 地址剔除，只留 IPv4。
   2. 逐个候选实拉测速：先取播放列表，再拉首个分片测短时吞吐；
@@ -33,7 +33,10 @@
 纯 Python 标准库，Actions 开箱可跑，不用装任何依赖。
 速度口径都在下面常量区，要放宽改数字重跑即可。
 """
+import base64
+import gzip
 import ipaddress
+import json
 import os
 import re
 import time
@@ -92,11 +95,13 @@ TEMPLATE = [
         "三立新闻", "年代新闻", "客家电视",
     ]),
     ("🏯浙江地方", [
-        "杭州综合", "杭州明珠", "杭州生活", "杭州影视",
-        "宁波新闻综合", "温州新闻综合", "温州经济科教", "温州都市生活", "温州公共",
+        "杭州综合", "杭州明珠", "杭州生活", "杭州影视", "杭州少儿",
+        "宁波新闻综合", "宁波-2", "宁波-3", "宁波-4",
+        "温州新闻综合", "温州经济科教", "温州都市生活", "温州公共",
         "嘉兴新闻综合", "湖州新闻综合", "湖州公共", "湖州文化娱乐",
         "绍兴新闻综合", "绍兴公共", "绍兴文化影院",
-        "金华新闻综合", "台州新闻综合", "衢州新闻综合", "舟山新闻综合", "丽水新闻综合",
+        "金华新闻综合", "金华教育科技", "金华公共频道", "金华都市农村",
+        "台州新闻综合", "衢州新闻综合", "舟山新闻综合", "丽水新闻综合",
         "余姚综合", "嵊州新闻综合", "诸暨新闻综合", "海宁新闻综合", "桐乡新闻综合",
         "兰溪新闻综合", "永康新闻综合", "东阳影视生活", "建德综合",
         "上虞新闻综合", "上虞文化影视", "萧山综合", "萧山生活",
@@ -132,6 +137,9 @@ BLOCKED_HOSTS = ("264788.xyz", "freetv.fun")
 # - 凤凰中文/资讯这两条是中国移动自家的 IPTV 地址（iptv-org 香港表收录），
 #   只有移动网络里能开，海外与 GitHub 测都是 0。
 # - 澳视澳门这条是澳门广播电视的官方地址，海外测不通，家里待验。
+# - 杭州/宁波/金华这 13 台来自电视直播Pro（锋彩）解密名单：每次运行先自动
+#   拉锋彩最新名单刷新这批台的地址（见 FENGCAI_NAME_MAP 与 refresh_fengcai），
+#   拉不到/解不开/名单里没了才用下面这些快照地址兜底。
 # 家里验死地址：在海外测得通、但在家里电视上播不了的地址，逐条拉黑，
 # 爬虫永不收录（这类地址只有家里能验，机器测不出来）。
 HOME_BLOCKED_URLS = {
@@ -143,7 +151,213 @@ MANUAL_KEEP = [
     ("凤凰中文", "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"),
     ("凤凰资讯", "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"),
     ("澳视澳门", "http://61.244.22.4/ch1/ch1.live/playlist.m3u8"),
+    # 2026-12-01 电视直播Pro 解密名单所得：杭州/宁波是浙江广电 ZTE IPTV 平台
+    # 地址，金华是金华广电官方地址；三家从机房出口都打不开（运营商 CDN 只认
+    # 家庭网络），家里待验。宁波-2/3/4 是平台编号名，看了实况再改真名。
+    ("杭州综合", "http://124.90.44.40:6060/010/2/00000001000000060000000000000782?virtualDomain=010.live_hls.zte.com"),
+    ("杭州明珠", "http://124.90.44.40:6060/010/2/00000001000000060000000000000783?virtualDomain=010.live_hls.zte.com"),
+    ("杭州生活", "http://124.90.44.40:6060/010/2/00000001000000060000000000000784?virtualDomain=010.live_hls.zte.com"),
+    ("杭州影视", "http://124.90.44.40:6060/010/2/00000001000000060000000000000785?virtualDomain=010.live_hls.zte.com"),
+    ("杭州少儿", "http://124.90.44.40:6060/010/2/00000001000000060000000000000786?virtualDomain=010.live_hls.zte.com"),
+    ("宁波新闻综合", "http://124.90.44.40:6060/010/2/01000010000000060000000000002844?virtualDomain=010.live_hls.zte.com"),
+    ("宁波-2", "http://124.90.44.40:6060/010/2/00000001000000060000000000000789?virtualDomain=010.live_hls.zte.com"),
+    ("宁波-3", "http://124.90.44.40:6060/010/2/00000001000000060000000000000790?virtualDomain=010.live_hls.zte.com"),
+    ("宁波-4", "http://124.90.44.40:6060/010/2/00000001000000060000000000000791?virtualDomain=010.live_hls.zte.com"),
+    ("金华新闻综合", "http://live.plus.jinhua.com.cn/xwzh/playlist.m3u8"),
+    ("金华教育科技", "http://live.plus.jinhua.com.cn/jykj/playlist.m3u8"),
+    ("金华公共频道", "http://live.plus.jinhua.com.cn/jjsh/playlist.m3u8"),
+    ("金华公共频道", "http://live.plus.jinhua.com.cn/jjsh/app/live.m3u8"),
+    ("金华都市农村", "http://live2.plus.jinhua.com.cn/dsnc/playlist.m3u8"),
+    ("金华都市农村", "http://live2.plus.jinhua.com.cn/dsnc/sd/live.m3u8"),
 ]  # 整站假源黑名单：域名或其子域名一律不要
+
+# ---------------------------------------------------------------- 锋彩自动跟
+# 杭州/宁波/金华 13 台的地址源头是电视直播Pro（锋彩）的远程名单：名单本身
+# 是 GZIP 明文 JSON（无鉴权，只带 Referer），每条地址是 AES-128-CBC 密文，
+# 钥匙与 IV 写死在 app 里（2026-12-01 拆包还原，详见本地拆解记录）。每次
+# 运行先拉最新名单为这 13 台刷新地址，替代 MANUAL_KEEP 里的快照；任何一
+# 步失败（拉不到、解不开、名单里没这个台、解出的没有普通直链）就该台回
+# 退快照。只解目标台的地址，不解全表，耗时可忽略。
+FENGCAI_LIST_URL = "http://pro.fengcaizb.com/channels/pro.gz"
+FENGCAI_KEY = b"you!je@19rr$20y#"  # 名单地址解密主钥匙（拆包还原）
+FENGCAI_IV = bytes([65, 114, 101, 121, 111, 117, 124, 62, 127, 110, 54, 38, 13, 97, 110, 63])  # 写死 IV（拆包还原，以解密脚本为准）
+FENGCAI_PER_CHANNEL = 3            # 每台最多取几条新鲜直链
+
+# 名字对照：咱们模板名 ← 锋彩名单里的台名
+FENGCAI_NAME_MAP = {
+    "杭州综合": "杭州-1综合",
+    "杭州明珠": "杭州-2明珠",
+    "杭州生活": "杭州-3生活",
+    "杭州影视": "杭州-4影视",
+    "杭州少儿": "杭州-5少儿",
+    "宁波新闻综合": "宁波-1",
+    "宁波-2": "宁波-2",
+    "宁波-3": "宁波-3",
+    "宁波-4": "宁波-4",
+    "金华新闻综合": "金华新闻综合",
+    "金华教育科技": "金华教育科技",
+    "金华公共频道": "金华公共频道",
+    "金华都市农村": "金华都市农村",
+}
+
+# ---- 纯 Python AES-128 解密（标准库没有 AES；只做 CBC 解密，够解锋彩地址）
+_AES_SBOX = (
+    0x63, 0x7c, 0x77, 0x7b, 0xf2, 0x6b, 0x6f, 0xc5, 0x30, 0x01, 0x67, 0x2b, 0xfe, 0xd7, 0xab, 0x76,
+    0xca, 0x82, 0xc9, 0x7d, 0xfa, 0x59, 0x47, 0xf0, 0xad, 0xd4, 0xa2, 0xaf, 0x9c, 0xa4, 0x72, 0xc0,
+    0xb7, 0xfd, 0x93, 0x26, 0x36, 0x3f, 0xf7, 0xcc, 0x34, 0xa5, 0xe5, 0xf1, 0x71, 0xd8, 0x31, 0x15,
+    0x04, 0xc7, 0x23, 0xc3, 0x18, 0x96, 0x05, 0x9a, 0x07, 0x12, 0x80, 0xe2, 0xeb, 0x27, 0xb2, 0x75,
+    0x09, 0x83, 0x2c, 0x1a, 0x1b, 0x6e, 0x5a, 0xa0, 0x52, 0x3b, 0xd6, 0xb3, 0x29, 0xe3, 0x2f, 0x84,
+    0x53, 0xd1, 0x00, 0xed, 0x20, 0xfc, 0xb1, 0x5b, 0x6a, 0xcb, 0xbe, 0x39, 0x4a, 0x4c, 0x58, 0xcf,
+    0xd0, 0xef, 0xaa, 0xfb, 0x43, 0x4d, 0x33, 0x85, 0x45, 0xf9, 0x02, 0x7f, 0x50, 0x3c, 0x9f, 0xa8,
+    0x51, 0xa3, 0x40, 0x8f, 0x92, 0x9d, 0x38, 0xf5, 0xbc, 0xb6, 0xda, 0x21, 0x10, 0xff, 0xf3, 0xd2,
+    0xcd, 0x0c, 0x13, 0xec, 0x5f, 0x97, 0x44, 0x17, 0xc4, 0xa7, 0x7e, 0x3d, 0x64, 0x5d, 0x19, 0x73,
+    0x60, 0x81, 0x4f, 0xdc, 0x22, 0x2a, 0x90, 0x88, 0x46, 0xee, 0xb8, 0x14, 0xde, 0x5e, 0x0b, 0xdb,
+    0xe0, 0x32, 0x3a, 0x0a, 0x49, 0x06, 0x24, 0x5c, 0xc2, 0xd3, 0xac, 0x62, 0x91, 0x95, 0xe4, 0x79,
+    0xe7, 0xc8, 0x37, 0x6d, 0x8d, 0xd5, 0x4e, 0xa9, 0x6c, 0x56, 0xf4, 0xea, 0x65, 0x7a, 0xae, 0x08,
+    0xba, 0x78, 0x25, 0x2e, 0x1c, 0xa6, 0xb4, 0xc6, 0xe8, 0xdd, 0x74, 0x1f, 0x4b, 0xbd, 0x8b, 0x8a,
+    0x70, 0x3e, 0xb5, 0x66, 0x48, 0x03, 0xf6, 0x0e, 0x61, 0x35, 0x57, 0xb9, 0x86, 0xc1, 0x1d, 0x9e,
+    0xe1, 0xf8, 0x98, 0x11, 0x69, 0xd9, 0x8e, 0x94, 0x9b, 0x1e, 0x87, 0xe9, 0xce, 0x55, 0x28, 0xdf,
+    0x8c, 0xa1, 0x89, 0x0d, 0xbf, 0xe6, 0x42, 0x68, 0x41, 0x99, 0x2d, 0x0f, 0xb0, 0x54, 0xbb, 0x16,
+)
+_AES_INV_SBOX = [0] * 256
+for _i, _v in enumerate(_AES_SBOX):
+    _AES_INV_SBOX[_v] = _i
+
+
+def _aes_gmul(a, b):
+    """GF(2^8) 乘法（AES 多项式）。"""
+    p = 0
+    for _ in range(8):
+        if b & 1:
+            p ^= a
+        hi = a & 0x80
+        a = (a << 1) & 0xFF
+        if hi:
+            a ^= 0x1B
+        b >>= 1
+    return p
+
+
+def _aes128_expand_key(key):
+    """AES-128 密钥扩展 → 176 字节轮密钥。"""
+    w = list(key)
+    rcon = 1
+    while len(w) < 176:
+        t = w[-4:]
+        if len(w) % 16 == 0:
+            t = [_AES_SBOX[t[1]] ^ rcon, _AES_SBOX[t[2]],
+                 _AES_SBOX[t[3]], _AES_SBOX[t[0]]]
+            rcon = _aes_gmul(rcon, 2)
+        for x in t:
+            w.append(w[-16] ^ x)
+    return w
+
+
+def _aes128_decrypt_block(rk, block):
+    """单块解密。状态按列存储：s[4*c + r] = 第 c 列第 r 行。"""
+    s = [b ^ rk[160 + i] for i, b in enumerate(block)]  # 第 10 轮密钥
+    for rnd in range(9, 0, -1):
+        tmp = [0] * 16  # InvShiftRows：第 r 行右移 r 位
+        for c in range(4):
+            for r in range(4):
+                tmp[4 * c + r] = s[4 * ((c - r) % 4) + r]
+        s = [_AES_INV_SBOX[b] for b in tmp]  # InvSubBytes
+        base = 16 * rnd  # AddRoundKey
+        s = [b ^ rk[base + i] for i, b in enumerate(s)]
+        tmp = [0] * 16  # InvMixColumns
+        for c in range(4):
+            a0, a1, a2, a3 = s[4 * c:4 * c + 4]
+            tmp[4 * c + 0] = (_aes_gmul(a0, 14) ^ _aes_gmul(a1, 11)
+                              ^ _aes_gmul(a2, 13) ^ _aes_gmul(a3, 9))
+            tmp[4 * c + 1] = (_aes_gmul(a0, 9) ^ _aes_gmul(a1, 14)
+                              ^ _aes_gmul(a2, 11) ^ _aes_gmul(a3, 13))
+            tmp[4 * c + 2] = (_aes_gmul(a0, 13) ^ _aes_gmul(a1, 9)
+                              ^ _aes_gmul(a2, 14) ^ _aes_gmul(a3, 11))
+            tmp[4 * c + 3] = (_aes_gmul(a0, 11) ^ _aes_gmul(a1, 13)
+                              ^ _aes_gmul(a2, 9) ^ _aes_gmul(a3, 14))
+        s = tmp
+    tmp = [0] * 16  # 末轮：InvShiftRows + InvSubBytes + AddRoundKey(0)
+    for c in range(4):
+        for r in range(4):
+            tmp[4 * c + r] = s[4 * ((c - r) % 4) + r]
+    s = [_AES_INV_SBOX[b] for b in tmp]
+    return bytes(b ^ rk[i] for i, b in enumerate(s))
+
+
+def _aes128_cbc_decrypt(key, iv, data):
+    rk = _aes128_expand_key(key)
+    out = bytearray()
+    prev = iv
+    for off in range(0, len(data), 16):
+        blk = data[off:off + 16]
+        dec = _aes128_decrypt_block(rk, blk)
+        out.extend(d ^ p for d, p in zip(dec, prev))
+        prev = blk
+    return bytes(out)
+
+
+def _fengcai_decrypt_url(enc):
+    """单条锋彩地址解密：Base64 → AES-128-CBC → 去 PKCS7 填充；失败返回 None。"""
+    try:
+        ct = base64.b64decode(enc)
+        if not ct or len(ct) % 16:
+            return None
+        pt = _aes128_cbc_decrypt(FENGCAI_KEY, FENGCAI_IV, ct)
+        pad = pt[-1]
+        if 1 <= pad <= 16:
+            pt = pt[:-pad]
+        return pt.decode("utf-8", "replace")
+    except Exception:
+        return None
+
+
+def refresh_fengcai():
+    """拉锋彩最新名单，为 FENGCAI_NAME_MAP 的 13 台取新鲜普通直链。
+
+    返回 (fresh, note)：fresh = {模板名: [url...]}，只含拿到新鲜地址的台；
+    note 是给 stats.txt 的一行战报。任何异常都吞在这里：fresh 为空即
+    13 台全用快照，绝不让整轮运行失败。只取普通 http(s) 直链：剥掉 app
+    内部的 $ 后缀标记，跳过私有协议编号、rtmp/rtsp 与 sys_ 会话包装。
+    """
+    total = len(FENGCAI_NAME_MAP)
+    try:
+        req = urllib.request.Request(
+            FENGCAI_LIST_URL,
+            headers={"Referer": "http://pro.fengcaizb.com",
+                     "User-Agent": "okhttp/3.12.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            blob = r.read()
+        doc = json.loads(gzip.decompress(blob).decode("utf-8"))
+        by_title = {}
+        for ch in doc.get("data") or []:
+            title = (ch.get("title") or "").strip()
+            if title:
+                by_title.setdefault(title, []).extend(ch.get("urls") or [])
+        fresh = {}
+        for our_name, fc_name in FENGCAI_NAME_MAP.items():
+            urls, seen = [], set()
+            for enc in by_title.get(fc_name, []):
+                u = _fengcai_decrypt_url(enc)
+                if not u:
+                    continue
+                u = u.split("$", 1)[0].strip()
+                low = u.lower()
+                if low.startswith("sys_"):
+                    continue
+                if not (low.startswith("http://") or low.startswith("https://")):
+                    continue
+                if u not in seen:
+                    seen.add(u)
+                    urls.append(u)
+                if len(urls) >= FENGCAI_PER_CHANNEL:
+                    break
+            if urls:
+                fresh[our_name] = urls
+        ok = len(fresh)
+        return fresh, f"锋彩自动跟：刷新成功 {ok} 台，未刷新 {total - ok} 台用快照"
+    except Exception as e:
+        return {}, f"锋彩自动跟：失败（{type(e).__name__}: {e}），{total} 台全用快照"
+
 ADVANCE_EXEMPT_HOSTS = ("cztv.com", "cztvcloud.com")  # 推进校验豁免：浙江广电官方云（cztv/中国蓝云），从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
 WORKERS = 24                  # 并发测速线程数（克制，别把源站打挂）
 GLOBAL_DEADLINE = 25 * 60     # 全局软上限（秒）：超时就用已测完的结果出文件，不挂死
@@ -615,9 +829,33 @@ def main():
         )
         print(stat_rows[-1], flush=True)
 
-    # 4.5) 手工保留地址：不经实测直接并入（去重），以电视实测为准
-    manual_total = 0
+    # 4.4) 锋彩自动跟：杭州/宁波/金华 13 台先拉锋彩最新名单刷新地址。
+    #      refresh_fengcai 内部吞掉一切异常且自带 15 秒超时，拉不到就返回
+    #      空 dict，下一步自动回退快照；已超全局时限则直接跳过，不添乱。
+    if time.monotonic() - t_start > GLOBAL_DEADLINE:
+        fengcai_fresh = {}
+        fengcai_note = f"锋彩自动跟：已超全局时限，跳过刷新，未刷新 {len(FENGCAI_NAME_MAP)} 台用快照"
+    else:
+        fengcai_fresh, fengcai_note = refresh_fengcai()
+    print(fengcai_note, flush=True)
+
+    # 4.5) 手工保留地址：不经实测直接并入（去重），以电视实测为准。
+    #      锋彩 13 台：拿到新鲜地址的台用新鲜地址替代该台全部快照条目，
+    #      没拿到的台快照原样保留；凤凰/澳视等其余手工保留不受影响。
+    effective_manual = []
+    fresh_emitted = set()
     for nm, u in MANUAL_KEEP:
+        if nm in fengcai_fresh:
+            if nm not in fresh_emitted:
+                fresh_emitted.add(nm)
+                effective_manual.extend((nm, fu) for fu in fengcai_fresh[nm])
+            continue
+        effective_manual.append((nm, u))
+    for nm, fus in fengcai_fresh.items():
+        if nm not in fresh_emitted:  # 防呆：快照里没条目的台，新鲜地址也并入
+            effective_manual.extend((nm, fu) for fu in fus)
+    manual_total = 0
+    for nm, u in effective_manual:
         have = {x[0] for x in kept.get(nm, [])}
         if u not in have:
             kept.setdefault(nm, []).append((u, 0.0, 0.0))
@@ -625,6 +863,7 @@ def main():
             total_kept += 1
     if manual_total:
         stat_rows.append(f"手工保留地址 {manual_total} 条（不经海外实测，以电视实测为准）")
+    stat_rows.append(fengcai_note)
 
     # 5) 输出
     os.makedirs(OUTDIR, exist_ok=True)
