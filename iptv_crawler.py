@@ -132,6 +132,13 @@ BLOCKED_HOSTS = ("264788.xyz", "freetv.fun")
 # - 凤凰中文/资讯这两条是中国移动自家的 IPTV 地址（iptv-org 香港表收录），
 #   只有移动网络里能开，海外与 GitHub 测都是 0。
 # - 澳视澳门这条是澳门广播电视的官方地址，海外测不通，家里待验。
+# 家里验死地址：在海外测得通、但在家里电视上播不了的地址，逐条拉黑，
+# 爬虫永不收录（这类地址只有家里能验，机器测不出来）。
+HOME_BLOCKED_URLS = {
+    # 客家电视（wcetv）：2026-12-01 海外实测 0.55 MiB/s，家里电视播不了
+    "https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8",
+}
+
 MANUAL_KEEP = [
     ("凤凰中文", "http://223.110.245.139/ott.js.chinamobile.com/PLTV/3/224/3221226922/index.m3u8"),
     ("凤凰资讯", "http://223.110.245.167/ott.js.chinamobile.com/PLTV/3/224/3221226923/index.m3u8"),
@@ -287,6 +294,8 @@ def _is_ip(host):
 
 def usable_url(url):
     """只留 http(s) 的地址；主机是 IP 字面量时只收 IPv4（域名不解析、无法预判）。"""
+    if url in HOME_BLOCKED_URLS:
+        return False
     if not url.startswith(("http://", "https://")):
         return False
     host = urllib.parse.urlparse(url).hostname or ""
