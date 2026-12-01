@@ -7,8 +7,8 @@
   1. 从公开大聚合直播列表抓取全部频道（m3u / txt 两种格式都认），
      频道名清洗归一（去高清/4K/频道/直播等噪声词、括号内容、分隔符，
      含港澳台英文台名、浙江全套各种叫法的别名对表），只保留自家
-     频道模板里的 175 个台（央视 19 + 卫视 35 + 地方精选 18 + 浙江
-     全套 8 + 台湾 14 + 浙江地方 81），模板外的台一律丢弃
+     频道模板里的 222 个台（央视 19 + 卫视 35 + 地方精选 38 + 浙江
+     全套 8 + 台湾 41 + 浙江地方 81），模板外的台一律丢弃
      ——求精不求多。IPv6 地址剔除，只留 IPv4。
   2. 逐个候选实拉测速：先取播放列表，再拉首个分片测短时吞吐；
      超时没响应、拉不到数据（真死）才淘汰；速率只用来排序、不当
@@ -75,9 +75,14 @@ TEMPLATE = [
         "福建卫视", "海南卫视", "甘肃卫视", "香港卫视", "大湾区卫视",
     ]),
     ("🏙️地方精选", [
-        "广东珠江", "广东新闻", "广东体育", "广州综合", "深圳都市", "北京新闻",
-        "上海新闻综合", "江苏新闻", "浙江新闻", "山东新闻", "四川新闻", "湖南都市",
-        "湖北综合", "重庆新闻", "天津新闻", "河南新闻", "安徽新闻", "福建新闻综合",
+        "广东珠江", "广东新闻", "广东体育", "广州综合", "广州新闻", "深圳都市",
+        "东莞新闻综合", "北京新闻", "北京财经", "北京生活",
+        "上海新闻综合", "东方影视", "第一财经", "江苏新闻", "浙江新闻", "山东新闻",
+        "四川新闻", "湖南都市", "湖北综合", "重庆新闻", "天津新闻", "河南新闻",
+        "安徽新闻", "福建新闻综合", "南京新闻综合", "苏州新闻综合", "无锡新闻综合",
+        "武汉新闻综合", "西安新闻综合", "哈尔滨新闻综合", "长沙新闻综合",
+        "石家庄新闻综合", "福州新闻综合", "南昌新闻综合", "昆明新闻综合",
+        "南宁新闻综合", "西宁新闻综合", "呼和浩特新闻综合",
     ]),
     ("🏠浙江全套", [
         "浙江经济生活", "浙江钱江都市", "浙江教育科技", "浙江民生休闲",
@@ -86,9 +91,14 @@ TEMPLATE = [
     # 港澳台整组已删（2026-12-01 用户拍板）：凤凰中文/资讯、澳视澳门、翡翠台
     # 在家里电视上全播不了（中转源不稳、官方源锁区），留着只是占名单。
     ("🏝️台湾", [
-        "台视", "台视新闻", "中视", "华视", "民视", "公视",
-        "TVBS亚洲", "TVBS新闻", "中天新闻", "东森新闻", "东森超视",
-        "三立新闻", "年代新闻", "客家电视",
+        "台视", "台视新闻", "中视", "中视新闻", "华视", "华视新闻",
+        "民视", "民视新闻", "民视第一台", "公视", "公视台语", "公视3台",
+        "TVBS亚洲", "TVBS新闻", "TVBS欢乐", "中天新闻", "中天综合", "中天娱乐",
+        "东森新闻", "东森财经新闻", "东森超视", "东森综合", "东森戏剧",
+        "东森电影", "东森洋片", "三立新闻", "三立台湾", "三立都会", "三立戏剧",
+        "年代新闻", "非凡新闻", "寰宇新闻", "纬来体育", "纬来电影",
+        "八大综合", "八大戏剧", "大爱", "大爱二台", "人间卫视",
+        "原住民电视", "客家电视",
     ]),
     ("🏯浙江地方", [
         "杭州综合", "杭州明珠", "杭州生活", "杭州影视", "杭州少儿",
@@ -142,6 +152,46 @@ HOME_BLOCKED_URLS = {
     # 客家电视（wcetv）：2026-12-01 海外实测 0.55 MiB/s，家里电视播不了
     "https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8",
 }
+
+# ---------------------------------------------------------------- 黑名单外置
+# 运行时黑名单 = 上面的内置名单 + 仓库根目录 blocklist.txt 的追加项。
+# 以后拉黑一个站或一条地址，只改 blocklist.txt 那个小文件即可，不用再换
+# 整个脚本。文件格式：一行一条——
+#   host:域名      该域名及其子域名全拦
+#   url:完整地址   只拦这一条
+# 以 # 开头的是注释行。文件不存在时只用内置名单，不报错。
+_RT_BLOCKED_HOSTS = set(BLOCKED_HOSTS)
+_RT_BLOCKED_URLS = set(HOME_BLOCKED_URLS)
+_BLOCKLIST_FILE_COUNT = [0]
+
+
+def _load_blocklist_file():
+    for base in (os.path.dirname(os.path.abspath(__file__)), os.getcwd()):
+        path = os.path.join(base, "blocklist.txt")
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith("#"):
+                        continue
+                    kind, _, val = line.partition(":")
+                    kind, val = kind.strip().lower(), val.strip()
+                    if not val:
+                        continue
+                    if kind == "host":
+                        _RT_BLOCKED_HOSTS.add(val.lower())
+                        _BLOCKLIST_FILE_COUNT[0] += 1
+                    elif kind == "url":
+                        _RT_BLOCKED_URLS.add(val)
+                        _BLOCKLIST_FILE_COUNT[0] += 1
+        except OSError:
+            pass
+        return
+
+
+_load_blocklist_file()
 
 MANUAL_KEEP = []  # 整站假源黑名单：域名或其子域名一律不要
 ADVANCE_EXEMPT_HOSTS = ("cztv.com", "cztvcloud.com")  # 推进校验豁免：浙江广电官方云（cztv/中国蓝云），从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
@@ -197,6 +247,29 @@ _ALIASES = {
     "PTS": "公视",
     "HAKKATV": "客家电视",
     "TTVNEWS": "台视新闻",
+    # 2026-12-01 台湾扩容补的对表（多为 iptv-org 英文名与各源的别称，
+    # 此前这些流名字对不上、采不到：华视新闻/东森财经/三立新闻等）
+    "CTSNEWS": "华视新闻",
+    "EBCNEWS": "东森新闻",
+    "EBCFINANCIALNEWS": "东森财经新闻",
+    "EBCFOREIGNMOVIE": "东森洋片",
+    "SETNEWS": "三立新闻",
+    "TVBSNEWS": "TVBS新闻",
+    "FTVONE": "民视第一台",
+    "DAAI1": "大爱",
+    "DAAI2": "大爱二台",
+    "INDIGENOUSTV": "原住民电视",
+    "TAIWANINDIGENOUSTV": "原住民电视",
+    "PTS3": "公视3台",
+    "CTIVARIETY": "中天综合",
+    "BEAUTIFULLIFETV": "人间卫视",
+    "民视新闻台": "民视新闻",
+    "华视新闻台": "华视新闻",
+    "中视新闻台": "中视新闻",
+    "东森财经": "东森财经新闻",
+    "TVBS欢乐台": "TVBS欢乐",
+    "大爱1台": "大爱",
+    "大爱2台": "大爱二台",
     # 港澳台英文台名（iptv-org 地区列表里的写法）
     "JADE": "翡翠台",
     "PHOENIXCHINESECHANNEL": "凤凰中文",
@@ -294,14 +367,14 @@ def _is_ip(host):
 
 def usable_url(url):
     """只留 http(s) 的地址；主机是 IP 字面量时只收 IPv4（域名不解析、无法预判）。"""
-    if url in HOME_BLOCKED_URLS:
+    if url in _RT_BLOCKED_URLS:
         return False
     if not url.startswith(("http://", "https://")):
         return False
     host = urllib.parse.urlparse(url).hostname or ""
     if ":" in host:
         return False
-    if any(host == b or host.endswith("." + b) for b in BLOCKED_HOSTS):
+    if any(host == b or host.endswith("." + b) for b in _RT_BLOCKED_HOSTS):
         return False
     if _is_ip(host):
         return ipaddress.ip_address(host).version == 4
@@ -309,11 +382,11 @@ def usable_url(url):
 
 
 # ---------------------------------------------------------------- 测速与校验
-def _fetch_playlist(url):
+def _fetch_playlist(url, timeout=TIMEOUT):
     """拉一个播放列表回来（最多 512KB）；不是列表返回 None，网络错误抛异常。
     返回 (文本, 跳转后的最终地址)——相对分片要按最终地址拼接。"""
     req = urllib.request.Request(_quote_url(url), headers=UA)
-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         body = r.read(512 * 1024)
         ctype = (r.headers.get("Content-Type") or "").lower()
         final_url = r.geturl()
@@ -385,8 +458,9 @@ def _download_bytes(url, cap):
     return bytes(data)
 
 
-def measure(url):
+def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT):
     """实拉一个候选过三道关，返回 (状态, 速率MiB/s, 延迟s)。
+    seg_deadline/min_bytes/timeout 是测速关的口径，台湾慢线复测时放宽用。
 
     状态：ok=三关全过；speed=死/慢（测速淘汰）；fake=假源实锤（假图淘汰）；
     stale=非真直播实锤（列表不推进淘汰）。假源实锤包括：回的是 mp4 文件、
@@ -398,7 +472,7 @@ def measure(url):
     try:
         t0 = time.monotonic()
         req = urllib.request.Request(_quote_url(url), headers=UA)
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             head = r.read(65536)
             ttfb = time.monotonic() - t0
             final_url = r.geturl()
@@ -416,13 +490,13 @@ def measure(url):
                     return "fake", 0.0, ttfb
                 total = len(head)
                 start = time.monotonic()
-                while total < TEST_BYTES_CAP and time.monotonic() - start < SEGMENT_DEADLINE:
+                while total < TEST_BYTES_CAP and time.monotonic() - start < seg_deadline:
                     chunk = r.read(65536)
                     if not chunk:
                         break
                     total += len(chunk)
                 elapsed = time.monotonic() - t0
-                if total < 65536:
+                if total < min_bytes:
                     return "speed", 0.0, ttfb
                 sp = total / 1048576.0 / elapsed
                 return ("ok" if sp >= MIN_SPEED else "speed"), sp, ttfb
@@ -441,7 +515,7 @@ def measure(url):
         if not segs:
             if not nested:
                 return "speed", 0.0, ttfb
-            got = _fetch_playlist(nested[0])
+            got = _fetch_playlist(nested[0], timeout=timeout)
             if got is None:
                 return "speed", 0.0, ttfb
             text_n, media_url = got
@@ -453,8 +527,8 @@ def measure(url):
 
         # 第一关：测速（拉第一个分片，顺手留前缀给假图校验比对）
         total, elapsed, prefix = _download_timed(
-            segs[0], SEGMENT_DEADLINE, TEST_BYTES_CAP, COMPARE_BYTES)
-        if total < 65536:
+            segs[0], seg_deadline, TEST_BYTES_CAP, COMPARE_BYTES)
+        if total < min_bytes:
             return "speed", 0.0, ttfb
         sp = total / 1048576.0 / elapsed
         if sp < MIN_SPEED:
@@ -581,6 +655,37 @@ def main():
         for fut in futs:
             fut.cancel()
 
+    # 3.5) 台湾组慢线复活：首轮测速淘汰的台湾候选，用 3 倍时限复测一次。
+    # 海外机房到台湾的路径又远又绕，测着慢不等于家里慢（家里是跨境短路径）；
+    # 复测照样过假图/推进两关，只放宽测速时限。复活的线速率低、排序垫底，
+    # 只当备选；家里到底能不能看，以电视实测为准。
+    tw_jobs = []
+    for group, nm in template:
+        if "台湾" not in group:
+            continue
+        for u in per_channel[nm]:
+            if u not in results and u not in rejects:
+                tw_jobs.append(u)
+    tw_jobs = list(dict.fromkeys(tw_jobs))
+    rescued = 0
+    if tw_jobs:
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            futs = {ex.submit(measure, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
+            try:
+                for fut in as_completed(futs, timeout=300):
+                    status, sp, la = fut.result()
+                    u = futs[fut]
+                    if status == "ok":
+                        results[u] = (sp, la)
+                        rescued += 1
+                    elif status in ("fake", "stale"):
+                        rejects[u] = status
+            except TimeoutError:
+                print("台湾慢线复测超时，用已完成的结果", flush=True)
+            for fut in futs:
+                fut.cancel()
+        print(f"台湾慢线复活 {rescued} 条", flush=True)
+
     # 4) 每台按 速率→延迟 排序，留最快的 KEEP 条；淘汰按原因分开计数
     kept = {}         # 台名 → [(url, speed, latency)...]
     stat_rows = []
@@ -656,6 +761,8 @@ def main():
         *src_stats,
         "",
         f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {total_speed}，假图 {total_fake}，列表不推进 {total_stale}",
+        f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
+        f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
         "",
         "== 每台明细 ==",
         *stat_rows,
