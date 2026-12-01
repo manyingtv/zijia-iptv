@@ -124,8 +124,8 @@ COMPARE_BYTES = 512 * 1024    # 假图校验：比对两个分片的前这么多
 MIN_COMPARE = 64 * 1024       # 至少比对这么多字节全等，才算假图实锤
 ADVANCE_WAIT = 8              # 列表推进校验：两次拉列表的最小间隔（秒）
 FILE_STREAM_MAX = 512 * 1024 * 1024  # 直连带这么大的文件长度 = 录播文件冒充直播
-BLOCKED_HOSTS = ("264788.xyz",)  # 整站假源黑名单：域名或其子域名一律不要
-ADVANCE_EXEMPT_HOSTS = ("cztv.com",)  # 推进校验豁免：浙江台官方 CDN，从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
+BLOCKED_HOSTS = ("264788.xyz", "freetv.fun")  # 整站假源黑名单：域名或其子域名一律不要
+ADVANCE_EXEMPT_HOSTS = ("cztv.com", "cztvcloud.com")  # 推进校验豁免：浙江广电官方云（cztv/中国蓝云），从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
 WORKERS = 24                  # 并发测速线程数（克制，别把源站打挂）
 GLOBAL_DEADLINE = 25 * 60     # 全局软上限（秒）：超时就用已测完的结果出文件，不挂死
 OUTDIR = os.environ.get("ZIJIA_IPTV_OUTDIR", ".")
@@ -463,7 +463,20 @@ def measure(url):
             if seq2 == seq1 and segs2 == segs:
                 mhost = urllib.parse.urlparse(media_url).hostname or ""
                 if any(mhost == h or mhost.endswith("." + h) for h in ADVANCE_EXEMPT_HOSTS):
-                    pass  # 豁免名单：列表冻结是海外视角的假象，不判假
+                    # 豁免名单：列表冻结是海外视角的假象，但必须拿替代证据——
+                    # 尾片真能下载且与首片内容不同，证明窗口两头都是真画面；
+                    # 拿不出证据照判 stale，垃圾不放行。
+                    tail = [s for s in segs[1:] if s != segs[0]]
+                    proven = False
+                    if tail:
+                        try:
+                            data_t = _download_bytes(tail[-1], COMPARE_BYTES)
+                            n_t = min(len(prefix), len(data_t))
+                            proven = n_t >= MIN_COMPARE and prefix[:n_t] != data_t[:n_t]
+                        except Exception:
+                            proven = False
+                    if not proven:
+                        return "stale", sp, ttfb
                 else:
                     return "stale", sp, ttfb
         return "ok", sp, ttfb
