@@ -51,7 +51,6 @@ SOURCES = [
     # 排后面轮不上测；精品源放前面优先测，好坏仍由三道关筛。
     ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
     ("CHINA-IPTV", "https://raw.githubusercontent.com/xisohi/CHINA-IPTV/main/TV/live.txt"),  # 精品源 +93
-    ("frankwuzp", "https://raw.githubusercontent.com/frankwuzp/iptv-cn/main/tv-ipv4-2202.m3u"),  # 精品源 +23
     ("RyuKyou", "https://raw.githubusercontent.com/RyuKyou/personal-iptv-config/main/lives/chinese.m3u"),  # 精品源 +5
     ("Guovin", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),  # 主力（供货最多）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
