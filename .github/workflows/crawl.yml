@@ -8,13 +8,13 @@ on:
   workflow_dispatch: # 允许在 Actions 页面手动点运行，可选跑法
     inputs:
       mode:
-        description: "跑法：auto=早班全量、午晚增量（默认）；full=强制全量；incremental=强制增量"
+        description: "跑法（默认自动：早上全量、中午晚上增量）"
         type: choice
         options:
-          - auto
-          - full
-          - incremental
-        default: auto
+          - 自动
+          - 全量
+          - 增量
+        default: 自动
         required: true
 
 permissions:
@@ -35,7 +35,7 @@ jobs:
 
       - name: 运行爬虫（纯标准库，无需装依赖）
         env:
-          ZIJIA_IPTV_MODE: ${{ inputs.mode || 'auto' }}
+          ZIJIA_IPTV_MODE: ${{ inputs.mode == '全量' && 'full' || inputs.mode == '增量' && 'incremental' || 'auto' }}
         run: python iptv_crawler.py
 
       - name: 提交更新
