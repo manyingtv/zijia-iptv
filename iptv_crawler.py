@@ -765,11 +765,8 @@ def _main_incremental(template, index, prev, t_start):
             carried_jobs.setdefault(u, []).append(nm)
     results, rejects = run_tests(carried_jobs)
     rescued = tw_rescue(prev, results, rejects)
-    c_pass = sum(1 for u in carried_jobs if u in results)
-    c_fake = sum(1 for u in carried_jobs if rejects.get(u) == "fake")
-    c_stale = sum(1 for u in carried_jobs if rejects.get(u) == "stale")
-    n_speed = len(carried_jobs) - c_pass - c_fake - c_stale
-    n_fake, n_stale = c_fake, c_stale
+    p1_pass = sum(1 for u in carried_jobs if u in results)
+    n_speed_new = n_fake_new = n_stale_new = 0
     kept = {}
     for group, nm in template:
         good = []
@@ -779,7 +776,7 @@ def _main_incremental(template, index, prev, t_start):
                 good.append((u, sp, la))
         good.sort(key=lambda x: (-x[1], x[2]))
         kept[nm] = good[:KEEP_PER_CHANNEL]
-    print(f"复检完成：{len(carried_jobs)} 条里通过 {c_pass} 条", flush=True)
+    print(f"复检完成：{len(carried_jobs)} 条里通过 {p1_pass} 条", flush=True)
 
     # 2) 缺台补新：只为不够 3 条的台抓源找线
     needy = [nm for _, nm in template if len(kept.get(nm, [])) < KEEP_PER_CHANNEL]
@@ -827,15 +824,44 @@ def _main_incremental(template, index, prev, t_start):
                     sp, la = results2[u]
                     good.append((u, sp, la))
                 elif rejects2.get(u) == "fake":
-                    n_fake += 1
+                    n_fake_new += 1
                 elif rejects2.get(u) == "stale":
-                    n_stale += 1
+                    n_stale_new += 1
                 else:
-                    n_speed += 1
+                    n_speed_new += 1
             good.sort(key=lambda x: (-x[1], x[2]))
             kept[nm] = good[:KEEP_PER_CHANNEL]
     else:
         src_stats.append("没有缺台，本轮未抓源")
+
+    # 2.5) 首轮复检没过的老线再测一次：中间隔了补新的几分钟，赶上网络抖动的
+    # 冤杀多半能救回；假图/列表不推进是已实锤的假源，不给第二次机会。
+    kept_urls = {x[0] for v in kept.values() for x in v}
+    retest = [u for u in carried_jobs
+              if u not in results and u not in rejects and u not in kept_urls]
+    rescued_carry = 0
+    if retest:
+        results3, rejects3 = run_tests(retest)
+        prev_retest = {nm: [u for u in urls if u in retest] for nm, urls in prev.items()}
+        tw_rescue(prev_retest, results3, rejects3)
+        rescued_carry = sum(1 for u in retest if u in results3)
+        results.update(results3)
+        rejects.update(rejects3)
+        for group, nm in template:
+            have = {x[0] for x in kept.get(nm, [])}
+            add = [(u, results[u][0], results[u][1]) for u in prev.get(nm, [])
+                   if u in results3 and u not in have]
+            if add:
+                good = list(kept.get(nm, [])) + add
+                good.sort(key=lambda x: (-x[1], x[2]))
+                kept[nm] = good[:KEEP_PER_CHANNEL]
+        print(f"老线复测 {len(retest)} 条，救回 {rescued_carry} 条", flush=True)
+    c_pass = sum(1 for u in carried_jobs if u in results)
+    c_fake = sum(1 for u in carried_jobs if rejects.get(u) == "fake")
+    c_stale = sum(1 for u in carried_jobs if rejects.get(u) == "stale")
+    n_speed = (len(carried_jobs) - c_pass - c_fake - c_stale) + n_speed_new
+    n_fake = c_fake + n_fake_new
+    n_stale = c_stale + n_stale_new
 
     # 3) 手工保留地址并入（与全量同规则）
     stat_rows = []
@@ -876,7 +902,7 @@ def _main_incremental(template, index, prev, t_start):
     stats = [
         "自家直播爬虫运行统计",
         f"运行时间: {elapsed:.0f} 秒",
-        f"运行模式: 增量（上一版 {len(carried_jobs)} 条线复检，通过 {c_pass} 条；补新实测 {new_tested} 条）",
+        f"运行模式: 增量（上一版 {len(carried_jobs)} 条线复检，通过 {c_pass} 条（其中复测救回 {rescued_carry} 条）；补新实测 {new_tested} 条）",
         f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
         f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图与列表推进校验 开",
         "",
@@ -1007,6 +1033,41 @@ def main():
                 fut.cancel()
         print(f"台湾慢线复活 {rescued} 条", flush=True)
 
+    # 3.8) 全量保底：上一版有的台这轮首测全军覆没的，把它上一版的老线再测一次
+    # （第二次机会，中间隔了十几分钟，躲开一时的网络抖动），活着的并入待选。
+    # 免得全量洗牌把增量攒下的台一轮冲掉；假图/不推进已实锤的不复测。
+    floor_tested = 0
+    if prev_lines:
+        floor_jobs = {}
+        for group, nm in template:
+            if any(u in results for u in per_channel[nm]):
+                continue
+            for u in prev_lines.get(nm, []):
+                if u not in results and u not in rejects:
+                    floor_jobs.setdefault(u, []).append(nm)
+        if floor_jobs:
+            floor_tested = len(floor_jobs)
+            with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+                futs = {ex.submit(measure, u): u for u in floor_jobs}
+                try:
+                    for fut in as_completed(futs, timeout=GLOBAL_DEADLINE):
+                        status, sp, la = fut.result()
+                        u = futs[fut]
+                        if status == "ok":
+                            results[u] = (sp, la)
+                        elif status in ("fake", "stale"):
+                            rejects[u] = status
+                except TimeoutError:
+                    print("保底复检超时，用已完成的结果", flush=True)
+                for fut in futs:
+                    fut.cancel()
+            for u, nms in floor_jobs.items():
+                if u in results:
+                    for nm in nms:
+                        if u not in per_channel[nm]:
+                            per_channel[nm].append(u)
+            print(f"全量保底复检 {floor_tested} 条老线", flush=True)
+
     # 4) 每台按 速率→延迟 排序，留最快的 KEEP 条；淘汰按原因分开计数
     kept = {}         # 台名 → [(url, speed, latency)...]
     stat_rows = []
@@ -1086,6 +1147,7 @@ def main():
         f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {total_speed}，假图 {total_fake}，列表不推进 {total_stale}",
         f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
         f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
+        f"全量保底复检：{floor_tested} 条（首轮全军覆没的老台，上一版老线的第二次机会）",
         "",
         "== 每台明细 ==",
         *stat_rows,
