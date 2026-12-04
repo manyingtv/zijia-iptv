@@ -59,7 +59,6 @@ SOURCES = [
     ("YanG-1989", "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"),
     # 2026-12-04 扩源（全部实拉验过，括号内为现行 11 源没有的新候选数）：源只管供货，好坏由三道关筛；
     # 名单里混到的黑名单站地址（freetv.fun 等）由 BLOCKED_HOSTS 进门拦截，进不了候选池。
-    ("fanmingming-v6", "https://live.fanmingming.cn/tv/m3u/ipv6.m3u"),  # +27
     ("aptv", "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"),  # +17
     ("imDazui-5000", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/5000%E4%B8%AA%E7%9B%B4%E6%92%AD%E6%BA%90%E5%85%A8%E9%83%A8%E6%9C%89%E6%95%88.m3u"),  # +43
     ("imDazui-ahyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%AE%89%E5%BE%BD%E7%A7%BB%E5%8A%A8.m3u"),  # +32
