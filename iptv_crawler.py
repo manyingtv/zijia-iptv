@@ -33,6 +33,7 @@
 纯 Python 标准库，Actions 开箱可跑，不用装任何依赖。
 速度口径都在下面常量区，要放宽改数字重跑即可。
 """
+import datetime
 import ipaddress
 import os
 import re
@@ -111,87 +112,56 @@ TEMPLATE = [
         "磐安新闻综合", "磐安文化生活", "南浔综合", "淳安综合", "江山综合", "柯桥新闻综合",
         "舟山公共生活", "舟山群岛旅游", "新昌休闲影视",
     ]),
-    ("📍江苏", [
-        "江苏新闻", "南京新闻综合", "苏州新闻综合", "无锡新闻综合", "南京教科", "溧水新闻",
-        "新沂新闻", "南通新闻", "新沂生活", "苏州文化生活", "苏州社会经济", "靖江新闻",
-        "淮安新闻", "苏州生活资讯", "南京十八", "无锡经济", "句容生活", "无锡娱乐",
-        "无锡生活", "无锡都市资讯", "滨海新闻", "句容新闻", "镇江新闻", "南京少儿",
-        "涟水电视台", "苏州电影娱乐", "镇江二套社会民生", "南京生活", "南通崇川", "宜兴新闻",
-        "宿迁公共", "常州公共", "常州生活", "常州都市", "徐州新闻综合", "连云港公共",
-        "南京娱乐", "南京信息", "张家港新闻", "句容影院", "常熟民生",
+    ("🗺️华东", [
+        "上海新闻综合", "东方影视", "第一财经", "江苏新闻", "南京新闻综合", "苏州新闻综合",
+        "无锡新闻综合", "南京教科", "溧水新闻", "新沂新闻", "南通新闻", "新沂生活",
+        "苏州文化生活", "苏州社会经济", "靖江新闻", "淮安新闻", "苏州生活资讯", "南京十八",
+        "无锡经济", "句容生活", "无锡娱乐", "无锡生活", "无锡都市资讯", "滨海新闻",
+        "句容新闻", "镇江新闻", "南京少儿", "涟水电视台", "苏州电影娱乐", "镇江二套社会民生",
+        "南京生活", "南通崇川", "宜兴新闻", "宿迁公共", "常州公共", "常州生活",
+        "常州都市", "徐州新闻综合", "连云港公共", "南京娱乐", "南京信息", "张家港新闻",
+        "句容影院", "常熟民生", "安徽新闻", "固镇新闻", "亳州农村", "涡阳新闻",
+        "六安新闻", "六安公共", "滁州科教", "铜陵新闻", "宿州新闻", "池州公共",
+        "黄山新闻", "滁州新闻", "滁州公共", "宿州科教", "宿州公共", "池州新闻",
+        "芜湖新闻", "芜湖生活", "芜湖公共", "亳州新闻", "芜湖教育", "淮南新闻",
+        "南昌新闻综合", "新余新闻", "新余公共", "福建新闻综合", "福州新闻综合", "三明新闻",
+        "福州少儿", "福州生活", "漳州新闻", "龙岩公共", "三明公共", "山东新闻",
+        "烟台影视", "德州图文", "烟台公共", "烟台新闻", "烟台经济科技", "菏泽新闻",
+        "菏泽经济生活", "枣庄新闻", "枣庄教育", "枣庄公共", "滨州新闻", "滨州公共电视剧",
     ]),
-    ("📍广东", [
+    ("🗺️华北", [
+        "北京新闻", "北京财经", "北京生活", "天津新闻", "石家庄新闻综合", "邯郸公共",
+        "邯郸科技教育", "邯郸新闻", "滦平新闻", "邯郸科教", "邢台生活", "承德新闻",
+        "衡水公共", "衡水新闻", "邢台综合", "清河经济综艺", "清河新闻", "太谷新闻",
+        "晋中公共", "呼和浩特新闻综合", "乌兰察布新闻", "巴彦淖尔新闻", "鄂尔多斯新闻", "包头新闻",
+        "赤峰新闻",
+    ]),
+    ("🗺️华南", [
         "广东珠江", "广东新闻", "广东体育", "广州综合", "广州新闻", "深圳都市",
         "东莞新闻综合", "广州影视", "阳江公共", "河源公共", "广州法治", "广州竞赛",
-        "珠海生活", "深圳少儿",
-    ]),
-    ("📍安徽", [
-        "安徽新闻", "固镇新闻", "亳州农村", "涡阳新闻", "六安新闻", "六安公共",
-        "滁州科教", "铜陵新闻", "宿州新闻", "池州公共", "黄山新闻", "滁州新闻",
-        "滁州公共", "宿州科教", "宿州公共", "池州新闻", "芜湖新闻", "芜湖生活",
-        "芜湖公共", "亳州新闻", "芜湖教育", "淮南新闻",
-    ]),
-    ("📍四川", [
-        "四川新闻", "泸县新闻", "金川新闻", "汶川新闻", "广安公共", "旺苍新闻",
-        "松潘新闻", "雅安新闻", "广元公共", "乐山新闻", "德阳新闻", "德阳公共",
-        "绵阳科技", "攀枝花新闻", "内江公共", "内江科教", "成都高新电视",
-    ]),
-    ("📍山东", [
-        "山东新闻", "烟台影视", "德州图文", "烟台公共", "烟台新闻", "烟台经济科技",
-        "菏泽新闻", "菏泽经济生活", "枣庄新闻", "枣庄教育", "枣庄公共", "滨州新闻",
-        "滨州公共电视剧",
-    ]),
-    ("📍河北", [
-        "石家庄新闻综合", "邯郸公共", "邯郸科技教育", "邯郸新闻", "滦平新闻", "邯郸科教",
-        "邢台生活", "承德新闻", "衡水公共", "衡水新闻", "邢台综合", "清河经济综艺", "清河新闻",
-    ]),
-    ("📍福建", [
-        "福建新闻综合", "福州新闻综合", "三明新闻", "福州少儿", "福州生活", "漳州新闻",
-        "龙岩公共", "三明公共",
-    ]),
-    ("📍湖北", [
-        "湖北综合", "武汉新闻综合", "荆门新闻", "武汉一台新闻", "十堰新闻", "武汉文体",
-        "武汉经济", "武汉外语",
-    ]),
-    ("📍湖南", [
-        "湖南都市", "长沙新闻综合", "长沙政法", "衡阳新闻", "长沙女性", "湘潭新闻",
-        "湘潭公共",
-    ]),
-    ("📍河南", [
-        "河南新闻", "新乡县电视台", "洛阳科教", "开封新闻", "开封文化旅游", "焦作教育",
-        "焦作公共",
-    ]),
-    ("📍黑龙江", [
-        "哈尔滨新闻综合", "哈尔滨影视", "哈尔滨娱乐", "哈尔滨生活", "七台河新闻", "哈尔滨都市咨询",
-        "七台河民生社教",
-    ]),
-    ("📍吉林", [
-        "辉南新闻", "通化县", "珲春新闻", "舒兰新闻", "白山公共", "延边2",
-        "延边朝鲜语", "白城新闻",
-    ]),
-    ("📍海南", [
+        "珠海生活", "深圳少儿", "南宁新闻综合", "南宁影视娱乐", "南宁都市生活", "南宁公共",
         "海南新闻", "海南少儿", "海南自贸", "海南文旅", "海南公共", "南国都市",
     ]),
-    ("📍新疆", [
-        "兵团八师石河子新闻", "哈密二套", "哈密三套", "伊犁维吾尔", "伊犁哈萨克", "伊犁经济法制",
-        "兵团五师双河新闻",
+    ("🗺️华中", [
+        "河南新闻", "新乡县电视台", "洛阳科教", "开封新闻", "开封文化旅游", "焦作教育",
+        "焦作公共", "湖北综合", "武汉新闻综合", "荆门新闻", "武汉一台新闻", "十堰新闻",
+        "武汉文体", "武汉经济", "武汉外语", "湖南都市", "长沙新闻综合", "长沙政法",
+        "衡阳新闻", "长沙女性", "湘潭新闻", "湘潭公共",
     ]),
-    ("📍内蒙古", [
-        "呼和浩特新闻综合", "乌兰察布新闻", "巴彦淖尔新闻", "鄂尔多斯新闻", "包头新闻", "赤峰新闻",
+    ("🗺️东北", [
+        "朝阳新闻", "辉南新闻", "通化县", "珲春新闻", "舒兰新闻", "白山公共",
+        "延边2", "延边朝鲜语", "白城新闻", "哈尔滨新闻综合", "哈尔滨影视", "哈尔滨娱乐",
+        "哈尔滨生活", "七台河新闻", "哈尔滨都市咨询", "七台河民生社教",
     ]),
-    ("📍广西", [
-        "南宁新闻综合", "南宁影视娱乐", "南宁都市生活", "南宁公共",
+    ("🗺️西南", [
+        "四川新闻", "泸县新闻", "金川新闻", "汶川新闻", "广安公共", "旺苍新闻",
+        "松潘新闻", "雅安新闻", "广元公共", "乐山新闻", "德阳新闻", "德阳公共",
+        "绵阳科技", "攀枝花新闻", "内江公共", "内江科教", "成都高新电视", "重庆新闻",
+        "昆明新闻综合", "文山州公共", "文山州新闻", "黔西南", "黔西南公共",
     ]),
-    ("📍陕西", [
-        "西安新闻综合", "西安都市", "西安商务资讯", "西安丝路",
-    ]),
-    ("🏙️直辖市", [
-        "北京新闻", "北京财经", "北京生活", "上海新闻综合", "东方影视", "第一财经",
-        "天津新闻", "重庆新闻",
-    ]),
-    ("🌏其他地方", [
-        "南昌新闻综合", "新余新闻", "新余公共", "昆明新闻综合", "文山州公共", "文山州新闻",
-        "太谷新闻", "晋中公共", "黔西南", "黔西南公共", "朝阳新闻", "西宁新闻综合",
+    ("🗺️西北", [
+        "西安新闻综合", "西安都市", "西安商务资讯", "西安丝路", "西宁新闻综合", "兵团八师石河子新闻",
+        "哈密二套", "哈密三套", "伊犁维吾尔", "伊犁哈萨克", "伊犁经济法制", "兵团五师双河新闻",
     ]),
     ("🏝️台湾", [
         "台视", "台视新闻", "中视", "中视新闻", "华视", "华视新闻",
@@ -202,8 +172,7 @@ TEMPLATE = [
         "非凡新闻", "寰宇新闻", "纬来体育", "纬来电影", "八大综合", "八大戏剧",
         "大爱", "大爱二台", "人间卫视", "原住民电视", "客家电视",
     ]),
-]
-# ---------------------------------------------------------------- 测速口径
+]# ---------------------------------------------------------------- 测速口径
 TIMEOUT = float(os.environ.get("ZIJIA_IPTV_TIMEOUT", "8"))       # 单步请求超时（秒）：慢源直接淘汰
 MIN_SPEED = float(os.environ.get("ZIJIA_IPTV_MIN_SPEED", "0"))  # 最低速率（MiB/s）：0=不淘汰，只排序（海外测速不可信，见文件头）
 KEEP_PER_CHANNEL = 3          # 每台最终只留最快的几条
@@ -284,6 +253,7 @@ WORKERS = 24                  # 并发测速线程数（克制，别把源站打
 GLOBAL_DEADLINE = 25 * 60     # 全局软上限（秒）：超时就用已测完的结果出文件，不挂死
 OUTDIR = os.environ.get("ZIJIA_IPTV_OUTDIR", ".")
 MAX_CHANNELS = int(os.environ.get("ZIJIA_IPTV_MAX_CHANNELS", "0"))  # >0 时只测前 N 个台（本地冒烟用）
+RUN_MODE = os.environ.get("ZIJIA_IPTV_MODE", "auto").strip().lower()  # 跑法：auto/full/incremental
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) zijia-iptv-crawler"}
 
@@ -678,6 +648,254 @@ def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT
         return "speed", 0.0, 0.0
 
 
+# ---------------------------------------------------------------- 增量跑法
+def _load_previous(index):
+    """读上一版 result.txt，返回 {台名: [url...]}（已过黑名单门、已按模板名对齐）。"""
+    try:
+        with open(os.path.join(OUTDIR, "result.txt"), encoding="utf-8") as f:
+            entries = parse_txt(f.read())
+    except Exception:
+        return {}
+    prev = {}
+    for raw_name, url in entries:
+        hit = index.get(normalize(raw_name))
+        if not hit or not usable_url(url):
+            continue
+        lst = prev.setdefault(hit[1], [])
+        if url not in lst:
+            lst.append(url)
+    return prev
+
+
+def _last_run_utc():
+    """从上一版 stats.txt 读运行时刻(UTC)，读不到返回 None。"""
+    try:
+        with open(os.path.join(OUTDIR, "stats.txt"), encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("运行时刻(UTC):"):
+                    return datetime.datetime.fromisoformat(line.split(":", 1)[1].strip())
+    except Exception:
+        pass
+    return None
+
+
+def _decide_mode(index):
+    """返回 (模式, 上一版保留线)。auto 规则：北京时间 5–11 点全量（早班洗牌）；
+    上一版统计超过 20 小时、读不到时刻或没有上一版成品 → 全量；其余增量。"""
+    prev = _load_previous(index)
+    if RUN_MODE == "full":
+        return "full", prev
+    if RUN_MODE == "incremental":
+        return ("incremental", prev) if prev else ("full", prev)
+    now_utc = datetime.datetime.now(datetime.timezone.utc)
+    bj_hour = (now_utc + datetime.timedelta(hours=8)).hour
+    if 5 <= bj_hour < 11 or not prev:
+        return "full", prev
+    last = _last_run_utc()
+    if last is None or (now_utc - last).total_seconds() > 20 * 3600:
+        return "full", prev
+    return "incremental", prev
+
+
+def _main_incremental(template, index, prev, t_start):
+    """增量跑法：上一版的线先复检，活着的保留；不够 3 条的台再回源池补新线。"""
+    print(f"运行模式: 增量（上一版 {sum(len(v) for v in prev.values())} 条线待复检）", flush=True)
+
+    def pick(urls):
+        first, rest, seen_hosts = [], [], set()
+        for u in urls:
+            h = urllib.parse.urlparse(u).hostname
+            if h not in seen_hosts:
+                seen_hosts.add(h)
+                first.append(u)
+            else:
+                rest.append(u)
+        return (first + rest)[:MAX_CANDIDATES]
+
+    def run_tests(jobs):
+        results, rejects = {}, {}
+        with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+            futs = {ex.submit(measure, u): u for u in jobs}
+            try:
+                for fut in as_completed(futs, timeout=GLOBAL_DEADLINE):
+                    status, sp, la = fut.result()
+                    u = futs[fut]
+                    if status == "ok":
+                        results[u] = (sp, la)
+                    elif status in ("fake", "stale"):
+                        rejects[u] = status
+            except TimeoutError:
+                print(f"达到全局时限 {GLOBAL_DEADLINE}s，未测完的部分跳过", flush=True)
+            for fut in futs:
+                fut.cancel()
+        return results, rejects
+
+    def tw_rescue(per_channel, results, rejects):
+        tw_jobs = []
+        for group, nm in template:
+            if "台湾" not in group:
+                continue
+            for u in per_channel.get(nm, []):
+                if u not in results and u not in rejects:
+                    tw_jobs.append(u)
+        tw_jobs = list(dict.fromkeys(tw_jobs))
+        n = 0
+        if tw_jobs:
+            with ThreadPoolExecutor(max_workers=WORKERS) as ex:
+                futs = {ex.submit(measure, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
+                try:
+                    for fut in as_completed(futs, timeout=300):
+                        status, sp, la = fut.result()
+                        u = futs[fut]
+                        if status == "ok":
+                            results[u] = (sp, la)
+                            n += 1
+                        elif status in ("fake", "stale"):
+                            rejects[u] = status
+                except TimeoutError:
+                    print("台湾慢线复测超时，用已完成的结果", flush=True)
+                for fut in futs:
+                    fut.cancel()
+        return n
+
+    # 1) 复检上一版的线
+    carried_jobs = {}
+    for nm, urls in prev.items():
+        for u in urls:
+            carried_jobs.setdefault(u, []).append(nm)
+    results, rejects = run_tests(carried_jobs)
+    rescued = tw_rescue(prev, results, rejects)
+    c_pass = sum(1 for u in carried_jobs if u in results)
+    c_fake = sum(1 for u in carried_jobs if rejects.get(u) == "fake")
+    c_stale = sum(1 for u in carried_jobs if rejects.get(u) == "stale")
+    n_speed = len(carried_jobs) - c_pass - c_fake - c_stale
+    n_fake, n_stale = c_fake, c_stale
+    kept = {}
+    for group, nm in template:
+        good = []
+        for u in prev.get(nm, []):
+            if u in results:
+                sp, la = results[u]
+                good.append((u, sp, la))
+        good.sort(key=lambda x: (-x[1], x[2]))
+        kept[nm] = good[:KEEP_PER_CHANNEL]
+    print(f"复检完成：{len(carried_jobs)} 条里通过 {c_pass} 条", flush=True)
+
+    # 2) 缺台补新：只为不够 3 条的台抓源找线
+    needy = [nm for _, nm in template if len(kept.get(nm, [])) < KEEP_PER_CHANNEL]
+    src_stats = []
+    total_found = len(carried_jobs)
+    total_tested = len(carried_jobs)
+    new_tested = 0
+    if needy:
+        needy_set = set(needy)
+        candidates = {}
+        for src_name, src_url in SOURCES:
+            try:
+                entries = parse_list(fetch_text(src_url))
+            except Exception as e:
+                src_stats.append(f"{src_name}: 抓取失败 {e}")
+                continue
+            matched = 0
+            for raw_name, url in entries:
+                hit = index.get(normalize(raw_name))
+                if not hit or hit[1] not in needy_set or not usable_url(url):
+                    continue
+                lst = candidates.setdefault(hit[1], [])
+                if url not in lst:
+                    lst.append(url)
+                    matched += 1
+            src_stats.append(f"{src_name}: 列表 {len(entries)} 条，缺台新候选 {matched} 条")
+            print(src_stats[-1], flush=True)
+        jobs = {}
+        per_channel = {}
+        for nm in needy:
+            have = {x[0] for x in kept.get(nm, [])}
+            urls = pick([u for u in candidates.get(nm, []) if u not in have])
+            per_channel[nm] = urls
+            total_found += len(candidates.get(nm, []))
+            for u in urls:
+                jobs.setdefault(u, []).append(nm)
+        results2, rejects2 = run_tests(jobs)
+        rescued += tw_rescue(per_channel, results2, rejects2)
+        new_tested = len(jobs)
+        total_tested += new_tested
+        for nm in needy:
+            good = list(kept.get(nm, []))
+            for u in per_channel[nm]:
+                if u in results2:
+                    sp, la = results2[u]
+                    good.append((u, sp, la))
+                elif rejects2.get(u) == "fake":
+                    n_fake += 1
+                elif rejects2.get(u) == "stale":
+                    n_stale += 1
+                else:
+                    n_speed += 1
+            good.sort(key=lambda x: (-x[1], x[2]))
+            kept[nm] = good[:KEEP_PER_CHANNEL]
+    else:
+        src_stats.append("没有缺台，本轮未抓源")
+
+    # 3) 手工保留地址并入（与全量同规则）
+    stat_rows = []
+    for group, nm in template:
+        stat_rows.append(f"{nm}: 上一版 {len(prev.get(nm, []))} 条 → 现保留 {len(kept.get(nm, []))} 条")
+    total_kept = sum(len(v) for v in kept.values())
+    manual_total = 0
+    for nm, u in MANUAL_KEEP:
+        have = {x[0] for x in kept.get(nm, [])}
+        if u not in have:
+            kept.setdefault(nm, []).append((u, 0.0, 0.0))
+            manual_total += 1
+            total_kept += 1
+    if manual_total:
+        stat_rows.append(f"手工保留地址 {manual_total} 条（不经海外实测，以电视实测为准）")
+
+    # 4) 输出（格式与全量完全一致）
+    os.makedirs(OUTDIR, exist_ok=True)
+    m3u_lines = ["#EXTM3U"]
+    txt_lines = []
+    for group, names in TEMPLATE:
+        block = [(nm, kept.get(nm, [])) for nm in names if kept.get(nm)]
+        if not block:
+            continue
+        txt_lines.append(f"{group},#genre#")
+        for nm, urls in block:
+            for u, _sp, _la in urls:
+                m3u_lines.append(f'#EXTINF:-1 group-title="{group}",{nm}')
+                m3u_lines.append(u)
+                txt_lines.append(f"{nm},{u}")
+        txt_lines.append("")
+    with open(os.path.join(OUTDIR, "result.m3u"), "w", encoding="utf-8") as f:
+        f.write("\n".join(m3u_lines) + "\n")
+    with open(os.path.join(OUTDIR, "result.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(txt_lines))
+
+    elapsed = time.monotonic() - t_start
+    stats = [
+        "自家直播爬虫运行统计",
+        f"运行时间: {elapsed:.0f} 秒",
+        f"运行模式: 增量（上一版 {len(carried_jobs)} 条线复检，通过 {c_pass} 条；补新实测 {new_tested} 条）",
+        f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
+        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图与列表推进校验 开",
+        "",
+        "== 抓取源 ==",
+        *src_stats,
+        "",
+        f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {n_speed}，假图 {n_fake}，列表不推进 {n_stale}",
+        f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
+        f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
+        "",
+        "== 每台明细 ==",
+        *stat_rows,
+    ]
+    with open(os.path.join(OUTDIR, "stats.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(stats) + "\n")
+    print(stats[9], flush=True)
+    print(f"完成（增量），用时 {elapsed:.0f} 秒", flush=True)
+
+
 # ---------------------------------------------------------------- 主流程
 def main():
     t_start = time.monotonic()
@@ -692,6 +910,12 @@ def main():
         keep_norms = {normalize(nm) for _, nm in template[:MAX_CHANNELS]}
         template = [t for t in template if normalize(t[1]) in keep_norms]
         index = {k: v for k, v in index.items() if k in keep_norms}
+
+    # 0) 决定跑法：增量就走增量分支，全量照旧往下走
+    run_mode, prev_lines = _decide_mode(index)
+    if run_mode == "incremental":
+        return _main_incremental(template, index, prev_lines, t_start)
+    print("运行模式: 全量", flush=True)
 
     # 1) 抓取 + 匹配
     candidates = {}   # 台名 → [url...]（保序去重）
@@ -852,6 +1076,8 @@ def main():
     stats = [
         "自家直播爬虫运行统计",
         f"运行时间: {elapsed:.0f} 秒",
+        "运行模式: 全量",
+        f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
         f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图与列表推进校验 开",
         "",
         "== 抓取源 ==",
