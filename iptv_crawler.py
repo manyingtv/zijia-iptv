@@ -52,7 +52,15 @@ SOURCES = [
     ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
     ("CHINA-IPTV", "https://raw.githubusercontent.com/xisohi/CHINA-IPTV/main/TV/live.txt"),  # 精品源 +93
     ("RyuKyou", "https://raw.githubusercontent.com/RyuKyou/personal-iptv-config/main/lives/chinese.m3u"),  # 精品源 +5
+    # 2026-12-04 晚新增精品（用户拍板）：hujingguang 个人维护、15 分钟自动更新，
+    # 量小但独家货真（验时 12 条独家、给 6 个缺台供货、大半是港澳台）；港澳分文件单列便于看供货。
+    ("hujingguang", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"),  # 精品源
+    ("hujingguang-hk", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/HongKong.m3u8"),  # 精品源（香港分文件）
+    ("hujingguang-mo", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Macao.m3u8"),  # 精品源（澳门分文件）
     ("Guovin", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),  # 主力（供货最多）
+    # 2026-12-04 晚新增主力（用户拍板）：yyyr-otz 是 iptv-api 的另一实例、机器聚合非精选，
+    # 不算精品；但池子与 Guovin 不同，验时 534 条独家新货、能补 44 个缺台，当主力扩容用。
+    ("yyyr-otz", "https://raw.githubusercontent.com/yyyr-otz/iptv-api/master/output/result.m3u"),  # 主力（iptv-api 实例）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
     ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
     ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
