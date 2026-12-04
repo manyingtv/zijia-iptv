@@ -46,9 +46,15 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 # 源表全部实拉验过（条数/模板内候选数见交付说明）；给的是别人现成的大列表，
 # 本爬虫只做聚合+校验，不依赖任何一家的配置通道。
 SOURCES = [
-    ("Guovin", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),
-    ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),
-    ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),
+    # 2026-12-04 精品源置顶（用户拍板）：候选池按源表顺序填、每台最多测 20 条，
+    # 排后面轮不上测；精品源放前面优先测，好坏仍由三道关筛。
+    ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
+    ("CHINA-IPTV", "https://raw.githubusercontent.com/xisohi/CHINA-IPTV/main/TV/live.txt"),  # 精品源 +93
+    ("frankwuzp", "https://raw.githubusercontent.com/frankwuzp/iptv-cn/main/tv-ipv4-2202.m3u"),  # 精品源 +23
+    ("RyuKyou", "https://raw.githubusercontent.com/RyuKyou/personal-iptv-config/main/lives/chinese.m3u"),  # 精品源 +5
+    ("Guovin", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),  # 主力（供货最多）
+    ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
+    ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
     ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
     ("vbskycn", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"),
     ("vbskycn-txt", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"),
@@ -65,11 +71,6 @@ SOURCES = [
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
     ("spider-domestic", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/domestic.m3u"),  # +48
-    # 2026-12-04 精品源补充（实拉验过，括号内为当时现行池没有的新候选数）
-    ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # +126
-    ("CHINA-IPTV", "https://raw.githubusercontent.com/xisohi/CHINA-IPTV/main/TV/live.txt"),  # +93
-    ("frankwuzp", "https://raw.githubusercontent.com/frankwuzp/iptv-cn/main/tv-ipv4-2202.m3u"),  # +23
-    ("RyuKyou", "https://raw.githubusercontent.com/RyuKyou/personal-iptv-config/main/lives/chinese.m3u"),  # +5
 ]
 
 # 频道模板：(分组名, [台名...])，顺序就是输出顺序。模板外的台不要。
@@ -141,7 +142,7 @@ TEMPLATE = [
 TIMEOUT = float(os.environ.get("ZIJIA_IPTV_TIMEOUT", "8"))       # 单步请求超时（秒）：慢源直接淘汰
 MIN_SPEED = float(os.environ.get("ZIJIA_IPTV_MIN_SPEED", "0"))  # 最低速率（MiB/s）：0=不淘汰，只排序（海外测速不可信，见文件头）
 KEEP_PER_CHANNEL = 3          # 每台最终只留最快的几条
-MAX_CANDIDATES = int(os.environ.get("ZIJIA_IPTV_MAX_CANDIDATES", "10"))  # 每台最多实测几条候选
+MAX_CANDIDATES = int(os.environ.get("ZIJIA_IPTV_MAX_CANDIDATES", "20"))  # 每台最多实测几条候选（2026-12-04 用户拍板 10→20：源表扩到 21 家后大台候选 20~30 条，测 10 条后面一半轮不上）
 SEGMENT_DEADLINE = 6          # 测一个分片最多花几秒
 TEST_BYTES_CAP = 8 * 1024 * 1024  # 测速最多下载字节数
 COMPARE_BYTES = 512 * 1024    # 假图校验：比对两个分片的前这么多字节
@@ -210,7 +211,7 @@ MANUAL_KEEP = [
     # 湖州传媒官方流（hzcm-live.media.hugd.com 签名地址，有效期至 2042 年）：国内 CDN，
     # GitHub 海外机房测速过不去、每轮被第一关冤杀；2026-12-04 用户家里实测三台第一条全通，免测直入。
     ("湖州新闻综合", "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865"),
-    ("湖州公共民生", "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e"),
+    ("湖州公共", "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e"),
     ("湖州文化娱乐", "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887"),
 ]  # 手工保留：不经海外实测直接并入成品，以用户家里/电视实测为准
 ADVANCE_EXEMPT_HOSTS = ("cztv.com", "cztvcloud.com")  # 推进校验豁免：浙江广电官方云（cztv/中国蓝云），从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
