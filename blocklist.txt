@@ -12,3 +12,15 @@ host:freetv.fun
 host:satellitepull.cnr.cn
 # 客家电视：海外测得通，家里电视播不了
 url:https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8
+# 占位图假流：回的是 NO SIGNAL 死图，列表还是带结束标记的固定文件（2026-12-04 抓帧实证）
+host:epg.pw
+# 广告文件冒充直播：4 分 54 秒的广告片冒充公视（2026-12-04 实证）
+host:catvod.com
+# App 推广片循环冒充频道：中天综合放出来是 App 推广（2026-12-04 实证）
+host:kds666.top
+# 给的是网页、不是流地址，电视打不开
+host:yeslivetv.com
+# 别人家局域网的中转地址，出了他家门就是废地址
+host:192.168.31.112
+# 只有声音没有画面：这条「杭州综合」分片全是音频
+url:http://live.xmcdn.com/live/1845/64.m3u8
