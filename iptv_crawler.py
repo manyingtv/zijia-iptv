@@ -66,6 +66,11 @@ SOURCES = [
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
     ("spider-domestic", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/domestic.m3u"),  # +48
+    # 2026-12-04 精品源补充（实拉验过，括号内为当时现行池没有的新候选数）
+    ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # +126
+    ("CHINA-IPTV", "https://raw.githubusercontent.com/xisohi/CHINA-IPTV/main/TV/live.txt"),  # +93
+    ("frankwuzp", "https://raw.githubusercontent.com/frankwuzp/iptv-cn/main/tv-ipv4-2202.m3u"),  # +23
+    ("RyuKyou", "https://raw.githubusercontent.com/RyuKyou/personal-iptv-config/main/lives/chinese.m3u"),  # +5
 ]
 
 # 频道模板：(分组名, [台名...])，顺序就是输出顺序。模板外的台不要。
