@@ -24,6 +24,8 @@ host:yeslivetv.com
 host:192.168.31.112
 # 只有声音没有画面：这条「杭州综合」分片全是音频
 url:http://live.xmcdn.com/live/1845/64.m3u8
+# 又一个别人家局域网的中转地址（与 192.168.31.112 同类）
+host:192.168.123.1
 # 中视新闻唯一一条（8278 中转）：海外测活、家里播不了（2026-12-04 用户实测），堵后此台暂消失
 url:http://50.7.233.114:8278/zhongshinews_twn/playlist.m3u8
 # cnlive 中转（4gtv.cnlive.club）：进成品的 5 条线里 4 条家里验死（民视第一台静止图、TVBS新闻断供、华视新闻、中视），剩 1 条是华视的备用线未单独验；这家在用户家里等于没货，整站拉黑（2026-12-04 用户拍板）
@@ -32,9 +34,3 @@ host:4gtv.cnlive.club
 url:http://69.30.245.50/live/cctv6.m3u8
 # CCTV-6 源三：同一中转集群另一入口，海外抽帧三次都是真 CCTV-6、家里连测两天串台（国内调度落点放错台）；此 host 还供着其他央视台的线，只拦这一条，不整站拉黑
 url:http://74.91.26.218:82/live/cctv6hd.m3u8
-# CCTV-1 第一源：php 调度地址，参数 id=rthk33 是港台电视33、根本不是 CCTV-1 的货（2026-12-07 用户实测播不了）
-url:http://php.jdshipin.com/TVOD/iptv.php?id=rthk33
-# CCTV-6 新源三：阿里 CDN 的纯音频轨（地址里带 /audio/），有声没画（2026-12-07 用户实测）
-url:https://piccpndali.v.myalicdn.com/audio/cctv6_2.m3u8
-# CCTV-6 新源二：198.204 段中转线，海外测活、家里打不开（2026-12-07 用户实测）；同段的 CCTV-1 源二（198.204.228.26）用户实测是好的，不拦——这段不能一刀切
-url:http://198.204.240.250:82/live/cctv6.m3u8
