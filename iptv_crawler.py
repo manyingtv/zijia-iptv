@@ -23,6 +23,12 @@
         超大文件长度（录播文件冒充直播）、列表带结束标记（录播/点播）
         同样判假。两道都只凭实锤淘汰：取不到第二片、重拉失败等拿不到
         证据的情况一律放行，宁可放过、不可误杀。
+     另加一关“调度稳定性”（2026-12-07）：过关的线再独立解析两次
+     入口，跟随跳转比对落点（主机+路径）；两次落点不一致 = 调度在
+     按请求轮换后端（zbdq/gslb 类负载均衡中转），国内落点落到哪个
+     后端、放哪个台不可控——CCTV-6 串台就是这类（海外复检全过、
+     家里连测两天串台）。判调度不稳淘汰；解析失败拿不到证据照样
+     放行。全量、增量（含老线复检）都走这一关。
   4. 每台按 速率→延迟 排序留最快的 3 条，输出 result.m3u（带分组）
      + result.txt（TVBox 的 #genre# 分组格式）+ stats.txt（每台的保留数
      与三种淘汰原因分开计数），由 workflow 提交回仓库。
@@ -62,18 +68,18 @@ SOURCES = [
     ("yyyr-otz", "https://raw.githubusercontent.com/yyyr-otz/iptv-api/master/output/result.m3u"),  # 主力（iptv-api 实例）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
     ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
-    ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
+    # 2026-12-07 砍源（用户拍板，源体检数据支撑；不行再放回）：
+    # beijing-unicom（运营商平台、本轮零供货）、YanG-1989（与模板零交集）、
+    # imDazui-5000（名单 5181 条只换来 2 条成品）已剔除。
     ("vbskycn", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"),
     ("vbskycn-txt", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"),
     ("iptv-org-cn", "https://iptv-org.github.io/iptv/countries/cn.m3u"),
     ("iptv-org-hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
     ("iptv-org-mo", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
     ("iptv-org-tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
-    ("YanG-1989", "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"),
     # 2026-12-04 扩源（全部实拉验过，括号内为现行 11 源没有的新候选数）：源只管供货，好坏由三道关筛；
     # 名单里混到的黑名单站地址（freetv.fun 等）由 BLOCKED_HOSTS 进门拦截，进不了候选池。
     ("aptv", "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"),  # +17
-    ("imDazui-5000", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/5000%E4%B8%AA%E7%9B%B4%E6%92%AD%E6%BA%90%E5%85%A8%E9%83%A8%E6%9C%89%E6%95%88.m3u"),  # +43
     ("imDazui-ahyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%AE%89%E5%BE%BD%E7%A7%BB%E5%8A%A8.m3u"),  # +32
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
@@ -291,6 +297,7 @@ TEST_BYTES_CAP = 8 * 1024 * 1024  # 测速最多下载字节数
 COMPARE_BYTES = 512 * 1024    # 假图校验：比对两个分片的前这么多字节
 MIN_COMPARE = 64 * 1024       # 至少比对这么多字节全等，才算假图实锤
 ADVANCE_WAIT = 8              # 列表推进校验：两次拉列表的最小间隔（秒）
+STABILITY_WAIT = 2            # 调度稳定性校验：实测后、第二次解析入口前再等几秒（秒）
 FILE_STREAM_MAX = 512 * 1024 * 1024  # 直连带这么大的文件长度 = 录播文件冒充直播
 # satellitepull.cnr.cn 是央广的广播分发网，全是只有声音没有画面的广播流，
 # 曾顶着「北京新闻」「福建新闻综合」的名字混进名单（电视上只显示占位图），
@@ -926,6 +933,46 @@ def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT
         return "speed", 0.0, 0.0
 
 
+def _landing_key(url):
+    """入口跟随跳转后的落点标识：scheme + 主机:端口 + 路径。不含查询串——
+    跳转签名（jsbt/jsbk 这类临时参数）就在查询串里、每次都不同，算进去
+    会把带签名的正常线冤判不稳。"""
+    p = urllib.parse.urlparse(url)
+    return (p.scheme, (p.netloc or "").lower(), p.path)
+
+
+def _resolve_landing(url, timeout=TIMEOUT):
+    """独立解析一次入口（跟随跳转），返回落点标识；失败返回 None（无证据）。"""
+    try:
+        req = urllib.request.Request(_quote_url(url), headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return _landing_key(r.geturl())
+    except Exception:
+        return None
+
+
+def measure_full(url, *args, **kwargs):
+    """实测总入口：measure 三道关之外再加调度稳定性一关。做法：实测前
+    先独立解析一次入口记下落点，measure 过关（ok）后隔 STABILITY_WAIT
+    再解析一次——两次落点（主机+路径）不一致 = 调度在按请求轮换后端
+    （zbdq/gslb 类负载均衡中转），国内落点落到哪个后端、放哪个台不可
+    控，返回 unstable（调度不稳淘汰，与 fake/stale 同级，拿到实锤不给
+    复测机会）。两次解析一头一尾夹着整个实测（十几秒），正对这类中转
+    按时间窗轮换后端的脾气，比测完再连采两次更容易抓到换后端。
+    只对已过测速的线做第二次解析，控制耗时；任一次解析失败 = 拿不到
+    证据，放行——仍是宁可放过、不可误杀。增量复检老线走同一入口，
+    老线变不稳同样淘汰、靠候选池补。"""
+    k1 = _resolve_landing(url)
+    status, sp, la = measure(url, *args, **kwargs)
+    if status != "ok" or k1 is None:
+        return status, sp, la
+    time.sleep(STABILITY_WAIT)
+    k2 = _resolve_landing(url)
+    if k2 is not None and k2 != k1:
+        return "unstable", sp, la
+    return status, sp, la
+
+
 # ---------------------------------------------------------------- 增量跑法
 def _load_previous(index):
     """读上一版 result.txt，返回 {台名: [url...]}（已过黑名单门、已按模板名对齐）。"""
@@ -993,14 +1040,14 @@ def _main_incremental(template, index, prev, t_start):
     def run_tests(jobs):
         results, rejects = {}, {}
         with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-            futs = {ex.submit(measure, u): u for u in jobs}
+            futs = {ex.submit(measure_full, u): u for u in jobs}
             try:
                 for fut in as_completed(futs, timeout=GLOBAL_DEADLINE):
                     status, sp, la = fut.result()
                     u = futs[fut]
                     if status == "ok":
                         results[u] = (sp, la)
-                    elif status in ("fake", "stale"):
+                    elif status in ("fake", "stale", "unstable"):
                         rejects[u] = status
             except TimeoutError:
                 print(f"达到全局时限 {GLOBAL_DEADLINE}s，未测完的部分跳过", flush=True)
@@ -1020,7 +1067,7 @@ def _main_incremental(template, index, prev, t_start):
         n = 0
         if tw_jobs:
             with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-                futs = {ex.submit(measure, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
+                futs = {ex.submit(measure_full, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
                 try:
                     for fut in as_completed(futs, timeout=300):
                         status, sp, la = fut.result()
@@ -1028,7 +1075,7 @@ def _main_incremental(template, index, prev, t_start):
                         if status == "ok":
                             results[u] = (sp, la)
                             n += 1
-                        elif status in ("fake", "stale"):
+                        elif status in ("fake", "stale", "unstable"):
                             rejects[u] = status
                 except TimeoutError:
                     print("台湾慢线复测超时，用已完成的结果", flush=True)
@@ -1044,7 +1091,7 @@ def _main_incremental(template, index, prev, t_start):
     results, rejects = run_tests(carried_jobs)
     rescued = tw_rescue(prev, results, rejects)
     p1_pass = sum(1 for u in carried_jobs if u in results)
-    n_speed_new = n_fake_new = n_stale_new = 0
+    n_speed_new = n_fake_new = n_stale_new = n_unstable_new = 0
     kept = {}
     for group, nm in template:
         good = []
@@ -1105,6 +1152,8 @@ def _main_incremental(template, index, prev, t_start):
                     n_fake_new += 1
                 elif rejects2.get(u) == "stale":
                     n_stale_new += 1
+                elif rejects2.get(u) == "unstable":
+                    n_unstable_new += 1
                 else:
                     n_speed_new += 1
             good.sort(key=lambda x: (-x[1], x[2]))
@@ -1137,9 +1186,11 @@ def _main_incremental(template, index, prev, t_start):
     c_pass = sum(1 for u in carried_jobs if u in results)
     c_fake = sum(1 for u in carried_jobs if rejects.get(u) == "fake")
     c_stale = sum(1 for u in carried_jobs if rejects.get(u) == "stale")
-    n_speed = (len(carried_jobs) - c_pass - c_fake - c_stale) + n_speed_new
+    c_unstable = sum(1 for u in carried_jobs if rejects.get(u) == "unstable")
+    n_speed = (len(carried_jobs) - c_pass - c_fake - c_stale - c_unstable) + n_speed_new
     n_fake = c_fake + n_fake_new
     n_stale = c_stale + n_stale_new
+    n_unstable = c_unstable + n_unstable_new
 
     # 3) 手工保留地址并入（与全量同规则）
     stat_rows = []
@@ -1182,12 +1233,12 @@ def _main_incremental(template, index, prev, t_start):
         f"运行时间: {elapsed:.0f} 秒",
         f"运行模式: 增量（上一版 {len(carried_jobs)} 条线复检，通过 {c_pass} 条（其中复测救回 {rescued_carry} 条）；补新实测 {new_tested} 条）",
         f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
-        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图与列表推进校验 开",
+        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 开",
         "",
         "== 抓取源 ==",
         *src_stats,
         "",
-        f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {n_speed}，假图 {n_fake}，列表不推进 {n_stale}",
+        f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {n_speed}，假图 {n_fake}，列表不推进 {n_stale}，调度不稳 {n_unstable}",
         f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
         f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
         "",
@@ -1266,14 +1317,14 @@ def main():
     results = {}      # url → (speed, latency)：三关全过
     rejects = {}      # url → "fake" / "stale"：拿到实锤的假源
     with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-        futs = {ex.submit(measure, u): u for u in jobs}
+        futs = {ex.submit(measure_full, u): u for u in jobs}
         try:
             for fut in as_completed(futs, timeout=GLOBAL_DEADLINE):
                 status, sp, la = fut.result()
                 u = futs[fut]
                 if status == "ok":
                     results[u] = (sp, la)
-                elif status in ("fake", "stale"):
+                elif status in ("fake", "stale", "unstable"):
                     rejects[u] = status
         except TimeoutError:
             print(f"达到全局时限 {GLOBAL_DEADLINE}s，未测完的部分跳过", flush=True)
@@ -1295,7 +1346,7 @@ def main():
     rescued = 0
     if tw_jobs:
         with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-            futs = {ex.submit(measure, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
+            futs = {ex.submit(measure_full, u, SEGMENT_DEADLINE * 3, 65536, TIMEOUT * 2): u for u in tw_jobs}
             try:
                 for fut in as_completed(futs, timeout=300):
                     status, sp, la = fut.result()
@@ -1303,7 +1354,7 @@ def main():
                     if status == "ok":
                         results[u] = (sp, la)
                         rescued += 1
-                    elif status in ("fake", "stale"):
+                    elif status in ("fake", "stale", "unstable"):
                         rejects[u] = status
             except TimeoutError:
                 print("台湾慢线复测超时，用已完成的结果", flush=True)
@@ -1326,14 +1377,14 @@ def main():
         if floor_jobs:
             floor_tested = len(floor_jobs)
             with ThreadPoolExecutor(max_workers=WORKERS) as ex:
-                futs = {ex.submit(measure, u): u for u in floor_jobs}
+                futs = {ex.submit(measure_full, u): u for u in floor_jobs}
                 try:
                     for fut in as_completed(futs, timeout=GLOBAL_DEADLINE):
                         status, sp, la = fut.result()
                         u = futs[fut]
                         if status == "ok":
                             results[u] = (sp, la)
-                        elif status in ("fake", "stale"):
+                        elif status in ("fake", "stale", "unstable"):
                             rejects[u] = status
                 except TimeoutError:
                     print("保底复检超时，用已完成的结果", flush=True)
@@ -1350,12 +1401,12 @@ def main():
     kept = {}         # 台名 → [(url, speed, latency)...]
     stat_rows = []
     total_found = total_tested = total_kept = 0
-    total_speed = total_fake = total_stale = 0
+    total_speed = total_fake = total_stale = total_unstable = 0
     for group, nm in template:
         found = len(candidates.get(nm, []))
         tested_urls = per_channel[nm]
         good = []
-        n_fake = n_stale = 0
+        n_fake = n_stale = n_unstable = 0
         for u in tested_urls:
             if u in results:
                 sp, la = results[u]
@@ -1364,7 +1415,9 @@ def main():
                 n_fake += 1
             elif rejects.get(u) == "stale":
                 n_stale += 1
-        n_speed = len(tested_urls) - len(good) - n_fake - n_stale
+            elif rejects.get(u) == "unstable":
+                n_unstable += 1
+        n_speed = len(tested_urls) - len(good) - n_fake - n_stale - n_unstable
         good.sort(key=lambda x: (-x[1], x[2]))
         good = good[:KEEP_PER_CHANNEL]
         kept[nm] = good
@@ -1374,9 +1427,10 @@ def main():
         total_speed += n_speed
         total_fake += n_fake
         total_stale += n_stale
+        total_unstable += n_unstable
         stat_rows.append(
             f"{nm}: 候选 {found}，实测 {len(tested_urls)}，保留 {len(good)}，"
-            f"测速淘汰 {n_speed}，假图淘汰 {n_fake}，列表不推进淘汰 {n_stale}"
+            f"测速淘汰 {n_speed}，假图淘汰 {n_fake}，列表不推进淘汰 {n_stale}，调度不稳淘汰 {n_unstable}"
         )
         print(stat_rows[-1], flush=True)
 
@@ -1417,12 +1471,12 @@ def main():
         f"运行时间: {elapsed:.0f} 秒",
         "运行模式: 全量",
         f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
-        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图与列表推进校验 开",
+        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 开",
         "",
         "== 抓取源 ==",
         *src_stats,
         "",
-        f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {total_speed}，假图 {total_fake}，列表不推进 {total_stale}",
+        f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {total_speed}，假图 {total_fake}，列表不推进 {total_stale}，调度不稳 {total_unstable}",
         f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
         f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
         f"全量保底复检：{floor_tested} 条（首轮全军覆没的老台，上一版老线的第二次机会）",
