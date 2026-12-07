@@ -28,8 +28,19 @@
      按请求轮换后端（zbdq/gslb 类负载均衡中转），国内落点落到哪个
      后端、放哪个台不可控——CCTV-6 串台就是这类（海外复检全过、
      家里连测两天串台）。判调度不稳淘汰；解析失败拿不到证据照样
-     放行。全量、增量（含老线复检）都走这一关。
-  4. 每台按 速率→延迟 排序留最快的 3 条，输出 result.m3u（带分组）
+     放行。此关已于 2026-12-07 晚由用户拍板关掉（STABILITY_GATE
+     =False：首轮洗掉 58 条、误伤老线），判定代码保留、改回 True
+     即恢复；关掉后测前那次落点解析只给源一优先排序当调度证据，
+     不再淘汰任何线。
+  4. 每台留 3 条：先按优先级组排、同组内按 速率→延迟 排，再取前 3
+     ——源一优先（2026-12-07 用户定：「不管任何台，源一必须要好播放
+     的」；海外测速快不等于家里好播，刚栽在 CCTV-1 的错标调度地址
+     与 CCTV-6 补回的调度线/纯音频轨上）。优先级组（小者先）：
+     0=上一版成品里的老线+直连、1=老线+调度、2=新线+直连、3=新线+
+     调度。调度线判据只用现成证据、不另发请求：实测解析落点时入口
+     主机≠落点主机、路径带 gslb、或 .php 调度脚本结尾。另：路径带
+     /audio/ 的候选是主列表拆出的纯音频子轨（有声没画），进门即拒、
+     不送测。输出 result.m3u（带分组）
      + result.txt（TVBox 的 #genre# 分组格式）+ stats.txt（每台的保留数
      与三种淘汰原因分开计数），由 workflow 提交回仓库。
      测速在 Actions 机房做，只能证明源活着、机房侧快且内容是真直播；
@@ -298,6 +309,7 @@ COMPARE_BYTES = 512 * 1024    # 假图校验：比对两个分片的前这么多
 MIN_COMPARE = 64 * 1024       # 至少比对这么多字节全等，才算假图实锤
 ADVANCE_WAIT = 8              # 列表推进校验：两次拉列表的最小间隔（秒）
 STABILITY_WAIT = 2            # 调度稳定性校验：实测后、第二次解析入口前再等几秒（秒）
+STABILITY_GATE = False        # 调度稳定性关总开关（2026-12-07 用户拍板关掉：首轮就洗掉 58 条、连老线也误伤；判定代码保留在 measure_full 里，改回 True 即恢复）
 FILE_STREAM_MAX = 512 * 1024 * 1024  # 直连带这么大的文件长度 = 录播文件冒充直播
 # satellitepull.cnr.cn 是央广的广播分发网，全是只有声音没有画面的广播流，
 # 曾顶着「北京新闻」「福建新闻综合」的名字混进名单（电视上只显示占位图），
@@ -717,9 +729,22 @@ def _is_ip(host):
         return False
 
 
+def _is_audio_track(url):
+    """纯音频轨判据：路径（小写后）带 /audio/ 的，是主列表拆出来的
+    音频子轨——只有声音没有画面（CCTV-6 补回过一条阿里 CDN 的
+    /audio/cctv6_2.m3u8，电视上有声没画）。这类候选进门即拒。"""
+    return "/audio/" in (urllib.parse.urlparse(url).path or "").lower()
+
+
+# 源池入口处被 /audio/ 规则拒掉的 (台名, 地址) 集合（stats 计数用）
+_AUDIO_REJECTED = set()
+
+
 def usable_url(url):
     """只留 http(s) 的地址；主机是 IP 字面量时只收 IPv4（域名不解析、无法预判）。"""
     if url in _RT_BLOCKED_URLS:
+        return False
+    if _is_audio_track(url):
         return False
     if not url.startswith(("http://", "https://")):
         return False
@@ -951,6 +976,32 @@ def _resolve_landing(url, timeout=TIMEOUT):
         return None
 
 
+# 调度证据：url → True/False。measure_full 解析入口落点时顺手记下
+# （入口主机与落点主机不同 = 播放要先经过跳转调度）；组装排序时
+# 直接查这张表，不为调度标签在组装阶段发新请求。
+_DISPATCH_EVIDENCE = {}
+
+
+def _is_dispatch(url):
+    """调度线判定（只用现成证据，不发新请求）：① 实测时已记录的
+    入口主机≠落点主机；② 路径带 gslb；③ .php 调度脚本结尾（查询串
+    不算在路径里）。任一命中即调度线。"""
+    if _DISPATCH_EVIDENCE.get(url):
+        return True
+    path = (urllib.parse.urlparse(url).path or "").lower()
+    return "gslb" in path or path.endswith(".php")
+
+
+def _priority_key(item, old_urls):
+    """源一优先排序键：（优先级组， -速率， 延迟）。组：0=老线+直连、
+    1=老线+调度、2=新线+直连、3=新线+调度（老线 = 该地址在上一版
+    成品里出现过）。先按组排、同组内照旧按测速排；截断留 3 条在
+    排序之后取——测速最快的若是新调度线，也排不到源一前面。"""
+    u, sp, la = item
+    group = (0 if u in old_urls else 2) + (1 if _is_dispatch(u) else 0)
+    return (group, -sp, la)
+
+
 def measure_full(url, *args, **kwargs):
     """实测总入口：measure 三道关之外再加调度稳定性一关。做法：实测前
     先独立解析一次入口记下落点，measure 过关（ok）后隔 STABILITY_WAIT
@@ -961,10 +1012,17 @@ def measure_full(url, *args, **kwargs):
     按时间窗轮换后端的脾气，比测完再连采两次更容易抓到换后端。
     只对已过测速的线做第二次解析，控制耗时；任一次解析失败 = 拿不到
     证据，放行——仍是宁可放过、不可误杀。增量复检老线走同一入口，
-    老线变不稳同样淘汰、靠候选池补。"""
+    老线变不稳同样淘汰、靠候选池补。
+    2026-12-07 晚用户拍板关掉这一关（STABILITY_GATE=False）：判定
+    处短路——不睡 STABILITY_WAIT、不做第二次解析、永不判 unstable；
+    测前那次落点解析保留，只给源一优先排序供调度证据（入口主机≠
+    落点主机），不淘汰任何线。改回 True 即恢复原行为。"""
     k1 = _resolve_landing(url)
+    if k1 is not None:
+        entry_host = (urllib.parse.urlparse(url).netloc or "").lower()
+        _DISPATCH_EVIDENCE[url] = k1[1] != entry_host
     status, sp, la = measure(url, *args, **kwargs)
-    if status != "ok" or k1 is None:
+    if status != "ok" or k1 is None or not STABILITY_GATE:
         return status, sp, la
     time.sleep(STABILITY_WAIT)
     k2 = _resolve_landing(url)
@@ -1099,7 +1157,7 @@ def _main_incremental(template, index, prev, t_start):
             if u in results:
                 sp, la = results[u]
                 good.append((u, sp, la))
-        good.sort(key=lambda x: (-x[1], x[2]))
+        good.sort(key=lambda x: _priority_key(x, set(prev.get(nm, []))))
         kept[nm] = good[:KEEP_PER_CHANNEL]
     print(f"复检完成：{len(carried_jobs)} 条里通过 {p1_pass} 条", flush=True)
 
@@ -1121,7 +1179,12 @@ def _main_incremental(template, index, prev, t_start):
             matched = 0
             for raw_name, url in entries:
                 hit = index.get(normalize(raw_name))
-                if not hit or hit[1] not in needy_set or not usable_url(url):
+                if not hit or hit[1] not in needy_set:
+                    continue
+                if _is_audio_track(url):
+                    _AUDIO_REJECTED.add((hit[1], url))
+                    continue
+                if not usable_url(url):
                     continue
                 lst = candidates.setdefault(hit[1], [])
                 if url not in lst:
@@ -1156,7 +1219,7 @@ def _main_incremental(template, index, prev, t_start):
                     n_unstable_new += 1
                 else:
                     n_speed_new += 1
-            good.sort(key=lambda x: (-x[1], x[2]))
+            good.sort(key=lambda x: _priority_key(x, set(prev.get(nm, []))))
             kept[nm] = good[:KEEP_PER_CHANNEL]
     else:
         src_stats.append("没有缺台，本轮未抓源")
@@ -1180,7 +1243,7 @@ def _main_incremental(template, index, prev, t_start):
                    if u in results3 and u not in have]
             if add:
                 good = list(kept.get(nm, [])) + add
-                good.sort(key=lambda x: (-x[1], x[2]))
+                good.sort(key=lambda x: _priority_key(x, set(prev.get(nm, []))))
                 kept[nm] = good[:KEEP_PER_CHANNEL]
         print(f"老线复测 {len(retest)} 条，救回 {rescued_carry} 条", flush=True)
     c_pass = sum(1 for u in carried_jobs if u in results)
@@ -1233,13 +1296,14 @@ def _main_incremental(template, index, prev, t_start):
         f"运行时间: {elapsed:.0f} 秒",
         f"运行模式: 增量（上一版 {len(carried_jobs)} 条线复检，通过 {c_pass} 条（其中复测救回 {rescued_carry} 条）；补新实测 {new_tested} 条）",
         f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
-        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 开",
+        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 {'开' if STABILITY_GATE else '关（2026-12-07 用户拍板）'} / 源一优先排序 开（老线+直连 > 老线+调度 > 新线+直连 > 新线+调度）",
         "",
         "== 抓取源 ==",
         *src_stats,
         "",
         f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {n_speed}，假图 {n_fake}，列表不推进 {n_stale}，调度不稳 {n_unstable}",
         f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
+        f"纯音频轨拒绝：{len(_AUDIO_REJECTED)} 条（路径带 /audio/ 的有声没画子轨，进门即拒、不送测）",
         f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
         "",
         "== 每台明细 ==",
@@ -1284,7 +1348,12 @@ def main():
         matched = 0
         for raw_name, url in entries:
             hit = index.get(normalize(raw_name))
-            if not hit or not usable_url(url):
+            if not hit:
+                continue
+            if _is_audio_track(url):
+                _AUDIO_REJECTED.add((hit[1], url))
+                continue
+            if not usable_url(url):
                 continue
             lst = candidates.setdefault(hit[1], [])
             if url not in lst:
@@ -1418,7 +1487,7 @@ def main():
             elif rejects.get(u) == "unstable":
                 n_unstable += 1
         n_speed = len(tested_urls) - len(good) - n_fake - n_stale - n_unstable
-        good.sort(key=lambda x: (-x[1], x[2]))
+        good.sort(key=lambda x: _priority_key(x, set(prev_lines.get(nm, []))))
         good = good[:KEEP_PER_CHANNEL]
         kept[nm] = good
         total_found += found
@@ -1471,13 +1540,14 @@ def main():
         f"运行时间: {elapsed:.0f} 秒",
         "运行模式: 全量",
         f"运行时刻(UTC): {datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')}",
-        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 开",
+        f"测速口径: 超时 {TIMEOUT:g} 秒 / 最低速率 {MIN_SPEED:g} MiB/s（0=不淘汰只排序） / 每台留 {KEEP_PER_CHANNEL} 条 / 每台最多测 {MAX_CANDIDATES} 条 / 假图、列表推进与调度稳定性校验 {'开' if STABILITY_GATE else '关（2026-12-07 用户拍板）'} / 源一优先排序 开（老线+直连 > 老线+调度 > 新线+直连 > 新线+调度）",
         "",
         "== 抓取源 ==",
         *src_stats,
         "",
         f"== 汇总 ==\n模板台数 {len(template)}，候选合计 {total_found}，实测 {total_tested}，最终保留 {total_kept} 条（{sum(1 for v in kept.values() if v)} 个台有可用源）；淘汰明细：测速 {total_speed}，假图 {total_fake}，列表不推进 {total_stale}，调度不稳 {total_unstable}",
         f"黑名单：内置 {len(BLOCKED_HOSTS) + len(HOME_BLOCKED_URLS)} 条 + blocklist.txt 追加 {_BLOCKLIST_FILE_COUNT[0]} 条",
+        f"纯音频轨拒绝：{len(_AUDIO_REJECTED)} 条（路径带 /audio/ 的有声没画子轨，进门即拒、不送测）",
         f"台湾慢线复活：{rescued} 条（首轮测速淘汰、放宽时限复测通过，排序垫底当备选）",
         f"全量保底复检：{floor_tested} 条（首轮全军覆没的老台，上一版老线的第二次机会）",
         "",
