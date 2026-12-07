@@ -36,6 +36,8 @@ jobs:
       - name: 运行爬虫（纯标准库，无需装依赖）
         env:
           ZIJIA_IPTV_MODE: ${{ inputs.mode == '全量' && 'full' || inputs.mode == '增量' && 'incremental' || 'auto' }}
+          # 最低速率门槛（MiB/s）：低于这个数的线直接淘汰，不再只排序（2026-12-07 用户定：低速的不要）；改回 "0" 即恢复不过滤
+          ZIJIA_IPTV_MIN_SPEED: "0.1"
         run: python iptv_crawler.py
 
       - name: 提交更新
