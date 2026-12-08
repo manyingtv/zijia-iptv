@@ -652,10 +652,45 @@ def normalize(name):
             if len(s) > len(tok) and s.endswith(tok):
                 s = s[: -len(tok)]
                 changed = True
-    return _ALIASES.get(s, s)
+    v = _ALIASES.get(s, s)
+    # 别名值是模板显示名（如 CCTV-6），索引键是洗过的（CCTV6），再洗一遍才对得上
+    return re.sub(r"[\s\-_·•|｜/\\]+", "", v)
 
 
 # ---------------------------------------------------------------- 抓取解析
+# 宽松键：精确对不上时的兜底。把台名尾巴上的类别词（电影/体育/新闻/综艺…）剥掉再比，
+# 「CCTV-6 电影」和「CCTV-6」都剥成 CCTV6，自然对上，不靠手写别名；
+# 只在模板里唯一对得上时才认，CCTV-5 与 CCTV-5+、台视与台视新闻这类绝不合并。
+_GENRE_TAIL = [
+    "体育赛事", "国防军事", "农业农村", "社会与法", "中文国际", "奥林匹克",
+    "电视剧", "电影", "财经", "体育", "新闻", "综艺", "科教", "戏曲",
+    "少儿", "音乐", "纪录", "国际", "综合", "频道",
+]
+
+
+def loose_key(name):
+    s = normalize(name)
+    changed = True
+    while changed:
+        changed = False
+        for tok in _GENRE_TAIL:
+            if len(s) > len(tok) and s.endswith(tok):
+                s = s[: -len(tok)]
+                changed = True
+    return s
+
+
+LOOSE_INDEX = {}
+
+
+def _match(index, raw_name):
+    """先精确对，精确对不上再用宽松键兜底（宽松键撞车的台已在建索引时剔除）。"""
+    hit = index.get(normalize(raw_name))
+    if hit:
+        return hit
+    return LOOSE_INDEX.get(loose_key(raw_name))
+
+
 def _quote_url(url):
     """把 URL 里的中文等非 ASCII 字符转义（有些源地址带 ?id=翡翠台 这类
     原生中文，不转义 urllib 直接抛 UnicodeEncodeError、候选被误判死）。"""
@@ -936,7 +971,7 @@ def _load_previous(index):
         return {}
     prev = {}
     for raw_name, url in entries:
-        hit = index.get(normalize(raw_name))
+        hit = _match(index, raw_name)
         if not hit or not usable_url(url):
             continue
         lst = prev.setdefault(hit[1], [])
@@ -1073,7 +1108,7 @@ def _main_incremental(template, index, prev, t_start):
                 continue
             matched = 0
             for raw_name, url in entries:
-                hit = index.get(normalize(raw_name))
+                hit = _match(index, raw_name)
                 if not hit or hit[1] not in needy_set or not usable_url(url):
                     continue
                 lst = candidates.setdefault(hit[1], [])
@@ -1210,6 +1245,13 @@ def main():
         for nm in names:
             template.append((group, nm))
             index[normalize(nm)] = (group, nm)
+    # 宽松索引：宽松键只对应一个台、且不与任何精确键撞车，才收进来
+    _loose_groups = {}
+    for group, nm in template:
+        _loose_groups.setdefault(loose_key(nm), []).append((group, nm))
+    for _k, _v in _loose_groups.items():
+        if len(_v) == 1 and _k not in index:
+            LOOSE_INDEX[_k] = _v[0]
     if MAX_CHANNELS > 0:
         keep_norms = {normalize(nm) for _, nm in template[:MAX_CHANNELS]}
         template = [t for t in template if normalize(t[1]) in keep_norms]
@@ -1232,7 +1274,7 @@ def main():
             continue
         matched = 0
         for raw_name, url in entries:
-            hit = index.get(normalize(raw_name))
+            hit = _match(index, raw_name)
             if not hit or not usable_url(url):
                 continue
             lst = candidates.setdefault(hit[1], [])
