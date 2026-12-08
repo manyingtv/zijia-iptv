@@ -691,6 +691,38 @@ def _match(index, raw_name):
     return LOOSE_INDEX.get(loose_key(raw_name))
 
 
+def _vote_table(index):
+    """拉全部源表给每个地址记票：{地址: {台名: {源名...}}}，一源对同一地址只记一票。
+    同一地址被多家源写了不同台名时，靠票数定归属，防源表写错名把台挂乱
+    （如 RyuKyou 把 cctv14hd 标成 CCTV-1 综合，3 家写 CCTV-14 对 1 家，判给 CCTV-14）。"""
+    votes = {}
+    for src_name, src_url in SOURCES:
+        try:
+            entries = parse_list(fetch_text(src_url))
+        except Exception:
+            continue
+        seen = {}
+        for raw_name, url in entries:
+            hit = _match(index, raw_name)
+            if hit:
+                seen.setdefault(url, set()).add(hit[1])
+        voter = re.sub(r"-(txt|hk|mo|tw|cn)$", "", src_name)  # 同一家的镜像/地区版只算一票
+        for url, chans in seen.items():
+            for ch in chans:
+                votes.setdefault(url, {}).setdefault(ch, set()).add(voter)
+    return votes
+
+
+def _wins(votes, url, chan):
+    """这个地址判给 chan 是否成立：没票（源表里已没这条线）不干涉；并列最高也留；
+    只有明确输给另一个台（票数更少）才剔除。"""
+    d = votes.get(url)
+    if not d or chan not in d:
+        return True
+    # 只摘明确输家：最高票比它多 2 票以上才动手；差 1 票、并列都留（防同源抄表把票数灌水）
+    return len(d[chan]) >= max(len(s) for s in d.values()) - 1
+
+
 def _quote_url(url):
     """把 URL 里的中文等非 ASCII 字符转义（有些源地址带 ?id=翡翠台 这类
     原生中文，不转义 urllib 直接抛 UnicodeEncodeError、候选被误判死）。"""
@@ -1010,7 +1042,7 @@ def _decide_mode(index):
     return "incremental", prev
 
 
-def _main_incremental(template, index, prev, t_start):
+def _main_incremental(template, index, prev, t_start, votes):
     """增量跑法：上一版的线先复检，活着的保留；不够 3 条的台再回源池补新线。"""
     print(f"运行模式: 增量（上一版 {sum(len(v) for v in prev.values())} 条线待复检）", flush=True)
 
@@ -1117,6 +1149,8 @@ def _main_incremental(template, index, prev, t_start):
                     matched += 1
             src_stats.append(f"{src_name}: 列表 {len(entries)} 条，缺台新候选 {matched} 条")
             print(src_stats[-1], flush=True)
+        for nm in list(candidates):
+            candidates[nm] = [u for u in candidates[nm] if _wins(votes, u, nm)]
         jobs = {}
         per_channel = {}
         for nm in needy:
@@ -1259,8 +1293,16 @@ def main():
 
     # 0) 决定跑法：增量就走增量分支，全量照旧往下走
     run_mode, prev_lines = _decide_mode(index)
+    votes = _vote_table(index)
+    n_pruned = 0
+    for nm in list(prev_lines):
+        kept_prev = [u for u in prev_lines[nm] if _wins(votes, u, nm)]
+        n_pruned += len(prev_lines[nm]) - len(kept_prev)
+        prev_lines[nm] = kept_prev
+    if n_pruned:
+        print(f"投票纠错：上一版 {n_pruned} 条线挂错台（票数输给别的台），已摘下", flush=True)
     if run_mode == "incremental":
-        return _main_incremental(template, index, prev_lines, t_start)
+        return _main_incremental(template, index, prev_lines, t_start, votes)
     print("运行模式: 全量", flush=True)
 
     # 1) 抓取 + 匹配
@@ -1283,6 +1325,9 @@ def main():
                 matched += 1
         src_stats.append(f"{src_name}: 列表 {len(entries)} 条，模板内新候选 {matched} 条")
         print(src_stats[-1], flush=True)
+
+    for nm in list(candidates):
+        candidates[nm] = [u for u in candidates[nm] if _wins(votes, u, nm)]
 
     # 2) 每台挑候选（主机尽量分散）并汇总待测 URL（同一 URL 只测一次）
     def pick(urls):
