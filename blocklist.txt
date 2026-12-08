@@ -38,6 +38,11 @@ host:piccpndali.v.myalicdn.com
 # 拉回方法：删掉下面这行 host 即可，下一轮爬虫会自动把这 5 条重新测一遍，活了的自己进名单、没活的测速关会刷掉，不用手动加地址。建议至少隔一个月再试拉回。
 host:69.30.245.50
 
+# 盗播中转 63.141.230.178（gslb/zbdq5 池）：把卖药广告轮播（麦可通/唐三绝/金鹿丸/五活百岁汤/眼药）灌进各台路径冒充直播；
+# 且是「变脸池」——同一地址时而真台时而广告：2026-12-08 早上验好的 5 条线（CCTV-8K/广东卫视/天津文艺/五星体育/炫动卡通）当天上午全翻成广告，逐条拉黑堵不完，整站拉黑（2026-12-08 用户拍板）
+# 【拉回备注】有可能拉回：这台也有真货（第一剧场、吉林卫视等时段是真台），哪天想再试，删掉下面这行 host 即可，下一轮爬虫会自动重测它的线，活的自己进名单。拉回前先想清楚：变脸毛病大概率还在，进来后要再拉帧复查。
+host:63.141.230.178
+
 # ============ 二、单条拉黑（地址） ============
 
 # 客家电视：海外测得通，家里电视播不了
@@ -60,7 +65,7 @@ url:http://php.jdshipin.com/TVOD/iptv.php?id=rthk33
 # ============ 2026-12-08 广告线大扫除（逐条拉黑） ============
 # 三批盗播机器把卖药广告轮播（麦可通/唐三绝/金鹿丸/五活百岁汤/眼药/腰突，400 订购电话）灌进各台路径冒充直播，
 # 爬虫三道关验不出内容、照单全收。2026-12-08 把这批机器在名单里的线全部拉帧逐条判读，实锤广告的共 81 条，逐条拉黑如下。
-# 同机器也有真线（如 63.141 的第一剧场/广东卫视、38.75 的 dsdqbv 线），一律不整站拉黑、只拦实锤的这一条。
+# 同机器也有真线（如 38.75 的 dsdqbv 线），只拦实锤的这一条；63.141 那台因变脸实锤已于同日改整站拉黑（见整站栏）。
 
 # --- 198.204.228.26 ---
 # CCTV-1：广告轮播（2026-12-08 拉帧实证）
@@ -100,116 +105,6 @@ url:http://198.204.228.26/live/lnwshd.m3u8
 # 风云音乐：广告轮播（2026-12-08 拉帧实证）
 url:http://198.204.228.26/live/fyyy.m3u8
 
-# --- 63.141.230.178:82 ---
-# CCTV-13：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv13hd
-# CCTV-17：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv17hd
-# CCTV-3：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv3hd
-# CCTV-6：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv6hd
-# CCTV-7：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv7hd
-# CCTV-9：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd
-# CETV-1：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cetv1hd
-# 三沙卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ssws
-# 东南卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd
-# 东方卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dfwshd
-# 云南卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd
-# 优漫卡通：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ymkt
-# 兵器科技：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gfjs
-# 内蒙古卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nmgws
-# 北京体育休闲：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv6
-# 北京新闻：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv9
-# 北京财经：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=btv5
-# 发现之旅：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fxzl
-# 四川卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd
-# 大湾区卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nfws
-# 天津卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjwshd
-# 天津文艺：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv2
-# 天津都市：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=tjtv4
-# 央视台球：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ystq
-# 女性时尚：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=nxss
-# 安徽卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ahwshd
-# 山东卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sdwshd
-# 山西卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=sxwshd
-# 广西卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd
-# 广西国际：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxgj
-# 广西新闻：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxxw
-# 欢笑剧场：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hxjchd
-# 江苏卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jswshd
-# 江西卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd
-# 河北卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hewshd
-# 河南卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hawshd
-# 浙江卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=zjwshd
-# 深圳卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd
-# 湖北卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd
-# 湖南卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd
-# 甘肃卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gswshd
-# 电视指南：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dszn
-# 福建新闻综合：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fjxw
-# 福建电视剧：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fjds
-# 西藏卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xzws
-# 贵州卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd
-# 辽宁生活：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnsh
-# 辽宁都市：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=lnds
-# 重庆卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd
-# 重庆新闻：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqxw
-# 陕西卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=snwshd
-# 青海卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=qhws
-# 风云剧场：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fyjc
-# 黑龙江卫视：广告轮播（2026-12-08 拉帧实证）
-url:http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd
-
 # --- 38.75.136.137 dsdqpub ---
 # CCTV-11：广告轮播（2026-12-08 拉帧实证）
 url:http://38.75.136.137:98/gslb/dsdqpub/cctv11hd.m3u8?auth=testpub
@@ -233,3 +128,98 @@ url:http://192.151.150.154/live/cctv9hd.m3u8
 # --- 74.91.26.218:82 ---
 # CCTV-9：广告轮播（2026-12-08 拉帧实证）
 url:http://74.91.26.218:82/live/cctv9hd.m3u8
+
+# ============ 2026-12-08 二轮复查新增（53 条） ============
+# 新名单补进的线逐条拉帧复查：这批机器的线会「变脸」——今早验好的 gslb 五条线（CCTV-8K/广东卫视/天津文艺/五星体育/炫动卡通）
+# 本轮已全翻成广告；dsdqpub 复查的六条「真台」二抓也全翻。以下均为本轮拉帧实证的广告线，逐条拉黑。
+
+# --- 192.151.150.154 ---
+# 优漫卡通：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://192.151.150.154/live/ymkt.m3u8
+# 吉林生活：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://192.151.150.154/live/jlsh.m3u8
+# 大湾区卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://192.151.150.154/live/nfws.m3u8
+
+# --- 198.204.228.26 ---
+# CCTV-9：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://198.204.228.26/live/cctv9hd.m3u8
+# CETV-3：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://198.204.228.26/live/cetv3.m3u8
+# 厦门卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://198.204.228.26/live/xmws.m3u8
+# 广西国际：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://198.204.228.26/live/gxgj.m3u8
+# 新疆卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://198.204.228.26/live/xjws.m3u8
+
+# --- 38.75.136.137 dsdqpub ---
+# 三沙卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/ssws.m3u8?auth=testpub
+# 上海都市：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/shylhd.m3u8?auth=testpub
+# 世界地理：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub
+# 东方卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/dfwshd.m3u8?auth=testpub
+# 东方影视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/shdsjhd.m3u8?auth=testpub
+# 五星体育：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/wxtyhd.m3u8?auth=testpub
+# 优漫卡通：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/ymkt.m3u8?auth=testpub
+# 兵团卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/btws.m3u8?auth=testpub
+# 发现之旅：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/fxzl.m3u8?auth=testpub
+# 吉林卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/jlwshd.m3u8?auth=testpub
+# 哈哈炫动：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/xdkthd.m3u8?auth=testpub
+# 嘉佳卡通：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/gdjjkt.m3u8?auth=testpub
+# 四川卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/scwshd.m3u8?auth=testpub
+# 大湾区卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/nfws.m3u8?auth=testpub
+# 天津体育：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/tjtv5.m3u8?auth=testpub
+# 天津文艺：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/tjtv2.m3u8?auth=testpub
+# 天津新闻：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/tjtv1.m3u8?auth=testpub
+# 天津都市：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/tjtv4.m3u8?auth=testpub
+# 女性时尚：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub
+# 广东新闻：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/gdxw.m3u8?auth=testpub
+# 广东民生：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/gdgg.m3u8?auth=testpub
+# 怀旧剧场：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub
+# 欢笑剧场：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/hxjchd.m3u8?auth=testpub
+# 江西卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub
+# 浙江卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/zjwshd.m3u8?auth=testpub
+# 甘肃卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/gswshd.m3u8?auth=testpub
+# 电视指南：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/dszn.m3u8?auth=testpub
+# 第一财经：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/dycjhd.m3u8?auth=testpub
+# 老故事：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/lgs.m3u8?auth=testpub
+# 都市剧场：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/dsjchd.m3u8?auth=testpub
+# 重庆新闻：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/cqxw.m3u8?auth=testpub
+# 风云剧场：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub
+# 高尔夫网球：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
+# 黑龙江卫视：广告轮播（2026-12-08 二轮拉帧实证）
+url:http://38.75.136.137:98/gslb/dsdqpub/hljwshd.m3u8?auth=testpub
+
