@@ -7,7 +7,7 @@
   1. 从公开大聚合直播列表抓取全部频道（m3u / txt 两种格式都认），
      频道名清洗归一（去高清/4K/频道/直播等噪声词、括号内容、分隔符，
      含港澳台英文台名、浙江全套各种叫法的别名对表），只保留自家
-     频道模板里的 1005 个台（央视频道 47 + 卫视频道 52 + 浙江全套 9 + 浙江地方 110 + 华东 175 + 华北 77 + 华南 64 + 华中 117 + 东北 84 + 西南 108 + 西北 77 + 台湾 55 + 港澳 30），模板外的台一律丢弃
+     频道模板里的 1211 个台（央视频道 66 + 卫视频道 54 + 浙江全套 10 + 浙江地方 110 + 明星轮播 29 + 华东 214 + 华北 88 + 华南 64 + 华中 128 + 东北 95 + 西南 175 + 西北 93 + 台湾 55 + 港澳 30），模板外的台一律丢弃
      ——求精不求多。IPv6 地址剔除，只留 IPv4。
   2. 逐个候选实拉测速：先取播放列表，再拉首个分片测短时吞吐；
      超时没响应、拉不到数据（真死）才淘汰；速率只用来排序、不当
@@ -41,6 +41,15 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import base64
+import gzip
+import hashlib
+import hmac
+import json
+import secrets
+import threading
+import zlib
+from urllib.parse import quote
 
 # ---------------------------------------------------------------- 源与模板
 # 源表全部实拉验过（条数/模板内候选数见交付说明）；给的是别人现成的大列表，
@@ -60,6 +69,7 @@ SOURCES = [
     # 2026-12-04 晚新增主力（用户拍板）：yyyr-otz 是 iptv-api 的另一实例、机器聚合非精选，
     # 不算精品；但池子与 Guovin 不同，验时 534 条独家新货、能补 44 个缺台，当主力扩容用。
     ("yyyr-otz", "https://raw.githubusercontent.com/yyyr-otz/iptv-api/master/output/result.m3u"),  # 主力（iptv-api 实例）
+    ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
     ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
     ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
@@ -78,6 +88,11 @@ SOURCES = [
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
     ("spider-domestic", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/domestic.m3u"),  # +48
+    # 2026-12-09 轮播源（只供 ⭐明星轮播组）：虎牙/YY 轮播间的聚合表，房号变得快，
+    # 靠每轮重拉 + 三道关保鲜；名字对不上的进不了候选池，常见写法另有别名表认领。
+    ("lunbo-dy", "https://raw.githubusercontent.com/mavin521/syiptv/main/dy.m3u"),
+    ("lunbo-huya", "https://raw.githubusercontent.com/mursor1985/LIVE/main/huyayqk.m3u"),
+    ("lunbo-yy", "https://raw.githubusercontent.com/mursor1985/LIVE/main/yylunbo.m3u"),
 ]
 
 # 频道模板：(分组名, [台名...])，顺序就是输出顺序。模板外的台不要。
@@ -90,7 +105,10 @@ TEMPLATE = [
         "CGTN法语", "CGTN俄语", "CGTN西语", "CGTN阿语", "风云音乐", "风云足球",
         "风云剧场", "第一剧场", "怀旧剧场", "欢笑剧场", "都市剧场", "央视台球",
         "高尔夫网球", "世界地理", "兵器科技", "女性时尚", "电视指南", "发现之旅",
-        "老故事", "央视文化精品", "CHC家庭影院", "CHC动作电影", "CHC影迷电影",
+        "老故事", "央视文化精品", "CHC家庭影院", "CHC动作电影", "CHC影迷电影", "CCTV-4欧洲",
+        "CCTV-4美洲", "CCTV-4K", "CCTV-8K", "CGTN外语纪录", "先锋乒羽", "游戏风云",
+        "法治天地", "文物宝库", "武术世界", "国学频道", "移动戏曲", "移动电视",
+        "经典动画大集合", "赛事最经典", "体坛名栏汇", "四海钓鱼", "银龄频道", "乐家购物",
     ]),
     ("📡卫视频道", [
         "湖南卫视", "浙江卫视", "江苏卫视", "东方卫视", "北京卫视", "广东卫视",
@@ -101,11 +119,11 @@ TEMPLATE = [
         "福建卫视", "海南卫视", "甘肃卫视", "香港卫视", "大湾区卫视", "兵团卫视",
         "延边卫视", "厦门卫视", "三沙卫视", "海峡卫视", "安多卫视", "农林卫视",
         "康巴卫视", "南方卫视", "星空卫视", "金鹰卡通", "卡酷少儿", "嘉佳卡通",
-        "优漫卡通", "哈哈炫动", "中国交通", "中国天气",
+        "优漫卡通", "哈哈炫动", "中国交通", "中国天气", "西藏藏语卫视", "内蒙古蒙语卫视",
     ]),
     ("🏠浙江全套", [
         "浙江经济生活", "浙江钱江都市", "浙江教育科技", "浙江民生休闲", "浙江公共新闻", "之江纪录",
-        "浙江国际", "浙江少儿", "浙江新闻",
+        "浙江国际", "浙江少儿", "浙江新闻", "浙江好易购",
     ]),
     ("🏯浙江地方", [
         "杭州综合", "杭州明珠", "杭州生活", "杭州影视", "杭州少儿", "宁波新闻综合",
@@ -127,6 +145,13 @@ TEMPLATE = [
         "乐清新闻综合", "瑞安新闻综合", "平阳新闻综合", "嘉善新闻综合", "长兴新闻综合", "安吉新闻综合",
         "浦江新闻综合", "义乌新闻综合", "慈溪新闻综合", "宁海新闻综合", "椒江新闻综合", "路桥新闻综合",
         "黄岩新闻综合", "岱山新闻综合",
+    ]),
+    ("⭐明星轮播", [
+        "周星驰电影", "成龙电影", "刘德华电影", "李连杰电影", "林正英电影", "周润发电影",
+        "张国荣电影", "林青霞电影", "王祖贤电影", "吴孟达电影", "洪金宝电影", "古天乐电影",
+        "沈腾电影", "黄渤电影", "甄子丹电影", "吴京电影", "王晶电影", "强森电影",
+        "功夫电影", "武侠电影", "战争电影", "枪战电影", "玄幻电影", "谍战电影",
+        "贺岁电影", "怪兽电影", "罪犯电影", "狄仁杰电影", "末日电影合集",
     ]),
     ("🗺️华东", [
         "上海新闻综合", "东方影视", "第一财经", "江苏新闻", "南京新闻综合", "苏州新闻综合",
@@ -158,7 +183,13 @@ TEMPLATE = [
         "南平新闻综合", "龙岩新闻综合", "宁德新闻综合", "云霄新闻综合", "晋江新闻综合", "济南新闻综合",
         "青岛新闻综合", "淄博新闻综合", "东营新闻综合", "潍坊新闻综合", "济宁新闻综合", "泰安新闻综合",
         "威海新闻综合", "日照新闻综合", "临沂新闻综合", "德州新闻综合", "聊城新闻综合", "青州新闻综合",
-        "新泰新闻综合",
+        "新泰新闻综合", "上海新纪实", "上海魔都眼", "上海五星体育", "上海生活时尚", "金色学堂",
+        "上海教育", "上视东方影视", "山东体育休闲频道", "山东文旅频道", "济南电视台", "淄博电视台",
+        "枣庄电视台", "东营电视台", "烟台电视台", "潍坊电视台", "泰安电视台", "威海电视台",
+        "日照电视台", "临沂电视台", "德州电视台", "聊城电视台", "滨州电视台", "菏泽电视台",
+        "济南都市", "济南文旅体育", "济南生活", "济南鲁中", "江苏综艺频道", "江苏国际",
+        "江苏公共新闻频道", "江苏财富天下", "江苏体育休闲频道", "江阴新闻综合", "福建综合", "福建乡村振兴公共",
+        "福建旅游", "福建文体", "福建少儿", "平潭综合",
     ]),
     ("🗺️华北", [
         "北京新闻", "北京财经", "北京生活", "天津新闻", "石家庄新闻综合", "邯郸公共",
@@ -173,7 +204,9 @@ TEMPLATE = [
         "太原新闻综合", "大同新闻综合", "阳泉新闻综合", "长治新闻综合", "晋城新闻综合", "朔州新闻综合",
         "忻州新闻综合", "吕梁新闻综合", "晋中新闻综合", "临汾新闻综合", "运城新闻综合", "万荣新闻综合",
         "怀仁新闻综合", "长子新闻综合", "平遥新闻综合", "黎城新闻综合", "乌海新闻综合", "通辽新闻综合",
-        "呼伦贝尔新闻综合", "兴安新闻综合", "锡林郭勒新闻综合", "津南新闻综合", "武清新闻综合",
+        "呼伦贝尔新闻综合", "兴安新闻综合", "锡林郭勒新闻综合", "津南新闻综合", "武清新闻综合", "山西经济",
+        "山西黄河", "太原经济生活", "太原社教法制", "太原影视", "太原文体", "太原佰乐购",
+        "太原城市", "太原教育", "大同公共频道", "大同煤都生活",
     ]),
     ("🗺️华南", [
         "广东珠江", "广东新闻", "广东体育", "广州综合", "广州新闻", "深圳都市",
@@ -208,7 +241,9 @@ TEMPLATE = [
         "孝感新闻综合", "黄石新闻综合", "咸宁新闻综合", "随州新闻综合", "恩施新闻综合", "鄂州新闻综合",
         "仙桃新闻综合", "潜江新闻综合", "天门新闻综合", "江夏新闻综合", "株洲新闻综合", "岳阳新闻综合",
         "常德新闻综合", "郴州新闻综合", "永州新闻综合", "怀化新闻综合", "娄底新闻综合", "邵阳新闻综合",
-        "益阳新闻综合", "张家界新闻综合", "湘西新闻综合",
+        "益阳新闻综合", "张家界新闻综合", "湘西新闻综合", "湖南公共", "湖南快乐购", "湖南茶频道",
+        "河南法治", "欢腾购物", "河南公共", "河南梨园", "新乡新闻综合", "焦作新闻综合",
+        "晴彩中原", "象视界",
     ]),
     ("🗺️东北", [
         "朝阳新闻", "辉南新闻", "通化县", "珲春新闻", "舒兰新闻", "白山公共",
@@ -225,6 +260,8 @@ TEMPLATE = [
         "临江新闻综合", "洮南新闻综合", "大安新闻综合", "扶余新闻综合", "长白山新闻综合", "长白朝语",
         "齐齐哈尔新闻综合", "牡丹江新闻综合", "佳木斯新闻综合", "大庆新闻综合", "鸡西新闻综合", "双鸭山新闻综合",
         "伊春新闻综合", "鹤岗新闻综合", "黑河新闻综合", "绥化新闻综合", "大兴安岭新闻综合", "甘南县新闻综合",
+        "吉林影视频道", "吉林综艺文化频道", "白山新闻综合频道", "黑龙江新闻法治频道", "黑龙江农业・科教频道", "辽宁广播电视台公共频道",
+        "辽宁广播电视台生活频道", "辽宁广播电视台体育休闲频道", "大连生活", "大连文体", "大连乐天购物",
     ]),
     ("🗺️西南", [
         "四川新闻", "泸县新闻", "金川新闻", "汶川新闻", "广安公共", "旺苍新闻",
@@ -244,8 +281,19 @@ TEMPLATE = [
         "大理新闻综合", "德宏新闻综合", "怒江新闻综合", "迪庆新闻综合", "麻栗坡新闻综合", "贵阳新闻综合",
         "遵义新闻综合", "六盘水新闻综合", "安顺新闻综合", "铜仁新闻综合", "毕节新闻综合", "凯里新闻综合",
         "都匀新闻综合", "拉萨新闻综合", "日喀则新闻综合", "昌都新闻综合", "林芝新闻综合", "山南新闻综合",
-        "那曲新闻综合", "阿里新闻综合", "凉山新闻", "西昌新闻综合", "阿坝新闻综合",
-        "马尔康新闻综合",
+        "那曲新闻综合", "阿里新闻综合", "凉山新闻", "西昌新闻综合", "阿坝新闻综合", "马尔康新闻综合",
+        "云南娱乐频道", "巍山综合频道", "云龙综合频道", "陆良电视台", "元江综合频道", "临沧一套",
+        "临沧二套", "福贡综合", "贡山综合", "沪水综合", "易门综合频道", "绿春综合频道",
+        "丘北电视台", "昆明教育", "普洱1台", "绥江电视台", "迪庆藏语频道", "成都新闻频道",
+        "成都经济频道", "成都生活频道", "成都影视频道", "成都公共频道", "成都少儿频道", "成都蓉城先锋",
+        "成华有线电视", "大邑电视台", "高新电视台", "金牛电视台", "简阳新闻综合", "郫都新闻综合",
+        "浦江电视台", "彭州电视台", "青白江电视台", "邛崃电视台", "青羊电视台", "双流综合",
+        "武侯电视台", "温江电视台", "新都电视台", "绵阳江油新闻综合", "绵阳北川综合", "绵阳盐亭综合",
+        "绵阳梓潼综合", "阿坝藏语综合", "阿坝若尔盖综合", "内江东兴新闻", "内江资中综合", "德阳广汉综合",
+        "凉山甘洛综合", "凉山冕宁电视", "广安邻水综合", "广安武胜综合", "眉山丹棱综合", "遂宁蓬溪新闻综合",
+        "南充科教生活", "西藏影视文化", "察隅电视台", "日喀则汉语综合", "日喀则藏语综合", "拉萨文化旅游",
+        "贵州公共频道", "贵州影视频道", "贵州生活频道", "贵州乡村频道", "贵州科教频道", "贵州家有购物",
+        "贵州移动频道",
     ]),
     ("🗺️西北", [
         "西安新闻综合", "西安都市", "西安商务资讯", "西安丝路", "西宁新闻综合", "兵团八师石河子新闻",
@@ -260,7 +308,10 @@ TEMPLATE = [
         "银川新闻综合", "石嘴山新闻综合", "吴忠新闻综合", "固原新闻综合", "中卫新闻综合", "乌鲁木齐新闻综合",
         "克拉玛依新闻综合", "吐鲁番新闻综合", "昌吉新闻综合", "阿克苏新闻综合", "喀什新闻综合", "和田新闻综合",
         "库尔勒新闻综合", "博尔塔拉新闻综合", "克孜勒苏新闻综合", "塔城新闻综合", "阿勒泰新闻综合", "伊宁新闻综合",
-        "奎屯新闻综合", "奎屯哈萨克语", "玛纳斯新闻综合", "阿拉善新闻综合", "海南州新闻综合",
+        "奎屯新闻综合", "奎屯哈萨克语", "玛纳斯新闻综合", "阿拉善新闻综合", "海南州新闻综合", "秦腔频道",
+        "陕西银龄频道", "甘肃文化影视", "甘肃公共应急", "甘肃移动电视", "甘肃证券服务", "新疆维语新闻综合",
+        "新疆哈语新闻综合", "新疆综艺", "新疆维语影视", "新疆经济生活", "新疆哈语综艺", "新疆维语经济生活",
+        "新疆体育健康", "新疆信息服务", "新疆少儿频道",
     ]),
     ("🏝️台湾", [
         "台视", "台视新闻", "中视", "中视新闻", "华视", "华视新闻",
@@ -634,6 +685,35 @@ _ALIASES = {
     "黑河": "黑河新闻", "齐齐哈尔": "齐齐哈尔新闻", "龙井": "龙井新闻",
     "龙岩": "龙岩新闻",
 
+
+    # 2026-12-09 咕噜目录与轮播间的写法认领
+    "发哥系列": "周润发电影",
+    "赌神发哥": "周润发电影",
+    "张国荣与周润发的兄弟情": "张国荣电影",
+    "玉女林青霞": "林青霞电影",
+    "JOEY王祖贤": "王祖贤电影",
+    "金牌配角达叔系列": "吴孟达电影",
+    "洪金宝福星系列": "洪金宝电影",
+    "战狼7吴京退役": "吴京电影",
+    "周星驰喜剧之王": "周星驰电影",
+    "周星星梦里的朱茵": "周星驰电影",
+    "九叔林正英": "林正英电影",
+    "林正英百年老粉": "林正英电影",
+    "林正英经典": "林正英电影",
+    "成龙系列": "成龙电影",
+    "鹿鼎记周星驰版": "周星驰电影",
+    "致敬星爷致敬经典": "周星驰电影",
+    "周星驰喜剧武侠恐怖好看": "周星驰电影",
+    "叶问14甄子丹": "甄子丹电影",
+    "精武英雄李连杰主演经典动作片": "李连杰电影",
+    "CGTN阿拉伯语": "CGTN阿语",
+    "CGTN西班牙语": "CGTN西语",
+    "CGTN外语记录": "CGTN外语纪录",
+    "CCTV风云剧场": "风云剧场",
+    "CCTV第一剧场": "第一剧场",
+    "CCTV怀旧剧场": "怀旧剧场",
+    "青海安多卫视": "安多卫视",
+    "浙江之江纪录": "之江纪录",
 }
 
 
@@ -698,7 +778,7 @@ def _vote_table(index):
     votes = {}
     for src_name, src_url in SOURCES:
         try:
-            entries = parse_list(fetch_text(src_url))
+            entries = _fetch_entries(src_url)
         except Exception:
             continue
         seen = {}
@@ -791,6 +871,845 @@ def usable_url(url):
     if _is_ip(host):
         return ipaddress.ip_address(host).version == 4
     return True
+
+
+# ---------------------------------------------------------------- 咕噜直播源
+# 咕噜源没有现成列表：走它 app 的协议现拉直播目录（分类 60 的四个分组，
+# 详情里带全部台的现成播放地址）。下面整段是协议实现（纯标准库）；
+# 一次运行只拉一次（投票/全量/增量共用缓存），失败返回空表、不拖垮整轮。
+
+API_URL = "http://103.45.132.22:19987/app/bn/v2"
+HOST = "http://103.45.132.22:19987"
+USER_AGENT = "Dart/3.10 (dart:io)"
+APP_VERSION = "2.3.0"
+# 服务器按声明版本鉴权，旧版会被停用（2.1.3、2.2.5 先后中招）。
+# boot 响应 config 里带当前最新版，boot 后自动采纳跟随；
+# 采纳的版本若被拒，按 config 候选队列逐个退回重试。
+BUILD_NUMBER = "20109"
+APP_SIGNATURE = "32E0AB4FF93A29CE0E6F0BFB01F2F1B788E76262731F3F30F509CB822428ED58"
+DEVICE_BUILD = "pangu-build-component-system-513739-s9vkd-rlxnj-p3rhm"
+VERSION_GUARD_MARKERS = ("__v99_", "glgl.tv", "111.170.58.215", "shu.jpg")
+FALLBACK_PARSERS = {
+    28: {"name": "咕噜咕噜", "url": "http://111.170.58.215:5499/api.php?id=",
+         "mode": "json", "result_key": "url", "server": False},
+}
+
+
+# ============ protobuf 工具 ============
+
+def _varint(value):
+    if value < 0:
+        raise ValueError("negative protobuf varint")
+    output = bytearray()
+    while value >= 0x80:
+        output.append((value & 0x7F) | 0x80)
+        value >>= 7
+    output.append(value)
+    return bytes(output)
+
+
+def _field_bytes(number, value):
+    if isinstance(value, str):
+        value = value.encode("utf-8")
+    return _varint((number << 3) | 2) + _varint(len(value)) + value
+
+
+def _field_varint(number, value):
+    return _varint(number << 3) + _varint(value)
+
+
+def _read_varint(data, position):
+    value = 0
+    shift = 0
+    while position < len(data) and shift < 70:
+        byte = data[position]
+        position += 1
+        value |= (byte & 0x7F) << shift
+        if byte < 0x80:
+            return value, position
+        shift += 7
+    raise ValueError("invalid protobuf varint")
+
+
+def _parse_fields(data):
+    fields = []
+    position = 0
+    while position < len(data):
+        key, position = _read_varint(data, position)
+        number, wire = key >> 3, key & 7
+        if number == 0:
+            raise ValueError("invalid protobuf field zero")
+        if wire == 0:
+            value, position = _read_varint(data, position)
+        elif wire == 1:
+            value = data[position:position + 8]
+            position += 8
+        elif wire == 2:
+            size, position = _read_varint(data, position)
+            value = data[position:position + size]
+            position += size
+        elif wire == 5:
+            value = data[position:position + 4]
+            position += 4
+        else:
+            raise ValueError("unsupported protobuf wire type %d" % wire)
+        if position > len(data):
+            raise ValueError("truncated protobuf field")
+        fields.append((number, wire, value))
+    return fields
+
+
+def _field_values(data, number, wire=None):
+    return [v for n, w, v in _parse_fields(data)
+            if n == number and (wire is None or w == wire)]
+
+
+def _field_value(data, number, default=None, wire=None):
+    values = _field_values(data, number, wire)
+    return values[-1] if values else default
+
+
+def _text(value, default=""):
+    if not isinstance(value, bytes):
+        return value
+    try:
+        return value.decode("utf-8")
+    except UnicodeDecodeError:
+        return default
+
+
+def _packed_varints(data):
+    values = []
+    position = 0
+    while position < len(data):
+        value, position = _read_varint(data, position)
+        values.append(value)
+    return values
+
+
+def _raw_deflate(data):
+    compressor = zlib.compressobj(level=9, method=zlib.DEFLATED, wbits=-15,
+                                  memLevel=8, strategy=zlib.Z_RLE)
+    return compressor.compress(data) + compressor.flush()
+
+
+# ============ 纯标准库密码学 ============
+
+def _xtime(a):
+    b = a << 1
+    if b & 0x100:
+        b ^= 0x11B
+    return b & 0xFF
+
+
+def _gf256_mul(a, b):
+    result = 0
+    while b:
+        if b & 1:
+            result ^= a
+        hi = a & 0x80
+        a = (a << 1) & 0xFF
+        if hi:
+            a ^= 0x1B
+        b >>= 1
+    return result
+
+
+def _build_aes_tables():
+    exp = [0] * 256
+    log = [0] * 256
+    x = 1
+    for i in range(255):
+        exp[i] = x
+        log[x] = i
+        x = _gf256_mul(x, 0x03)
+    sbox = [0] * 256
+    inv_sbox = [0] * 256
+    for i in range(256):
+        inv = 0 if i == 0 else exp[(255 - log[i]) % 255]
+        t = inv
+        s = inv
+        for _ in range(4):
+            s = ((s << 1) | (s >> 7)) & 0xFF
+            t ^= s
+        sbox[i] = t ^ 0x63
+        inv_sbox[sbox[i]] = i
+    return bytes(sbox), bytes(inv_sbox)
+
+
+_SBOX, _INV_SBOX = _build_aes_tables()
+
+
+def _expand_key(key):
+    rcon = 1
+    words = [list(key[i:i + 4]) for i in range(0, 32, 4)]
+    while len(words) < 60:
+        temp = words[-1][:]
+        if len(words) % 8 == 0:
+            temp = temp[1:] + temp[:1]
+            temp = [_SBOX[b] for b in temp]
+            temp[0] ^= rcon
+            rcon = _xtime(rcon)
+        elif len(words) % 8 == 4:
+            temp = [_SBOX[b] for b in temp]
+        words.append([words[-8][i] ^ temp[i] for i in range(4)])
+    return [sum((words[i:i + 4]), []) for i in range(0, 60, 4)]
+
+
+def _shift_rows(state, encrypt=True):
+    out = [0] * 16
+    for r in range(4):
+        for c in range(4):
+            out[r + 4 * c] = state[r + 4 * ((c + (r if encrypt else -r)) % 4)]
+    return out
+
+
+def _mix_columns(state):
+    out = state[:]
+    for c in range(4):
+        a = out[0 + 4 * c]
+        b = out[1 + 4 * c]
+        d = out[2 + 4 * c]
+        e = out[3 + 4 * c]
+        t = a ^ b ^ d ^ e
+        out[0 + 4 * c] = a ^ t ^ _xtime(a ^ b)
+        out[1 + 4 * c] = b ^ t ^ _xtime(b ^ d)
+        out[2 + 4 * c] = d ^ t ^ _xtime(d ^ e)
+        out[3 + 4 * c] = e ^ t ^ _xtime(e ^ a)
+    return out
+
+
+def _mul9(x):
+    return _xtime(_xtime(_xtime(x))) ^ x
+
+
+def _mul11(x):
+    return _xtime(_xtime(_xtime(x))) ^ _xtime(x) ^ x
+
+
+def _mul13(x):
+    return _xtime(_xtime(_xtime(x))) ^ _xtime(_xtime(x)) ^ x
+
+
+def _mul14(x):
+    return _xtime(_xtime(_xtime(x))) ^ _xtime(_xtime(x)) ^ _xtime(x)
+
+
+def _inv_mix_columns(state):
+    out = state[:]
+    for c in range(4):
+        a = out[0 + 4 * c]
+        b = out[1 + 4 * c]
+        d = out[2 + 4 * c]
+        e = out[3 + 4 * c]
+        out[0 + 4 * c] = _mul14(a) ^ _mul11(b) ^ _mul13(d) ^ _mul9(e)
+        out[1 + 4 * c] = _mul9(a) ^ _mul14(b) ^ _mul11(d) ^ _mul13(e)
+        out[2 + 4 * c] = _mul13(a) ^ _mul9(b) ^ _mul14(d) ^ _mul11(e)
+        out[3 + 4 * c] = _mul11(a) ^ _mul13(b) ^ _mul9(d) ^ _mul14(e)
+    return out
+
+
+def _aes_encrypt_block(block, round_keys):
+    state = [s ^ k for s, k in zip(block, round_keys[0])]
+    for r in range(1, 14):
+        state = [_SBOX[b] for b in state]
+        state = _shift_rows(state, True)
+        state = _mix_columns(state)
+        state = [s ^ k for s, k in zip(state, round_keys[r])]
+    state = [_SBOX[b] for b in state]
+    state = _shift_rows(state, True)
+    return bytes([s ^ k for s, k in zip(state, round_keys[14])])
+
+
+def _aes_decrypt_block(block, round_keys):
+    state = [s ^ k for s, k in zip(block, round_keys[14])]
+    for r in range(13, 0, -1):
+        state = _shift_rows(state, False)
+        state = [_INV_SBOX[b] for b in state]
+        state = [s ^ k for s, k in zip(state, round_keys[r])]
+        state = _inv_mix_columns(state)
+    state = _shift_rows(state, False)
+    state = [_INV_SBOX[b] for b in state]
+    return bytes([s ^ k for s, k in zip(state, round_keys[0])])
+
+
+def _pkcs7_pad(data):
+    size = 16 - (len(data) % 16)
+    return data + bytes([size] * size)
+
+
+def _pkcs7_unpad(data):
+    if not data:
+        raise ValueError("empty plaintext")
+    size = data[-1]
+    if size < 1 or size > 16 or data[-size:] != bytes([size] * size):
+        raise ValueError("invalid PKCS7 padding")
+    return data[:-size]
+
+
+def _aes256_cbc_encrypt(key, iv, data):
+    round_keys = _expand_key(key)
+    previous = iv
+    out = bytearray()
+    data = _pkcs7_pad(data)
+    for i in range(0, len(data), 16):
+        block = bytes(b ^ p for b, p in zip(data[i:i + 16], previous))
+        enc = _aes_encrypt_block(block, round_keys)
+        out += enc
+        previous = enc
+    return bytes(out)
+
+
+def _aes256_cbc_decrypt(key, iv, data):
+    round_keys = _expand_key(key)
+    previous = iv
+    out = bytearray()
+    for i in range(0, len(data), 16):
+        block = data[i:i + 16]
+        dec = _aes_decrypt_block(block, round_keys)
+        out += bytes(b ^ p for b, p in zip(dec, previous))
+        previous = block
+    return _pkcs7_unpad(bytes(out))
+
+
+_GCM_REDUCTION = 0xE1000000000000000000000000000000
+
+
+def _ghash_mul(x, y):
+    z = 0
+    for i in range(128):
+        if (x >> (127 - i)) & 1:
+            z ^= y
+        if y & 1:
+            y = (y >> 1) ^ _GCM_REDUCTION
+        else:
+            y >>= 1
+    return z
+
+
+def _ghash(h, aad, ciphertext):
+    y = 0
+    for i in range(0, len(aad), 16):
+        block = int.from_bytes(aad[i:i + 16].ljust(16, b"\x00"), "big")
+        y = _ghash_mul(y ^ block, h)
+    for i in range(0, len(ciphertext), 16):
+        block = int.from_bytes(ciphertext[i:i + 16].ljust(16, b"\x00"), "big")
+        y = _ghash_mul(y ^ block, h)
+    lengths = (len(aad) * 8).to_bytes(8, "big") + (len(ciphertext) * 8).to_bytes(8, "big")
+    return _ghash_mul(y ^ int.from_bytes(lengths, "big"), h)
+
+
+def _aes256_gcm_encrypt(key, nonce, data, aad=b""):
+    round_keys = _expand_key(key)
+    h = int.from_bytes(_aes_encrypt_block(b"\x00" * 16, round_keys), "big")
+    j0 = nonce + b"\x00\x00\x00\x01"
+    counter = int.from_bytes(j0, "big")
+    out = bytearray()
+    for i in range(0, len(data), 16):
+        counter += 1
+        keystream = _aes_encrypt_block(counter.to_bytes(16, "big"), round_keys)
+        chunk = data[i:i + 16]
+        out += bytes(b ^ k for b, k in zip(chunk, keystream))
+    ciphertext = bytes(out)
+    s = _ghash(h, aad, ciphertext)
+    tag_block = _aes_encrypt_block(j0, round_keys)
+    tag = (s ^ int.from_bytes(tag_block, "big")).to_bytes(16, "big")[:16]
+    return ciphertext, tag
+
+
+def _aes256_gcm_decrypt(key, nonce, data, tag, aad=b""):
+    round_keys = _expand_key(key)
+    h = int.from_bytes(_aes_encrypt_block(b"\x00" * 16, round_keys), "big")
+    j0 = nonce + b"\x00\x00\x00\x01"
+    s = _ghash(h, aad, data)
+    tag_block = _aes_encrypt_block(j0, round_keys)
+    expected = (s ^ int.from_bytes(tag_block, "big")).to_bytes(16, "big")[:16]
+    if not hmac.compare_digest(expected, tag):
+        raise ValueError("GCM tag mismatch")
+    counter = int.from_bytes(j0, "big")
+    out = bytearray()
+    for i in range(0, len(data), 16):
+        counter += 1
+        keystream = _aes_encrypt_block(counter.to_bytes(16, "big"), round_keys)
+        chunk = data[i:i + 16]
+        out += bytes(b ^ k for b, k in zip(chunk, keystream))
+    return bytes(out)
+
+
+# P-256 (secp256r1) 椭圆曲线
+
+_P256_P = 0xFFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
+_P256_A = _P256_P - 3
+_P256_B = 0x5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
+_P256_N = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+_P256_G = (0x6B17D1F2E12C4247F8BCE6E563A440F277037D812DEB33A0F4A13945D898C296,
+           0x4FE342E2FE1A7F9B8EE7EB4A7C0F9E162BCE33576B315ECECBB6406837BF51F5)
+
+
+def _modinv(a, m):
+    if m == 1:
+        return 0
+    t, newt = 0, 1
+    r, newr = m, a % m
+    while newr:
+        q = r // newr
+        t, newt = newt, t - q * newt
+        r, newr = newr, r - q * newr
+    if r != 1:
+        raise ValueError("no modular inverse")
+    return t % m
+
+
+def _p256_double(point):
+    if point is None:
+        return None
+    x, y = point
+    if y == 0:
+        return None
+    lam = (3 * x * x + _P256_A) * _modinv(2 * y, _P256_P) % _P256_P
+    x3 = (lam * lam - 2 * x) % _P256_P
+    y3 = (lam * (x - x3) - y) % _P256_P
+    return (x3, y3)
+
+
+def _p256_add(p1, p2):
+    if p1 is None:
+        return p2
+    if p2 is None:
+        return p1
+    x1, y1 = p1
+    x2, y2 = p2
+    if x1 == x2:
+        if (y1 + y2) % _P256_P == 0:
+            return None
+        return _p256_double(p1)
+    lam = (y2 - y1) * _modinv(x2 - x1, _P256_P) % _P256_P
+    x3 = (lam * lam - x1 - x2) % _P256_P
+    y3 = (lam * (x1 - x3) - y1) % _P256_P
+    return (x3, y3)
+
+
+def _p256_mul(k, point):
+    result = None
+    addend = point
+    while k:
+        if k & 1:
+            result = _p256_add(result, addend)
+        addend = _p256_double(addend)
+        k >>= 1
+    return result
+
+
+def _p256_ecdh_x(private_d, server_point):
+    shared = _p256_mul(private_d, server_point)
+    if shared is None:
+        raise ValueError("ECDH point at infinity")
+    return shared[0].to_bytes(32, "big")
+
+
+def _sec1_export_public(point):
+    return b"\x04" + point[0].to_bytes(32, "big") + point[1].to_bytes(32, "big")
+
+
+def _sec1_import_public(data):
+    raw = bytes(data or b"")
+    if len(raw) == 65 and raw[0] == 4:
+        x = int.from_bytes(raw[1:33], "big")
+        y = int.from_bytes(raw[33:65], "big")
+        return (x, y)
+    if len(raw) == 33 and raw[0] in (2, 3):
+        x = int.from_bytes(raw[1:], "big")
+        y2 = (pow(x, 3, _P256_P) - 3 * x + _P256_B) % _P256_P
+        y = pow(y2, (_P256_P + 1) // 4, _P256_P)
+        if (y * y) % _P256_P != y2:
+            raise ValueError("point not on curve")
+        if (y & 1) != (raw[0] & 1):
+            y = _P256_P - y
+        return (x, y)
+    raise ValueError("invalid P-256 SEC1 public key")
+
+
+def _derive_key(session_id, shared_x):
+    prk = hmac.new(session_id.encode("ascii"), shared_x, hashlib.sha256).digest()
+    return hmac.new(prk, b"v2-session\x01", hashlib.sha256).digest()
+
+
+# ============ HTTP（纯 urllib） ============
+
+def _http_post(url, body, headers, timeout=30):
+    request = urllib.request.Request(url, data=body, headers=headers, method="POST")
+    try:
+        response = urllib.request.urlopen(request, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        raise RuntimeError("HTTP %s: %s" % (error.code, error.read(200)))
+    except urllib.error.URLError as error:
+        raise RuntimeError("request failed: %s" % (error.reason,))
+    content = response.read()
+    encoding = response.headers.get("Content-Encoding", "")
+    if "gzip" in encoding.lower() or content[:2] == b"\x1f\x8b":
+        try:
+            content = gzip.decompress(content)
+        except Exception:
+            pass
+    return content
+
+
+def _http_get(url, headers, timeout=30):
+    request = urllib.request.Request(url, headers=headers, method="GET")
+    try:
+        response = urllib.request.urlopen(request, timeout=timeout)
+    except urllib.error.HTTPError as error:
+        return error.code, error.read(200)
+    except urllib.error.URLError as error:
+        raise RuntimeError("request failed: %s" % (error.reason,))
+    content = response.read()
+    encoding = response.headers.get("Content-Encoding", "")
+    if "gzip" in encoding.lower() or content[:2] == b"\x1f\x8b":
+        try:
+            content = gzip.decompress(content)
+        except Exception:
+            pass
+    return response.status, content
+
+
+# ============ 协议客户端 ============
+
+class _GuluProtocol:
+    def __init__(self, timeout=60):
+        self.timeout = timeout
+        self.session_id = ""
+        self.session_key = b""
+        self.device_id = secrets.token_hex(8)
+        self.request_id = 0
+        self.players = {}
+        self.parsers = {}
+        self.last_detail_error = ""
+        self.app_version = APP_VERSION
+        self._version_queue = []
+        self._version_adopted = False
+        self.lock = threading.RLock()
+
+    def _post(self, body, header_name, header_value, extra_headers=None):
+        headers = {
+            "User-Agent": USER_AGENT, header_name: header_value,
+            "Content-Type": "application/x-protobuf", "Accept-Encoding": "gzip",
+            "Content-Length": str(len(body)), "Host": "103.45.132.22:19987",
+        }
+        if extra_headers:
+            headers.update(extra_headers)
+        return _http_post(API_URL, body, headers, self.timeout)
+
+    def handshake(self):
+        private_d = int.from_bytes(secrets.token_bytes(32), "big") % (_P256_N - 1) + 1
+        public_point = _p256_mul(private_d, _P256_G)
+        public_key = _sec1_export_public(public_point)
+        capabilities = _field_varint(1, 1) + _field_varint(2, 0) + _field_varint(3, 1)
+        request = (_field_bytes(1, public_key) + _field_bytes(2, b"1.0.0")
+                   + _field_bytes(3, capabilities))
+        handshake_key = secrets.token_hex(16)
+        iv = secrets.token_bytes(16)
+        encrypted = base64.b64encode(
+            iv + _aes256_cbc_encrypt(handshake_key.encode("ascii"), iv,
+                                     zlib.compress(request, 4)))
+        content = self._post(encrypted, "x-handshake-key", handshake_key)
+        raw = base64.b64decode(content)
+        response_cipher_key = handshake_key.encode("ascii")
+        plain = zlib.decompress(
+            _aes256_cbc_decrypt(response_cipher_key, raw[:16], raw[16:]))
+        session_id = _field_value(plain, 1, wire=2)
+        server_public = _field_value(plain, 2, wire=2)
+        if not session_id or not server_public:
+            raise RuntimeError("invalid handshake response")
+        self.session_id = session_id.decode("ascii")
+        server_point = _sec1_import_public(server_public)
+        shared_x = _p256_ecdh_x(private_d, server_point)
+        self.session_key = _derive_key(self.session_id, shared_x)
+        self.request_id = 0
+
+    def _encrypt(self, data):
+        nonce = secrets.token_bytes(12)
+        ciphertext, tag = _aes256_gcm_encrypt(self.session_key, nonce, _raw_deflate(data))
+        return nonce + ciphertext + tag
+
+    def _decrypt(self, data):
+        if len(data) < 28:
+            raise ValueError("invalid GCM payload")
+        nonce = data[:12]
+        ciphertext = data[12:-16]
+        tag = data[-16:]
+        compressed = _aes256_gcm_decrypt(self.session_key, nonce, ciphertext, tag)
+        return zlib.decompress(compressed, -15)
+
+    def request(self, method, payload=b"", scope=3, extra_headers=None):
+        try:
+            return self._request_once(method, payload, scope, extra_headers)
+        except RuntimeError as error:
+            message = str(error)
+            if ("版本已停用" not in message and "未登记" not in message) \
+                    or not self._version_queue:
+                raise
+            self.app_version = self._version_queue.pop(0)
+            self._version_adopted = True
+            self.reset_session()
+            self.handshake()
+            self.boot()
+            return self._request_once(method, payload, scope, extra_headers)
+
+    def _request_once(self, method, payload=b"", scope=3, extra_headers=None):
+        with self.lock:
+            if not self.session_id:
+                self.handshake()
+            self.request_id += 1
+            request_id = self.request_id
+            core = (_field_varint(1, request_id) + _field_varint(2, scope)
+                    + _field_varint(3, method) + _field_bytes(4, self.device_id)
+                    + _field_bytes(5, b"") + _field_bytes(6, payload)
+                    + _field_varint(7, int(time.time() * 1000)))
+            body = _field_varint(1, request_id) + _field_bytes(2, self._encrypt(core))
+            content = self._post(body, "x-session-id", self.session_id,
+                                 extra_headers=extra_headers)
+            encrypted = _field_value(content, 2, wire=2)
+            if encrypted is None:
+                error = _text(_field_value(content, 3, b"", wire=2))
+                raise RuntimeError(error or "server rejected request")
+            plain = self._decrypt(encrypted)
+            status = _text(_field_value(plain, 3, b"", wire=2))
+            if status and status not in ("ok", "success"):
+                raise RuntimeError(status)
+            return plain
+
+    def boot(self):
+        now_us = int(time.time() * 1_000_000)
+        app = (_field_bytes(1, "咕噜咕噜") + _field_bytes(2, self.app_version)
+               + _field_bytes(3, b"com.hehefankuai.app") + _field_bytes(4, APP_SIGNATURE)
+               + _field_bytes(5, BUILD_NUMBER) + _field_varint(6, now_us)
+               + _field_varint(7, now_us))
+        device = (_field_bytes(1, self.device_id) + _field_varint(2, 1)
+                  + _field_bytes(3, b"15") + _field_bytes(4, b"Redmi K50 Ultra")
+                  + _field_bytes(5, b"Redmi/diting/diting:15/AQ3A.240912.001/OS2.0.215.0.VOACNXM:user/release-keys")
+                  + _field_bytes(6, b"Redmi") + _field_bytes(7, b"qcom")
+                  + _field_varint(8, 0) + _field_bytes(9, b"unknown")
+                  + _field_bytes(10, DEVICE_BUILD) + _field_varint(11, 0)
+                  + _field_varint(12, 35))
+        payload = (_field_bytes(1, b"v2") + _field_bytes(2, b"android")
+                   + _field_bytes(3, b"gulu") + _field_bytes(4, app)
+                   + _field_bytes(5, device))
+        response = self.request(0, payload, scope=1)
+        config = _field_value(response, 4, b"", wire=2)
+        players = {}
+        for item in _field_values(config, 4, wire=2):
+            code = _text(_field_value(item, 3, b"", wire=2))
+            if not code:
+                continue
+            parser_ids = []
+            for packed in _field_values(item, 8, wire=2):
+                parser_ids.extend(_packed_varints(packed))
+            players[code] = {"id": _field_value(item, 1, 0, wire=0),
+                             "name": _text(_field_value(item, 4, b"", wire=2)),
+                             "parser_ids": parser_ids}
+        parsers = {}
+        for item in _field_values(config, 7, wire=2):
+            parser_id = _field_value(item, 1, 0, wire=0)
+            if parser_id:
+                parsers[parser_id] = {
+                    "name": _text(_field_value(item, 2, b"", wire=2)),
+                    "url": _text(_field_value(item, 3, b"", wire=2)),
+                    "mode": _text(_field_value(item, 4, b"", wire=2)),
+                    "result_key": _text(_field_value(item, 10, b"url", wire=2)),
+                    "server": bool(_field_value(item, 20, 0, wire=0))}
+        self.players = players
+        self.parsers = parsers
+        self._adopt_latest_version(config)
+
+    @staticmethod
+    def _version_key(version):
+        try:
+            return tuple(int(x) for x in str(version).split("."))
+        except ValueError:
+            return (0,)
+
+    def _adopt_latest_version(self, config):
+        """boot 响应 config 的子消息里带版本信息（field3=版本串，field4=版本码），
+        取最大者；比当前声明新则采纳并同会话 re-boot 一次，免得下次停用又无数据。"""
+        if self._version_adopted:
+            return
+        candidates = []
+        for _n, _w, sub in _parse_fields(config):
+            if _w != 2:
+                continue
+            try:
+                ver = _text(_field_value(sub, 3, b"", wire=2))
+                code = _field_value(sub, 4, None, wire=0)
+            except Exception:
+                continue
+            if code is not None and re.fullmatch(r"\d+\.\d+\.\d+", ver or ""):
+                candidates.append(ver)
+        if not candidates:
+            return
+        queue = sorted(set(candidates), key=self._version_key, reverse=True)
+        if self.app_version not in queue:
+            queue.append(self.app_version)
+        latest = queue[0]
+        self._version_queue = [v for v in queue if v != latest]
+        if self._version_key(latest) > self._version_key(self.app_version):
+            self.app_version = latest
+            self._version_adopted = True
+            self.boot()
+
+    def search(self, keyword, page=1, limit=21, category_id="", genre="", area="",
+               sort="vod_hits_month", year="", lang=""):
+        sort = str(sort or "vod_hits_month")
+        filters = _field_bytes(18, sort.encode("utf-8")) + _field_varint(19, 1)
+        category_id = str(category_id or "").strip()
+        if category_id:
+            filters += _field_bytes(3, category_id) + _field_bytes(4, category_id)
+        genre = str(genre or "").strip()
+        if genre:
+            filters += _field_bytes(8, genre)
+        area = str(area or "").strip()
+        if area:
+            filters += _field_bytes(6, area)
+        year = str(year or "").strip()
+        if year:
+            filters += _field_bytes(12, year.encode("utf-8"))
+        lang = str(lang or "").strip()
+        if lang:
+            filters += _field_bytes(7, lang.encode("utf-8"))
+        payload = (_field_bytes(1, keyword) + _field_varint(2, int(page))
+                   + _field_varint(3, int(limit)) + _field_bytes(5, filters))
+        response = self.request(61, payload)
+        data = _field_value(response, 4, b"", wire=2)
+        videos = []
+        for message in _field_values(data, 1, wire=2):
+            videos.append({
+                "vod_id": str(_field_value(message, 1, 0, wire=0)),
+                "vod_name": _text(_field_value(message, 3, b"", wire=2)),
+                "vod_pic": _text(_field_value(message, 6, b"", wire=2)),
+                "vod_remarks": _text(_field_value(message, 11, b"", wire=2)),
+            })
+        page_info = _field_value(data, 2, b"", wire=2)
+        return {"videos": videos,
+                "page": _field_value(page_info, 1, int(page), wire=0),
+                "pagecount": _field_value(page_info, 3, 1, wire=0),
+                "limit": _field_value(page_info, 2, int(limit), wire=0),
+                "total": _field_value(page_info, 4, len(videos), wire=0)}
+
+    def detail(self, vod_id):
+        self.last_detail_error = ""
+        payload = (_field_varint(1, int(vod_id)) + _field_bytes(3, self.app_version)
+                   + _field_bytes(4, b"1") + _field_varint(5, 1))
+        response = self.request(62, payload,
+                                extra_headers={"x-player-page-protection": "1"})
+        data = _field_value(response, 4, b"", wire=2)
+        name = _text(_field_value(data, 5, b"", wire=2))
+        guard_text = " ".join(
+            [_text(_field_value(data, field, b"", wire=2)) for field in (5, 13, 21)]
+            + [_text(_field_value(source, 1, b"", wire=2))
+               for source in _field_values(data, 75, wire=2)]).lower()
+        if any(marker in guard_text for marker in VERSION_GUARD_MARKERS):
+            self.last_detail_error = "server_version_guard"
+            return None
+        if not name or name.startswith("最新版本下载地址") or _field_value(data, 1, 0, wire=0) == 0:
+            self.last_detail_error = "invalid_detail"
+            return None
+        sources = []
+        for source in _field_values(data, 75, wire=2):
+            code = _text(_field_value(source, 1, b"", wire=2))
+            if not code or code.startswith("__v99_"):
+                continue
+            config = self.players.get(code, {})
+            episodes = []
+            for episode in _field_values(source, 2, wire=2):
+                episode_id = _text(_field_value(episode, 3, b"", wire=2))
+                if not episode_id:
+                    continue
+                episodes.append({
+                    "index": _field_value(episode, 1, len(episodes) + 1, wire=0),
+                    "id": episode_id,
+                    "name": _text(_field_value(episode, 4, b"", wire=2)) or "第%d集" % (len(episodes) + 1)})
+            if episodes:
+                sources.append({"code": code,
+                                "name": config.get("name", code),
+                                "parser_id": (config.get("parser_ids") or [0])[0],
+                                "episodes": episodes})
+        return {"id": str(_field_value(data, 1, vod_id, wire=0)),
+                "actor": ",".join(t for t in (_text(v) for v in _field_values(data, 17, wire=2)) if t),
+                "director": _text(_field_value(data, 18, b"", wire=2)),
+                "name": name, "pic": _text(_field_value(data, 13, b"", wire=2)),
+                "remarks": _text(_field_value(data, 22, b"", wire=2)),
+                "content": _text(_field_value(data, 21, b"", wire=2)),
+                "area": _text(_field_value(data, 28, b"", wire=2)),
+                "year": _text(_field_value(data, 30, b"", wire=2)),
+                "sources": sources}
+
+    def play(self, parser_id, play_id):
+        payload = _field_varint(1, int(parser_id)) + _field_bytes(2, play_id)
+        response = self.request(69, payload)
+        data = _field_value(response, 4, b"", wire=2)
+        return _text(_field_value(data, 2, b"", wire=2))
+
+    def reset_session(self):
+        self.session_id = ""
+        self.session_key = b""
+        self.request_id = 0
+
+_GULU_CACHE = None
+
+
+def _gulu_live_entries():
+    global _GULU_CACHE
+    if _GULU_CACHE is not None:
+        return _GULU_CACHE
+    entries = []
+    try:
+        proto = _GuluProtocol()
+        proto.handshake()
+        proto.boot()
+        items, page = [], 1
+        while True:
+            r = proto.search("", page, 50, "60")
+            vids = r.get("videos", [])
+            if not vids:
+                break
+            items.extend(vids)
+            if page >= (r.get("pagecount") or 1):
+                break
+            page += 1
+        seen = set()
+        for v in items:
+            try:
+                d = proto.detail(v["vod_id"])
+            except Exception:
+                continue
+            if not d:
+                continue
+            for s in d.get("sources", []):
+                for ep in s.get("episodes", []):
+                    url = ep.get("id", "")
+                    name = ep.get("name") or d["name"]
+                    if url.startswith("http"):
+                        if (name, url) not in seen:
+                            seen.add((name, url))
+                            entries.append((name, url))
+                    elif url:
+                        try:
+                            u = proto.play(s.get("parser_id", 0), url)
+                        except Exception:
+                            u = ""
+                        if u and (name, u) not in seen:
+                            seen.add((name, u))
+                            entries.append((name, u))
+    except Exception:
+        entries = []
+    _GULU_CACHE = entries
+    return entries
+
+
+def _fetch_entries(src_url):
+    """按源地址取条目：咕噜源走协议现拉，其余源照旧拉表解析。"""
+    if src_url.startswith("gulu://"):
+        return _gulu_live_entries()
+    return parse_list(fetch_text(src_url))
 
 
 # ---------------------------------------------------------------- 测速与校验
@@ -1134,7 +2053,7 @@ def _main_incremental(template, index, prev, t_start, votes):
         candidates = {}
         for src_name, src_url in SOURCES:
             try:
-                entries = parse_list(fetch_text(src_url))
+                entries = _fetch_entries(src_url)
             except Exception as e:
                 src_stats.append(f"{src_name}: 抓取失败 {e}")
                 continue
@@ -1310,7 +2229,7 @@ def main():
     src_stats = []
     for src_name, src_url in SOURCES:
         try:
-            entries = parse_list(fetch_text(src_url))
+            entries = _fetch_entries(src_url)
         except Exception as e:
             src_stats.append(f"{src_name}: 抓取失败 {e}")
             continue
