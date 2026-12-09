@@ -254,3 +254,25 @@ url:http://198.204.228.26/live/hljwshd.m3u8
 url:http://107.150.60.122/live/hljwshd.m3u8
 # CCTV-1 源一（120.76.248.139 bfgd 号池 4200000489）：2026-12-09 拉帧实证画面是西藏卫视（XZTV 台标、《薛平贵与王宝钏》），串台。bfgd 是号池线、内容可能轮换，但源一挂错台不可接受，先拉黑；CCTV-1 仍剩 74.91 cctv1hd 等 2 条真线。日后想放回删此行即可。
 url:http://120.76.248.139/live/bfgd/4200000489.m3u8
+
+# ============ 2026-12-09 拉帧巡检新增（整站 1 + 单条 10） ============
+# 【整站】47.97.252.137 的 :8088/daili 代理池：成品里 7 条线（风云音乐、怀旧剧场、央视台球、高尔夫网球、兵器科技、女性时尚、电视指南）拉帧全是卖药购物广告（冬虫夏草/唐可通/铁古丹/鹿茸，400 电话，无台标），7/7 无一真台；世界地理一条线还 301 跳进这台。整站拉黑，日后想放回删此行即可。
+host:47.97.252.137
+# CCTV-13 线2（河北台活动流 event.pull.hebtv.com/jishi/cp1）：拉帧是 TVU 发送机测试图（彩条+时钟），根本不是新闻画面。占位馈源，只拉这一条，hebtv 其它线（如河北卫视 live101）不动。
+url:https://event.pull.hebtv.com/jishi/cp1.m3u8
+# CCTV-13 线3（浙江蓝天 lantian channel21）：拉帧实证是中国蓝新闻画面（右上「直播 中国蓝新闻」台标），挂 CCTV-13 名下是串台。蓝天系统是浙江官方流、只是贴错标签，只拉这一条。
+url:http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
+# 河南卫视线3（河南台官方 lypd）：拉帧实证是梨园频道（戏曲舞台、石家庄评剧院演出字幕），不是河南卫视。官方流贴错台，只拉这一条，hntv 其它线不动。
+url:https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
+# 黑龙江卫视线3（浙江蓝天 SXyuyao3）：拉帧实证台标是「姚江文化」（浙江余姚的地方台），串台。只拉这一条。
+url:http://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
+# 延边卫视三条线全是同一个浙江新昌的流（SXxinchang2），拉帧是眼科广告+生活频道台标，跟延边卫视毫无关系；地址还带垃圾后缀。三条全拉。
+url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8$LR•IPV4『线路20』
+url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
+url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8##http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
+# 西藏卫视线2（59.39.89.130 台号 0125_3）：两抓拉帧都是浙江卫视（台标+《父母爱情》），串台实锤。只拉这一条，同机其它台号不动。
+url:http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0
+# 江苏卫视线3（107.150.60.122 jswshd）：拉帧是「五活百岁汤」卖药讲座，同台线1/线2 同时段是正剧，注药广告实锤。同机有真线（cctv6hd 等），只拉这一条。
+url:http://107.150.60.122/live/jswshd.m3u8
+# CHC家庭影院线1（192.151.150.154 chcjt）：拉帧是「唐可通」订购广告，同台线2 同时段是正经电影，注药广告。只拉这一条。
+url:http://192.151.150.154/live/chcjt.m3u8
