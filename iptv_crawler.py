@@ -86,8 +86,7 @@ SOURCES = [
     ("imDazui-5000", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/5000%E4%B8%AA%E7%9B%B4%E6%92%AD%E6%BA%90%E5%85%A8%E9%83%A8%E6%9C%89%E6%95%88.m3u"),  # +43
     ("imDazui-ahyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%AE%89%E5%BE%BD%E7%A7%BB%E5%8A%A8.m3u"),  # +32
     ("imDazui-zjyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E6%B5%99%E6%B1%9F%E7%A7%BB%E5%8A%A8.m3u"),  # 2026-12-10 新增：浙江移动 IPTV（170 台），锁浙江移动网，海外验线会冤杀，已加信任放行；用户家里实测杭州 4 台全通
-    ("cztv", "https://raw.githubusercontent.com/manyingtv/zijia-iptv/main/cztv.m3u"),  # 2026-12-10 新增：浙江广电官方 CDN（9 台，ali-m-l.cztv.com），公开直链，用户家里实测能播；推进豁免已覆盖 cztv.com
-    ("huzhou", "https://raw.githubusercontent.com/manyingtv/zijia-iptv/main/huzhou.m3u"),  # 2026-12-10 新增：湖州传媒官方流（3 台，hugd.com 签名至 2042 年），自建源文件，信任放行；原 MANUAL_KEEP 已清空
+    ("cztv", "https://raw.githubusercontent.com/manyingtv/zijia-iptv/main/cztv.m3u"),  # 2026-12-10 新增：浙江广电官方 CDN（9 台）+ 湖州传媒（3 台），共 12 台，自建源文件；广电公开直链走正常验线，湖州 hugd.com 信任放行
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
     ("spider-domestic", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/domestic.m3u"),  # +48
