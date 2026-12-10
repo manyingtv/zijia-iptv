@@ -1841,18 +1841,41 @@ def _sort_key(item):
 
 
 def _gulu_trusted(url):
-    """咕噜中转线是否可信（只认当轮现拉目录）。
-    咕噜中转在海外拉不到流（404/403/空响应/302），但家里能播，海外验线会误杀；
-    目录是咕噜 app 协议当轮现拉的，目录里有才信，掉了目录的下轮就摘，不会烂。
-    另加中转站存活检查：端口不通说明中转站挂了，这轮所有咕噜线都不信任。
-    返回 True=目录里有（信）；False=目录里没有（掉目录，摘）；
-    None=目录没拉到或地址里没 id（不判，走正常验线）。"""
+    """咕噜中转线是否可信：实测中转站回包，不只认目录。
+    2026-12-10 实测：带 token 拉中转地址，活台回 302（跳转到流），死台回 200
+    + JSON {"code":404,"msg":"未找到对应的频道配置"}。海外能分出活死，不用瞎信目录。
+    流程：先查中转站端口通不通（不通则全不信任）；再实拉地址看回包（302=活，
+    404 JSON=死）；拉不到/回包看不懂时，退回认目录（目录里有就信，没有就摘；
+    目录没拉到不判，走正常验线）。
+    返回 True=活（信）；False=死（摘）；None=没法判（不判，走正常验线）。"""
     if _GULU_RELAY_HOST not in url:
-        return None
-    if not _GULU_CACHE:
         return None
     if not _gulu_relay_alive():
         return False
+    # 实拉地址看回包：302=活台，200+404 JSON=死台
+    try:
+        import urllib.request
+        import urllib.error
+        req = urllib.request.Request(url, method="GET")
+        # 不跟 302，只看状态码；302 会抛 HTTPError，抓 code 判
+        opener = urllib.request.build_opener(NoRedirect())
+        try:
+            resp = opener.open(req, timeout=5)
+            status = resp.status
+            body = resp.read(200).decode("utf-8", "ignore") if status == 200 else ""
+        except urllib.error.HTTPError as e:
+            status = e.code
+            body = e.read(200).decode("utf-8", "ignore") if status == 200 else ""
+        if status == 302:
+            return True
+        if status == 200 and '"code":404' in body.replace(" ", ""):
+            return False
+        # 其他回包看不懂，退回认目录
+    except Exception:
+        # 拉不到（超时/403 等），退回认目录
+        pass
+    if not _GULU_CACHE:
+        return None
     try:
         q = urllib.parse.urlparse(url).query
         uid = urllib.parse.parse_qs(q).get("id", [None])[0]
@@ -1869,6 +1892,11 @@ def _gulu_trusted(url):
         if _id == uid:
             return True
     return False
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT):
