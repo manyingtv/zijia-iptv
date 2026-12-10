@@ -155,49 +155,20 @@ host:38.75.136.137
 # 源三：咕噜 migu 线（id=cctv6），只拉这一条，咕噜其它台的 migu 线不动；
 # 咕噜地址里的 token 经核对跨班稳定，整条地址拉黑有效。
 url:http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236294/index.m3u8
-url:http://110.42.52.180:6688/zb/migu.php?token=ZY-ce26fFcIw4b2I1keSY5OXTxG6GDxhjdu%2BUU3jp2YU4c6hQ&id=cctv6&zy.m3u8
-
-# ============ 2026-12-10 CCTV-7 源一加载失败（用户电视实测） ============
-# CCTV-7 源一是咕噜 cctv.php 线（id=cctv7），在家加载失败，只拉这一条；
-# 源二、源三（两条裸 IP 线）不动，下一班源二变源一。
-url:http://110.42.52.180:6688/zb/cctv.php?token=ZY-d6bdG0E4ooDRf8fP0%2Btwgm9JWHwV%2FAKC7DskCUcgly2ObA&id=cctv7&zy.m3u8
-
-# ============ 2026-12-10 CCTV-8 源二不好（用户电视实测） ============
-# CCTV-8 源二是咕噜 migu 线（id=cctv8），只拉这一条；
-# 源一咕噜 live、源三裸 IP 线不动，下一班源三变源二。
-url:http://110.42.52.180:6688/zb/migu.php?token=ZY-06f4dXJnA%2BqIDJ5jEdm9%2FFUbahGY91Bdp48RlcQ3RIpl%2Bw&id=cctv8&zy.m3u8
 
 
-# ============ 2026-12-10 CCTV-10 源二加载失败（用户电视实测） ============
-# CCTV-10 源二是咕噜 cctv.php 线（id=cctv10），在家加载失败，只拉这一条；
-# 源一咕噜 live、源三裸 IP 线不动，下一班源三变源二。
-url:http://110.42.52.180:6688/zb/cctv.php?token=ZY-3555gmjdM4RgiieVHWD8%2BYvbE9IxzusW2RGG7gsp0no7qg&id=cctv10&zy.m3u8
 
-# ============ 2026-12-10 CCTV-12 源二加载失败（用户电视实测） ============
-# CCTV-12 源二是咕噜 cctv.php 线（id=cctv12），在家加载失败，只拉这一条；
-# 源一 kankanlive、源三裸 IP 线不动，下一班源三变源二。
-# 注：cctv.php 路已坏 3 条（CCTV-7、10、12），只剩 CCTV-1、2 两条未验。
-url:http://110.42.52.180:6688/zb/cctv.php?token=ZY-ccd4kzw3lOStSuVRAWs4QjdbWOqgQj33%2B4S0zxMmEAOa%2BQ&id=cctv12&zy.m3u8
 
-# ============ 2026-12-10 CCTV-1 源三加载失败（用户电视实测） ============
-# CCTV-1 源三是咕噜 cctv.php 线（id=cctv1），在家加载失败，只拉这一条；
-# 源一浙江移动、源二咕噜 live 不动。
-# 注：cctv.php 路已坏 4 条（CCTV-1、7、10、12），只剩 CCTV-2 一条未验。
-url:http://110.42.52.180:6688/zb/cctv.php?token=ZY-034epa4uamklcu8VN47oP4iyI25q%2FpAq9bhCFQ0dYmaTHQ&id=cctv1&zy.m3u8
 
-# ============ 2026-12-10 CCTV-2 源二、源三加载失败（用户电视实测） ============
-# CCTV-2 源二是咕噜 cctv.php 线（id=cctv2），源三是裸 IP 线
-# （120.76.248.139/live/bfgd/4200000061），在家都加载失败，只拉这两条；
-# 源一 kankanlive 不动，下一班 CCTV-2 只剩源一。
-# 注：cctv.php 路 5 条全坏（CCTV-1、2、7、10、12），这路在家基本不可用。
-url:http://110.42.52.180:6688/zb/cctv.php?token=ZY-90aewUWuvYjBT5FTlBBCcaBKZVDc7S8mmMc0F88WmlVcbw&id=cctv2&zy.m3u8
+
+
 url:http://120.76.248.139/live/bfgd/4200000061.m3u8
 
 # ============ 2026-12-10 咕噜 cctv.php 整路拉黑（用户令：直接把整条拉黑） ============
 # cctv.php 路 5 条全坏（CCTV-1、2、7、10、12，家里全是加载失败），不用一条条拉了。
 # urlcontains 拦地址里含 /zb/cctv.php 的全部，以后新进的 cctv.php 线也进不来；
 # 只拦这一路，咕噜 live.php、migu.php 等其它路不动。
-# 注：上面 5 条逐条 url: 仍留着当备份，老版爬虫不认 urlcontains 时照样能拦。
+# 注：上面 5 条逐条 url: 2026-12-10 晚已清掉，整路拉黑已覆盖，不留备份。
 urlcontains:/zb/cctv.php
 
 # ============ 2026-12-10 咕噜 zb 路全线拉黑（用户令：zb 路全线拉黑） ============
@@ -207,6 +178,8 @@ urlcontains:/zb/cctv.php
 # 注意：只有 zb 线的 154 台会跟着掉（先锋乒羽、法治天地、上海新闻综合、
 # 山东新闻等地方台为主），总台数约从 648 掉到约 494。如要恢复，删掉这一行即可。
 urlcontains:/zb/
+# 注：2026-12-10 晚已清掉 7 条逐条 zb 地址（CCTV-1、2、6 migu、7、8 migu、10、12 cctv/migu），
+# 均被本行整路拉黑覆盖，逐条的留着多余。
 
 # ============ 2026-12-10 198.204.228.26 整机拉黑（用户令：拉黑） ============
 # 这台 24 条逐条广告线已全清，改整机拉黑；代价是同机 2 条好线也掉：
