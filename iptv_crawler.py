@@ -57,6 +57,7 @@ from urllib.parse import quote
 SOURCES = [
     # 2026-12-10 咕噜排最前（用户拍板）：咕噜 707 条线是现行名单最大供货方，放精品源前面优先测。
     ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
+    ("YueChan-GNTV", "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/GNTV.m3u"),  # 2026-12-10 新增：用户从 fiihxrt 猫源 Da 直播里翻出的源头，124 台，港台新闻 cloudfront 直链 + 浙江地方 ali-xwl 线；对模板 11 台台湾新闻 + 浙江全套/地方有补
     # 2026-12-04 精品源置顶（用户拍板）：候选池按源表顺序填、每台最多测 20 条，
     # 排后面轮不上测；精品源放前面优先测，好坏仍由三道关筛。
     ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
