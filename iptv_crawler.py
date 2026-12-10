@@ -1655,6 +1655,25 @@ class _GuluProtocol:
         self.request_id = 0
 
 _GULU_CACHE = None
+_GULU_RELAY_ALIVE = None  # 中转站存活缓存：None=未查，True/False=查过
+
+
+def _gulu_relay_alive():
+    """咕噜中转站（110.42.52.180:6688）TCP 是否通。
+    只测端口通不通，不测流活不活——流活不活海外测不出来（海外拦和真死长一个样），
+    只能靠目录。端口都不通说明中转站挂了，这轮所有咕噜线都不信任。
+    结果缓存一轮，免得每条线都连一次。"""
+    global _GULU_RELAY_ALIVE
+    if _GULU_RELAY_ALIVE is not None:
+        return _GULU_RELAY_ALIVE
+    try:
+        import socket
+        s = socket.create_connection((_GULU_RELAY_HOST, 6688), timeout=3)
+        s.close()
+        _GULU_RELAY_ALIVE = True
+    except Exception:
+        _GULU_RELAY_ALIVE = False
+    return _GULU_RELAY_ALIVE
 
 
 def _gulu_live_entries():
@@ -1825,12 +1844,15 @@ def _gulu_trusted(url):
     """咕噜中转线是否可信（只认当轮现拉目录）。
     咕噜中转在海外拉不到流（404/403/空响应/302），但家里能播，海外验线会误杀；
     目录是咕噜 app 协议当轮现拉的，目录里有才信，掉了目录的下轮就摘，不会烂。
+    另加中转站存活检查：端口不通说明中转站挂了，这轮所有咕噜线都不信任。
     返回 True=目录里有（信）；False=目录里没有（掉目录，摘）；
     None=目录没拉到或地址里没 id（不判，走正常验线）。"""
     if _GULU_RELAY_HOST not in url:
         return None
     if not _GULU_CACHE:
         return None
+    if not _gulu_relay_alive():
+        return False
     try:
         q = urllib.parse.urlparse(url).query
         uid = urllib.parse.parse_qs(q).get("id", [None])[0]
