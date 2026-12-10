@@ -55,6 +55,8 @@ from urllib.parse import quote
 # 源表全部实拉验过（条数/模板内候选数见交付说明）；给的是别人现成的大列表，
 # 本爬虫只做聚合+校验，不依赖任何一家的配置通道。
 SOURCES = [
+    # 2026-12-10 咕噜排最前（用户拍板）：咕噜 707 条线是现行名单最大供货方，放精品源前面优先测。
+    ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
     # 2026-12-04 精品源置顶（用户拍板）：候选池按源表顺序填、每台最多测 20 条，
     # 排后面轮不上测；精品源放前面优先测，好坏仍由三道关筛。
     ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
@@ -69,7 +71,6 @@ SOURCES = [
     # 2026-12-04 晚新增主力（用户拍板）：yyyr-otz 是 iptv-api 的另一实例、机器聚合非精选，
     # 不算精品；但池子与 Guovin 不同，验时 534 条独家新货、能补 44 个缺台，当主力扩容用。
     ("yyyr-otz", "https://raw.githubusercontent.com/yyyr-otz/iptv-api/master/output/result.m3u"),  # 主力（iptv-api 实例）
-    ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
     ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
     ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
