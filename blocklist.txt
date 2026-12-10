@@ -27,6 +27,8 @@ host:4gtv.cnlive.club
 
 # 阿里 CDN 音频轨专供（piccpndali）：供的全是各央视台的广播版（/audio/ 路径、配 Online Radio 图冒充画面），名单里 5 条全是这种货、零正经视频，整站拉黑（2026-12-07 用户拍板）
 host:piccpndali.v.myalicdn.com
+# 咪咕 CDN（gslbmgsplive.miguvideo.com）：地址是现算的、有效期只有几个小时，爬虫每天 06:23 捡到的到晚上就过期死了，占着源一误事；咪咕走电视服务现算现取，不走爬虫（2026-12-10 用户拍板）
+host:gslbmgsplive.miguvideo.com
 
 # 海外小服务器 69.30.245.50：只供 5 条央视线（CCTV-3/6/7/8/10，源头是 Guovin 的表、Auroragzyx 带 1 条），整台拉黑；只拦这台机器，不影响 Guovin 供别的好线（2026-12-07 用户拍板）
 # 【拉回备注】这台是调度线、源端内容是真的（CCTV-6 那条抽帧验过真台），坏的是国内落点，落点轮换后有可能自己变好。5 条地址逐条状态：
