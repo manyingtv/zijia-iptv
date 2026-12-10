@@ -1794,17 +1794,24 @@ def _download_bytes(url, cap):
 _GULU_RELAY_HOST = "110.42.52.180"
 
 
-def _is_direct(url):
-    """是否直连线（不走中转）。咕噜中转线走 110.42.52.180:6688 一台中转，
-    是中转线，排在直连线后面；其余线都是直连。排序用：直连在前、中转在后，
-    各组内再按速度排。不钉死某个具体站名，只分直连/中转两类。"""
-    return _GULU_RELAY_HOST not in url
+def _line_tier(url):
+    """台内分档：0=直连，1=中转，2=第三方。
+    直连：不走咕噜中转、也不在 dsdq 变脸池里，直通源站/CDN。
+    中转：走咕噜中转 110.42.52.180:6688（多一跳）。
+    第三方：dsdq 变脸池（同一地址时而真台时而广告，聚合转售）。
+    排序：直连在前、中转居中、第三方垫后；档内再按速度排。
+    不钉死某个具体站名，只按直连/中转/第三方三档分。"""
+    if _GULU_RELAY_HOST in url:
+        return 1
+    if "dsdq" in url:
+        return 2
+    return 0
 
 
 def _sort_key(item):
-    """台内排序：直连线在前、中转线在后；组内按海外测速从快到慢、延迟从小到大。"""
+    """台内排序：直连在前、中转居中、第三方垫后；档内按海外测速从快到慢、延迟从小到大。"""
     u, sp, la = item
-    return (0 if _is_direct(u) else 1, -sp, la)
+    return (_line_tier(u), -sp, la)
 
 
 def _gulu_trusted(url):
