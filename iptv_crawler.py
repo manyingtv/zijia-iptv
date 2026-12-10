@@ -419,12 +419,14 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) zijia-iptv-crawle
 
 # ---------------------------------------------------------------- 名称归一
 # 结尾噪声词：反复剥掉（如 湖南卫视高清 → 湖南卫视）
+# 注意：4K/8K 绝不能当噪声去掉——CCTV-4K 和 CCTV-8K 洗完会撞成同一个
+# “CCTV”，4K 的线全挂到 8K 名下、4K 永远 0 条线（2026-12-10 实锤）。
 _TAIL_NOISE = [
     "高清", "超清", "标清", "蓝光", "频道", "直播", "综合",
-    "1080P", "720P", "576P", "2160P", "FHD", "UHD", "HD", "4K", "8K",
+    "1080P", "720P", "576P", "2160P", "FHD", "UHD", "HD",
 ]
-# 任意位置的分辨率/编码噪声
-_ANY_NOISE = ["1080P", "720P", "2160P", "576P", "4K", "8K", "HEVC", "H265", "H.265"]
+# 任意位置的分辨率/编码噪声（4K/8K 同上，不列入）
+_ANY_NOISE = ["1080P", "720P", "2160P", "576P", "HEVC", "H265", "H.265"]
 # 归一后仍对不上的常见别名 → 模板归一名
 _ALIASES = {
     "CCTV4中文国际": "CCTV4",
@@ -1789,6 +1791,37 @@ def _download_bytes(url, cap):
     return bytes(data)
 
 
+_GULU_RELAY_HOST = "110.42.52.180"
+
+
+def _gulu_trusted(url):
+    """咕噜中转线是否可信（只认当轮现拉目录）。
+    咕噜中转在海外拉不到流（404/403/空响应/302），但家里能播，海外验线会误杀；
+    目录是咕噜 app 协议当轮现拉的，目录里有才信，掉了目录的下轮就摘，不会烂。
+    返回 True=目录里有（信）；False=目录里没有（掉目录，摘）；
+    None=目录没拉到或地址里没 id（不判，走正常验线）。"""
+    if _GULU_RELAY_HOST not in url:
+        return None
+    if not _GULU_CACHE:
+        return None
+    try:
+        q = urllib.parse.urlparse(url).query
+        uid = urllib.parse.parse_qs(q).get("id", [None])[0]
+    except Exception:
+        return None
+    if not uid:
+        return None
+    for _n, _u in _GULU_CACHE:
+        try:
+            _q = urllib.parse.urlparse(_u).query
+            _id = urllib.parse.parse_qs(_q).get("id", [None])[0]
+        except Exception:
+            continue
+        if _id == uid:
+            return True
+    return False
+
+
 def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT):
     """实拉一个候选过三道关，返回 (状态, 速率MiB/s, 延迟s)。
     seg_deadline/min_bytes/timeout 是测速关的口径，台湾慢线复测时放宽用。
@@ -1800,6 +1833,13 @@ def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT
     隔几秒重拉列表后序列号与分片表纹丝不动。
     拿不到实锤证据时一律放行——宁可放过，不可误杀。
     """
+    # 咕噜中转线：海外拉不到流会误杀，只认当轮目录（目录里有就放行，速率记 0
+    # 排最后；掉了目录就摘；目录没拉到时不判，走正常验线）。
+    g = _gulu_trusted(url)
+    if g is True:
+        return "ok", 0.0, 0.0
+    if g is False:
+        return "speed", 0.0, 0.0
     try:
         t0 = time.monotonic()
         req = urllib.request.Request(_quote_url(url), headers=UA)
