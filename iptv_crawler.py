@@ -371,9 +371,12 @@ HOME_BLOCKED_URLS = {
 # 整个脚本。文件格式：一行一条——
 #   host:域名      该域名及其子域名全拦
 #   url:完整地址   只拦这一条
+#   cidr:网段      该网段内全部 IP 全拦，如 cidr:38.75.136.0/24（2026-12-10 新增，
+#                   用户令：变脸池不要一条条拉，直接拉 IP 段）
 # 以 # 开头的是注释行。文件不存在时只用内置名单，不报错。
 _RT_BLOCKED_HOSTS = set(BLOCKED_HOSTS)
 _RT_BLOCKED_URLS = set(HOME_BLOCKED_URLS)
+_RT_BLOCKED_NETS = set()  # cidr 网段黑名单，如 38.75.136.0/24
 _BLOCKLIST_FILE_COUNT = [0]
 
 
@@ -393,8 +396,22 @@ def _load_blocklist_file():
                     if not val:
                         continue
                     if kind == "host":
-                        _RT_BLOCKED_HOSTS.add(val.lower())
-                        _BLOCKLIST_FILE_COUNT[0] += 1
+                        # host:38.75.136.0/24 这种写法也当网段处理
+                        if "/" in val:
+                            try:
+                                _RT_BLOCKED_NETS.add(ipaddress.ip_network(val, strict=False))
+                                _BLOCKLIST_FILE_COUNT[0] += 1
+                            except ValueError:
+                                pass
+                        else:
+                            _RT_BLOCKED_HOSTS.add(val.lower())
+                            _BLOCKLIST_FILE_COUNT[0] += 1
+                    elif kind in ("cidr", "net", "segment"):
+                        try:
+                            _RT_BLOCKED_NETS.add(ipaddress.ip_network(val, strict=False))
+                            _BLOCKLIST_FILE_COUNT[0] += 1
+                        except ValueError:
+                            pass
                     elif kind == "url":
                         _RT_BLOCKED_URLS.add(val)
                         _BLOCKLIST_FILE_COUNT[0] += 1
@@ -872,7 +889,10 @@ def usable_url(url):
     if any(host == b or host.endswith("." + b) for b in _RT_BLOCKED_HOSTS):
         return False
     if _is_ip(host):
-        return ipaddress.ip_address(host).version == 4
+        ip = ipaddress.ip_address(host)
+        if any(ip in net for net in _RT_BLOCKED_NETS):
+            return False
+        return ip.version == 4
     return True
 
 
