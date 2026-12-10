@@ -1794,6 +1794,19 @@ def _download_bytes(url, cap):
 _GULU_RELAY_HOST = "110.42.52.180"
 
 
+def _is_direct(url):
+    """是否直连线（不走中转）。咕噜中转线走 110.42.52.180:6688 一台中转，
+    是中转线，排在直连线后面；其余线都是直连。排序用：直连在前、中转在后，
+    各组内再按速度排。不钉死某个具体站名，只分直连/中转两类。"""
+    return _GULU_RELAY_HOST not in url
+
+
+def _sort_key(item):
+    """台内排序：直连线在前、中转线在后；组内按海外测速从快到慢、延迟从小到大。"""
+    u, sp, la = item
+    return (0 if _is_direct(u) else 1, -sp, la)
+
+
 def _gulu_trusted(url):
     """咕噜中转线是否可信（只认当轮现拉目录）。
     咕噜中转在海外拉不到流（404/403/空响应/302），但家里能播，海外验线会误杀；
@@ -2078,7 +2091,7 @@ def _main_incremental(template, index, prev, t_start, votes):
             if u in results:
                 sp, la = results[u]
                 good.append((u, sp, la))
-        good.sort(key=lambda x: (-x[1], x[2]))
+        good.sort(key=_sort_key)
         kept[nm] = good[:KEEP_PER_CHANNEL]
     print(f"复检完成：{len(carried_jobs)} 条里通过 {p1_pass} 条", flush=True)
 
@@ -2135,7 +2148,7 @@ def _main_incremental(template, index, prev, t_start, votes):
                     n_stale_new += 1
                 else:
                     n_speed_new += 1
-            good.sort(key=lambda x: (-x[1], x[2]))
+            good.sort(key=_sort_key)
             kept[nm] = good[:KEEP_PER_CHANNEL]
     else:
         src_stats.append("没有缺台，本轮未抓源")
@@ -2159,7 +2172,7 @@ def _main_incremental(template, index, prev, t_start, votes):
                    if u in results3 and u not in have]
             if add:
                 good = list(kept.get(nm, [])) + add
-                good.sort(key=lambda x: (-x[1], x[2]))
+                good.sort(key=_sort_key)
                 kept[nm] = good[:KEEP_PER_CHANNEL]
         print(f"老线复测 {len(retest)} 条，救回 {rescued_carry} 条", flush=True)
     c_pass = sum(1 for u in carried_jobs if u in results)
@@ -2411,7 +2424,7 @@ def main():
             elif rejects.get(u) == "stale":
                 n_stale += 1
         n_speed = len(tested_urls) - len(good) - n_fake - n_stale
-        good.sort(key=lambda x: (-x[1], x[2]))
+        good.sort(key=_sort_key)
         good = good[:KEEP_PER_CHANNEL]
         kept[nm] = good
         total_found += found
