@@ -407,6 +407,13 @@ MANUAL_KEEP = [
     ("湖州新闻综合", "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865"),
     ("湖州公共", "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e"),
     ("湖州文化娱乐", "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887"),
+    # 浙江移动 IPTV（hwltc.tv.cdn.zj.chinamobile.com）：锁浙江移动网，GitHub 海外机房
+    # 拉不到（超时）、每轮被第一关冤杀；2026-12-10 用户家里实测杭州 4 台全通，免测直入。
+    # 欢笑剧场/都市剧场同批试过、家里也播不了，不进。
+    ("杭州综合", "http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221230497/index.m3u8"),
+    ("杭州影视", "http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221230500/index.m3u8"),
+    ("杭州西湖明珠", "http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221230466/index.m3u8"),
+    ("杭州生活", "http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221230472/index.m3u8"),
 ]  # 手工保留：不经海外实测直接并入成品，以用户家里/电视实测为准
 ADVANCE_EXEMPT_HOSTS = ("cztv.com", "cztvcloud.com")  # 推进校验豁免：浙江广电官方云（cztv/中国蓝云），从海外看列表是冻结的（时移/区域策略），家里能看；只豁免"不推进"这一关，测速与假图照查
 WORKERS = 24                  # 并发测速线程数（克制，别把源站打挂）
