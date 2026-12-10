@@ -68,6 +68,8 @@ url:http://183.11.239.36:808/hls/94/index.m3u8
 url:http://61.136.172.236:9901/tsfile/live/0006_1.m3u8
 # CCTV-6 源一：浙江移动 hwltc 线，家里加载失败（2026-12-10 用户电视实测），hwltc 其它台不动
 url:http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236294/index.m3u8
+# CCTV-13 源一：wscdns 线，海外拉回 200、家里连接超时，家里打不开（2026-12-10 用户电视实测），只拉这一条
+url:https://ldncctvwbcdcnc.v.wscdns.com/ldncctvwbcd/cdrmldcctv13_1/index.m3u8
 # CCTV-2 源三：裸 IP 线，家里加载失败（2026-12-10 用户电视实测）
 url:http://120.76.248.139/live/bfgd/4200000061.m3u8
 
