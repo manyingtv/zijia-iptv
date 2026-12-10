@@ -57,7 +57,7 @@ from urllib.parse import quote
 SOURCES = [
     # 2026-12-10 咕噜排最前（用户拍板）：咕噜 707 条线是现行名单最大供货方，放精品源前面优先测。
     ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
-    ("YueChan-GNTV", "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/GNTV.m3u"),  # 2026-12-10 新增：用户从 fiihxrt 猫源 Da 直播里翻出的源头，124 台，港台新闻 cloudfront 直链 + 浙江地方 ali-xwl 线；对模板 11 台台湾新闻 + 浙江全套/地方有补
+    ("YueChan-GNTV", "https://raw.githubusercontent.com/YueChan/Live/refs/heads/main/GNTV.m3u"),  # 2026-12-10 新增：用户从 fiihxrt 猫源 Da 直播里翻出的源头，124 台，港台新闻 cloudfront 直链 + 浙江地方 ali-xwl 线；对模板 11 台台湾新闻 + 浙江全套/地方有补；台湾新闻 CloudFront 锁区海外 403、家里能播，已加信任放行；GNTV 全是直播、无回看，带回看的是没加的 IPTV.m3u
     # 2026-12-04 精品源置顶（用户拍板）：候选池按源表顺序填、每台最多测 20 条，
     # 排后面轮不上测；精品源放前面优先测，好坏仍由三道关筛。
     ("zyq1120", "https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv.m3u"),  # 精品源 +126
@@ -373,10 +373,13 @@ HOME_BLOCKED_URLS = {
 #   url:完整地址   只拦这一条
 #   cidr:网段      该网段内全部 IP 全拦，如 cidr:38.75.136.0/24（2026-12-10 新增，
 #                   用户令：变脸池不要一条条拉，直接拉 IP 段）
+#   urlcontains:片段 地址里含这段就全拦，如 urlcontains:/zb/cctv.php（2026-12-10 新增，
+#                   用户令：咕噜 cctv.php 整路拉黑，5 条全坏，别一条条拉）
 # 以 # 开头的是注释行。文件不存在时只用内置名单，不报错。
 _RT_BLOCKED_HOSTS = set(BLOCKED_HOSTS)
 _RT_BLOCKED_URLS = set(HOME_BLOCKED_URLS)
 _RT_BLOCKED_NETS = set()  # cidr 网段黑名单，如 38.75.136.0/24
+_RT_BLOCKED_SUBSTRINGS = set()  # urlcontains 片段黑名单，如 /zb/cctv.php
 _BLOCKLIST_FILE_COUNT = [0]
 
 
@@ -414,6 +417,9 @@ def _load_blocklist_file():
                             pass
                     elif kind == "url":
                         _RT_BLOCKED_URLS.add(val)
+                        _BLOCKLIST_FILE_COUNT[0] += 1
+                    elif kind in ("urlcontains", "contains", "substr", "path"):
+                        _RT_BLOCKED_SUBSTRINGS.add(val)
                         _BLOCKLIST_FILE_COUNT[0] += 1
         except OSError:
             pass
@@ -880,6 +886,8 @@ def _is_ip(host):
 def usable_url(url):
     """只留 http(s) 的地址；主机是 IP 字面量时只收 IPv4（域名不解析、无法预判）。"""
     if url in _RT_BLOCKED_URLS:
+        return False
+    if any(sub in url for sub in _RT_BLOCKED_SUBSTRINGS):
         return False
     if not url.startswith(("http://", "https://")):
         return False
@@ -1842,8 +1850,16 @@ def _line_tier(url):
     总体上不如专用中转站稳和快，排在中转后面。
     第三方 dsdq 池：dsdq 变脸池（同一地址时而真台时而广告），最不可靠，垫后。
     排序：直连在前、中转居中、聚合 IP 再后、dsdq 池垫后；档内再按速度排。
-    不钉死某个具体站名，只按四档分。"""
+    不钉死某个具体站名，只按四档分。
+    2026-12-10 补：咕噜分两档——live.php 是长效 token（302 跳流，跑完 1 小时后
+    还活），zb/*.php 是短效 token（跑完不久就 TOKEN 已到期，家里点开加载失败，
+    cctv.php 5 条全坏就是这路）。live.php 仍排 1 档，zb 路降到 2 档，和裸 IP
+    同档，只当备选；只有 zb 线的 154 台不受影响（它们本来就只有 zb 线）。"""
     if _GULU_RELAY_HOST in url:
+        if "/live/live.php" in url:
+            return 1
+        if "/zb/" in url:
+            return 2
         return 1
     if "dsdq" in url:
         return 3
@@ -1951,6 +1967,13 @@ def measure(url, seg_deadline=SEGMENT_DEADLINE, min_bytes=65536, timeout=TIMEOUT
     # 湖州传媒（hzcm-live.media.hugd.com）：签名地址有效期至 2042 年，GitHub 海外
     # 机房测速过不去，但用户家里实测全通；源头是自建 huzhou.m3u（3 台），文件在即放行。
     if _h.endswith(".media.hugd.com"):
+        return "ok", 0.0, 0.0
+    # YueChan 台湾新闻（CloudFront）：CloudFront 锁区，GitHub 海外机房拉是 403
+    # （block access from your country），但用户家里在 Da 直播里实测能播
+    # （2026-12-10）；源头是 YueChan GNTV.m3u。放行按 *.cloudfront.net 整类放，
+    # 不钉死某一个分发域名——他换地址、换分发域名都能自动拉回来，速率记 0 排
+    # 最后，死了靠用户报。GNTV 全是直播直链、无回看。
+    if _h.endswith(".cloudfront.net"):
         return "ok", 0.0, 0.0
     try:
         t0 = time.monotonic()
