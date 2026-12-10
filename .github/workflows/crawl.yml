@@ -2,19 +2,18 @@ name: 自家直播自动更新
 
 on:
   schedule:
-        # 每天跑 3 次（北京时间 6:23 / 12:23 / 18:23）
-    # 直播源变化比代理节点慢，一天 3 次足够；错开整点高峰用 23 分
-    - cron: "23 22,4,10 * * *"
+        # 每天跑 1 次（北京时间 6:23）
+    # 直播源变化慢，一天 1 次足够；错开整点高峰用 23 分
+    - cron: "23 22 * * *"
   workflow_dispatch: # 允许在 Actions 页面手动点运行，可选跑法
     inputs:
       mode:
-        description: "跑法（默认自动：早上全量、中午晚上增量）"
+        description: "跑法（默认增量；全量手动选）"
         type: choice
         options:
-          - 自动
-          - 全量
           - 增量
-        default: 自动
+          - 全量
+        default: 增量
         required: true
 
 permissions:
@@ -35,9 +34,10 @@ jobs:
 
       - name: 运行爬虫（纯标准库，无需装依赖）
         env:
-          ZIJIA_IPTV_MODE: ${{ inputs.mode == '全量' && 'full' || inputs.mode == '增量' && 'incremental' || 'auto' }}
-          # 最低速率门槛（MiB/s）：低于这个数的线直接淘汰，不再只排序（2026-12-07 用户定：低速的不要）；改回 "0" 即恢复不过滤
-          ZIJIA_IPTV_MIN_SPEED: "0.1"
+          # 定时跑固定增量，全量只手动点（2026-12-10 改；自动模式早上会变全量，不合要求）
+          ZIJIA_IPTV_MODE: ${{ inputs.mode == '全量' && 'full' || 'incremental' }}
+          # 最低速率门槛（MiB/s）：0 = 只排序不淘汰（2026-12-10 改：海外测速量不出国内播放速度，0.1 的线把 CCTV-6、咕噜 112 条好线都砍了；慢线排最后当备选）
+          ZIJIA_IPTV_MIN_SPEED: "0"
         run: python iptv_crawler.py
 
       - name: 提交更新
