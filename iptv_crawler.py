@@ -149,6 +149,7 @@ TEMPLATE = [
         "乐清新闻综合", "瑞安新闻综合", "平阳新闻综合", "嘉善新闻综合", "长兴新闻综合", "安吉新闻综合",
         "浦江新闻综合", "义乌新闻综合", "慈溪新闻综合", "宁海新闻综合", "椒江新闻综合", "路桥新闻综合",
         "黄岩新闻综合", "岱山新闻综合",
+        "文化影视",
     ]),
     ("⭐明星轮播", [
         "周星驰电影", "成龙电影", "刘德华电影", "李连杰电影", "林正英电影", "周润发电影",
@@ -194,6 +195,7 @@ TEMPLATE = [
         "济南都市", "济南文旅体育", "济南生活", "济南鲁中", "江苏综艺频道", "江苏国际",
         "江苏公共新闻频道", "江苏财富天下", "江苏体育休闲频道", "江阴新闻综合", "福建综合", "福建乡村振兴公共",
         "福建旅游", "福建文体", "福建少儿", "平潭综合",
+        "苏州娱乐", "文旅纪录", "文化旅游", "看东方4K",
     ]),
     ("🗺️华北", [
         "北京新闻", "北京财经", "北京生活", "天津新闻", "石家庄新闻综合", "邯郸公共",
@@ -211,6 +213,7 @@ TEMPLATE = [
         "呼伦贝尔新闻综合", "兴安新闻综合", "锡林郭勒新闻综合", "津南新闻综合", "武清新闻综合", "山西经济",
         "山西黄河", "太原经济生活", "太原社教法制", "太原影视", "太原文体", "太原佰乐购",
         "太原城市", "太原教育", "大同公共频道", "大同煤都生活",
+        "河北4K", "内蒙古新闻综合",
     ]),
     ("🗺️华南", [
         "广东珠江", "广东新闻", "广东体育", "广州综合", "广州新闻", "深圳都市",
@@ -224,6 +227,7 @@ TEMPLATE = [
         "柳州新闻综合", "桂林新闻综合", "梧州新闻综合", "北海新闻综合", "防城港新闻综合", "钦州新闻综合",
         "贵港新闻综合", "玉林新闻综合", "百色新闻综合", "贺州新闻综合", "河池新闻综合", "来宾新闻综合",
         "崇左新闻综合", "海口新闻综合", "三亚新闻综合", "儋州新闻综合",
+        "南宁新闻", "南宁文旅", "南宁娱乐",
     ]),
     ("🗺️华中", [
         "河南新闻", "新乡县电视台", "洛阳科教", "开封新闻", "开封文化旅游", "焦作教育",
@@ -327,7 +331,7 @@ TEMPLATE = [
         "大爱", "大爱二台", "人间卫视", "原住民电视", "客家电视", "纬来育乐",
         "纬来精彩", "靖天映画", "靖天戏剧", "靖天资讯", "龙华电影", "龙华偶像",
         "龙华洋片", "龙华经典", "龙华卡通", "龙华戏剧", "中天亚洲", "中视经典",
-        "民视台湾台",
+        "民视台湾台", "LIVE三立",
     ]),
     ("🌉港澳", [
         "翡翠台", "明珠台", "无线新闻台", "TVB Plus", "J2", "ViuTV",
@@ -335,6 +339,23 @@ TEMPLATE = [
         "有线新闻", "凤凰中文", "凤凰资讯", "凤凰香港", "凤凰电影", "澳视澳门",
         "澳门卫视", "莲花卫视", "澳门体育", "澳门综艺", "港台电视33", "港台电视34",
         "港台电视35", "香港国际财经台", "TVB娱乐新闻台", "TVB星河", "澳视葡文", "澳视卫星",
+        "天映频道", "星影台",
+    ]),
+    ("🌍国际频道", [  # 2026-12-10 YueChan GNTV 国际组整组加入：此前模板没有国际台，这 79 台只有 YueChan 一家供
+        "CNN", "BBC News", "CNA", "GB News", "ABC News", "RT News",
+        "TV Brics", "NHK World", "Sky News", "TRT World", "NEWSMAX", "Reuters",
+        "Global News", "NBC News Now", "One American News", "Trace Sport Stars", "WION", "Arirang",
+        "RT Documentary", "Newsy", "Redbull", "HollyWire", "MovieSphere", "Wild Earth",
+        "Action Hollywood", "Mytime Movie", "BBC Earth", "The First", "Kartoon Channel", "ION Plus",
+        "History Hit", "Outdoor Channel", "Universal Movies", "Universal Action", "Universal Western", "Universal Crime",
+        "CW Gold", "CW Forever", "Sony One Action HITS", "Sony One Comedy HITS", "Top Movies", "Action Movies",
+        "Comedy Movies", "Thrillers", "Sci-Fi", "Romance Movies", "Drama Movies", "Thriller TV",
+        "Comedy TV", "Sony One FAVES", "Sony One Dragons' Den", "LG 1 Film", "LG 1 Spotlight", "LG 1",
+        "Inside Outside", "SBS Drama", "New Kmovies", "Tennis Channel", "Universal Monsters", "Showtime Extreme",
+        "Action Movies - Rakuten TV UK", "Comedy Movies - Rakuten TV UK", "Drama Movies - Rakuten TV UK", "Romance Movies - Rakuten TV UK",
+        "Sci-Fi - Rakuten TV UK", "Thrillers - Rakuten TV UK", "Top Movies - Rakuten TV UK", "Reality - Rakuten TV UK",
+        "Family - Rakuten TV", "beIN SPORTS XTRA",
+        "Astro AOD", "Astro AEC", "Astro 爱奇艺", "Astro 欢喜台",
     ]),
 ]# ---------------------------------------------------------------- 测速口径
 TIMEOUT = float(os.environ.get("ZIJIA_IPTV_TIMEOUT", "8"))       # 单步请求超时（秒）：慢源直接淘汰
@@ -476,6 +497,24 @@ _ALIASES = {
     "浙江教科影视": "浙江教育科技",
     "浙江教育": "浙江教育科技",
     "浙江民生": "浙江民生休闲",
+    # 2026-12-10 YueChan GNTV 地方台叫法归一（同一路信号在 YueChan 里叫法不一，统一到模板名）
+    "经济生活": "浙江经济生活",
+    "民生休闲": "浙江民生休闲",
+    "少儿": "浙江少儿",  # YueChan 写“少儿频道”，归一后剥掉“频道”剩“少儿”
+    "教科影院": "浙江教育科技",  # YueChan channel04，与浙江教育科技同一路
+    "南京科教": "南京教科",
+    "文成": "文成新闻",  # 别名值要写归一后的样子（模板名“文成新闻综合”归一会剥掉“综合”）
+    "龙泉": "龙泉新闻",
+    "上虞": "上虞新闻",
+    "新闻": "内蒙古新闻",  # YueChan 写“新闻综合”，tvg-id 是内蒙古新闻综合；名字太泛，其他源若也有裸“新闻”会一并认到这里
+    "文体娱乐": "内蒙古文体娱乐",
+    "农牧": "内蒙古农牧",  # YueChan 写“农牧频道”，归一后剥掉“频道”剩“农牧”
+    "民視": "民视",  # YueChan 繁体写法
+    "CGTNDOCUMENTARY": "CGTN纪录",
+    "CGTNRUSSIAN": "CGTN俄语",
+    "CGTNFRANCAIS": "CGTN法语",
+    "CGTNESPANOL": "CGTN西语",
+    "CGTNARABIC": "CGTN阿语",
     # 台湾台名归一（同一路信号在各源里叫法不一，统一到模板名）
     "TVBSASIA": "TVBS亚洲",
     "TVBS新闻台": "TVBS新闻",
@@ -738,6 +777,18 @@ _ALIASES = {
     "CCTV风云剧场": "风云剧场",
     "CCTV第一剧场": "第一剧场",
     "CCTV怀旧剧场": "怀旧剧场",
+    "CCTV兵器科技": "兵器科技",  # 2026-12-10 YueChan Hunan.txt 写法
+    "CCTV电视指南": "电视指南",
+    "CCTV风云足球": "风云足球",
+    "CCTV央视台球": "央视台球",
+    "CCTV世界地理": "世界地理",
+    "CCTV风云音乐": "风云音乐",
+    "CCTV女性时尚": "女性时尚",
+    "CCTV高尔夫网球": "高尔夫网球",
+    "CCTV央视文化精品": "央视文化精品",
+    "CGTN新闻": "CGTN",
+    "内蒙卫视": "内蒙古卫视",
+    "卡酷动画": "卡酷少儿",
     "青海安多卫视": "安多卫视",
     "浙江之江纪录": "之江纪录",
 }
