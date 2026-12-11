@@ -51,7 +51,7 @@ host:198.204.228.26
 # 咕噜 zb/*.php 全是短效 token，跑完不久即 TOKEN 已到期，家里点开加载失败；整路 753 条都不可靠（2026-12-10 用户令全线拉黑）。live.php 不动。只有 zb 线的 154 台会跟着掉，如要恢复删掉这一行即可
 urlcontains:/zb/
 
-# ============ 三、单条拉黑（39 条） ============
+# ============ 三、单条拉黑（41 条） ============
 
 # --- 家里播不了 / 只有声音 ---
 # 客家电视：海外测得通，家里电视播不了
@@ -112,6 +112,10 @@ url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8##http://l.cztv
 url:http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0
 # CCTV-4 源一：antik 线，拉帧台标是「CCTV-4 中文国际·欧洲」，放的是欧洲版、不是中文国际主 feed（2026-12-11 拉帧实证）
 url:https://dash2.antik.sk/live/test_cctv_tizen/playlist.m3u8
+# 华视唯一一条：这条就是台视新闻的流（同机 list 4013 的 chunklist1），挂华视名下是串台；拉掉后华视暂无其它线，台视新闻还剩 playlist 与 chunklist0（2026-12-11 用户令拉黑）
+url:http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
+# 中天新闻源二：抖音 CDN 的 flv 串流，不是中天新闻的官方线，串台（2026-12-11 用户令拉黑）
+url:http://128.14.206.166/pull-f5.flive.douyincdn.com/live/ztxw.flv
 
 # --- 卖药广告轮播（192.151.150.154，2026-12-08 拉帧实证） ---
 # CCTV-9：广告轮播
