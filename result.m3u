@@ -1349,20 +1349,12 @@ http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jlshpd&zy.m3u8
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jlxcpd&zy.m3u8
 #EXTINF:-1 group-title="🗺️东北",黑龙江影视
 http://112.99.193.34:9901/tsfile/live/1025_1.m3u8?key=txiptv&amp;playlive=1&amp;authid=0
-#EXTINF:-1 group-title="🗺️东北",黑龙江影视
-http://112.99.195.122:65000/tsfile/live/1025_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 group-title="🗺️东北",黑龙江文体
-http://112.99.195.122:65000/tsfile/live/1026_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️东北",黑龙江都市
 http://112.99.193.34:9901/tsfile/live/1027_1.m3u8?key=txiptv&amp;playlive=1&amp;authid=0
-#EXTINF:-1 group-title="🗺️东北",黑龙江都市
-http://112.99.195.122:65000/tsfile/live/1027_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️东北",黑龙江新闻
 https://ls.qingting.fm/live/4974/64k.m3u8
 #EXTINF:-1 group-title="🗺️东北",黑龙江少儿
 https://ls.qingting.fm/live/4972/64k.m3u8
-#EXTINF:-1 group-title="🗺️东北",黑龙江少儿
-http://112.99.195.122:65000/tsfile/live/1030_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️东北",长春新闻综合
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cczhpd&zy.m3u8
 #EXTINF:-1 group-title="🗺️东北",吉林新闻综合
@@ -1457,8 +1449,6 @@ http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jlzywhpd&zy.m3u8
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=bsxwzhpd&zy.m3u8
 #EXTINF:-1 group-title="🗺️东北",黑龙江新闻法治频道
 https://ls.qingting.fm/live/4974/64k.m3u8
-#EXTINF:-1 group-title="🗺️东北",黑龙江新闻法治频道
-http://112.99.195.122:65000/tsfile/live/1028_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️西南",泸县新闻
 https://m3u8channel.ganzitv.com/nmip-media/channellive/channel1/playlist.m3u8
 #EXTINF:-1 group-title="🗺️西南",金川新闻
