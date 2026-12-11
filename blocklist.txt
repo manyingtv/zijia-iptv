@@ -99,15 +99,13 @@ host:gmxw.7766.org
 # 咕噜 zb/*.php 全是短效 token，跑完不久即 TOKEN 已到期，家里点开加载失败；整路 753 条都不可靠（2026-12-10 用户令全线拉黑）。live.php 不动。只有 zb 线的 154 台会跟着掉，如要恢复删掉这一行即可
 urlcontains:/zb/
 
-# ============ 三、单条拉黑（8 条） ============
+# ============ 三、单条拉黑（7 条） ============
 
 # --- 家里播不了 / 只有声音 ---
 # CCTV-6 源一：浙江移动 hwltc 线，家里加载失败（2026-12-10 用户电视实测），hwltc 其它台不动
 url:http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236294/index.m3u8
 
 # --- 串台（挂错台名） ---
-# CCTV-13 线3：拉帧是中国蓝新闻画面，挂 CCTV-13 名下是串台
-url:http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
 # 华视唯一一条：这条就是台视新闻的流（同机 list 4013 的 chunklist1），挂华视名下是串台；拉掉后华视暂无其它线，台视新闻还剩 playlist 与 chunklist0（2026-12-11 用户令拉黑）
 url:http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
 # 黑龙江卫视线3：拉帧台标是「姚江文化」（浙江余姚的地方台），串台
