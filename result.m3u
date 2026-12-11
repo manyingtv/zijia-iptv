@@ -394,8 +394,6 @@ http://221.226.51.220:50081/newlive/live/hls/38/live.m3u8
 #EXTINF:-1 group-title="📡卫视频道",海峡卫视
 https://cdn.qd.je/163189.php?id=hxws
 #EXTINF:-1 group-title="📡卫视频道",海峡卫视
-https://m.italkbbtv.com/live/6a30f74820a80832dc74e2c7
-#EXTINF:-1 group-title="📡卫视频道",海峡卫视
 http://r.jdshipin.com/WtYt3
 #EXTINF:-1 group-title="📡卫视频道",农林卫视
 http://113.98.11.46:3000/956904896
