@@ -4,8 +4,9 @@
 #   二、整路拉黑 —— urlcontains:片段，地址里含这段的全部不要
 #   三、单条拉黑 —— url:完整地址，只不要这一条地址
 # 以 # 开头的是注释行。想放回某一条，删掉它那一行即可。
+# 2026-12-11 用户令：不逐条拉，要拉就整站/整段拉——单条只留共用机器上不能整站拉的；损失大的整站先报他，不直接拉。
 
-# ============ 一、整站拉黑（18 台） ============
+# ============ 一、整站拉黑（34 台） ============
 
 # 整站假源：一台回的同一个录播文件冒充直播
 host:264788.xyz
@@ -46,76 +47,75 @@ host:38.75.136.137
 # 2026-12-10 用户令整机拉黑：这台 24 条逐条广告线已全清，改整机；代价是同机 2 条好线也掉（CHC家庭影院、广西新闻），用户说那 2 条没用
 host:198.204.228.26
 
+# CCTV-11 源三在这段上：204.12.221.218:8181 回 302 跳同段中转，整段拉黑（2026-12-11 用户令）；段内只有 .218 一台在供线，17 条全是各台的备份线、无台归零
+cidr:204.12.221.0/24
+# 河北台 event.pull：CCTV-13 的 cp1 是彩条测试图、CCTV-14 的 cp2 用户令拉；代价 河北4K 归零（只有这一条）
+host:event.pull.hebtv.com
+# 抖音 CDN 的 flv 串流（中天新闻源二），只有这一条
+host:128.14.206.166
+# CCTV-5 卖药广告那台；同机另 4 条（风云足球/剧场、第一剧场、世界地理、央视文化精品）未验好坏，一并拉掉，无台归零
+host:173.208.212.130
+# 5 条全是空壳：播放列表回 200、分片全 404（CCTV-2/6、刘德华/洪金宝电影、广东民生）
+host:173.208.234.146
+# CCTV-6 源二，家里打不开；同段 198.204.228.26 已整机拉黑
+host:198.204.240.250
+# 中视新闻唯一一条（8278 中转），家里播不了
+host:50.7.233.114
+# CCTV-13 wscdns 线，家里连接超时
+host:ldncctvwbcdcnc.v.wscdns.com
+# 杭州综合那条只有声音没有画面
+host:live.xmcdn.com
+# 西藏卫视线2 串台浙江卫视那台
+host:59.39.89.130
+# CCTV-6 源三，一直转圈出不了画
+host:61.136.172.236
+# CCTV-5+ 源一，家里连接超时
+host:cssbyd.imwork.net
+# CCTV-4 欧洲版串台那台；同机 TRT World 另有线，不归零
+host:dash2.antik.sk
+# 河南卫视线3 是梨园串台，签名地址会换、逐条拦不住，整站拦；梨园本台另有线
+host:dxtx.hntv.tv
+# 客家电视，家里播不了（爬虫内置也有一条，重复无妨）
+host:h5cul1yar48um3t.wcetv.com
+# CCTV-6 源一，家里加载失败
+host:sagrad.org
+
 # ============ 二、整路拉黑（1 路） ============
 
 # 咕噜 zb/*.php 全是短效 token，跑完不久即 TOKEN 已到期，家里点开加载失败；整路 753 条都不可靠（2026-12-10 用户令全线拉黑）。live.php 不动。只有 zb 线的 154 台会跟着掉，如要恢复删掉这一行即可
 urlcontains:/zb/
 
-# ============ 三、单条拉黑（41 条） ============
+# ============ 三、单条拉黑（21 条） ============
 
 # --- 家里播不了 / 只有声音 ---
-# 客家电视：海外测得通，家里电视播不了
-url:https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8
-# 只有声音没有画面：这条「杭州综合」分片全是音频
-url:http://live.xmcdn.com/live/1845/64.m3u8
-# 中视新闻唯一一条（8278 中转）：海外测活、家里播不了（2026-12-04 用户实测），堵后此台暂消失
-url:http://50.7.233.114:8278/zhongshinews_twn/playlist.m3u8
-# CCTV-6 源二：198.204 段中转线，海外测活、家里打不开（2026-12-07 用户实测）
-url:http://198.204.240.250:82/live/cctv6.m3u8
 # CCTV-6 源二：家里一直转圈、出不了画（2026-12-07 用户实测）
 url:http://183.11.239.36:808/hls/94/index.m3u8
-# CCTV-6 源三：同上，一直转圈（2026-12-07 用户实测）
-url:http://61.136.172.236:9901/tsfile/live/0006_1.m3u8
 # CCTV-6 源一：浙江移动 hwltc 线，家里加载失败（2026-12-10 用户电视实测），hwltc 其它台不动
 url:http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236294/index.m3u8
-# CCTV-13 源一：wscdns 线，海外拉回 200、家里连接超时，家里打不开（2026-12-10 用户电视实测），只拉这一条
-url:https://ldncctvwbcdcnc.v.wscdns.com/ldncctvwbcd/cdrmldcctv13_1/index.m3u8
 # CCTV-2 源三：裸 IP 线，家里加载失败（2026-12-10 用户电视实测）
 url:http://120.76.248.139/live/bfgd/4200000061.m3u8
-# CCTV-2 源二：204.12 中转线，海外回 302 跳到 204.12.241.18、家里加载失败（2026-12-11 用户电视实测）
-url:http://204.12.221.218:8181/3m1080p/cctv2.m3u8
 # CCTV-3 源二：裸 IP 线，海外回 200、家里连接超时（2026-12-11 用户电视实测）
 url:http://120.76.248.139/live/bfgd/4200000062.m3u8
 # CCTV-5 源一：gmxw 线，海外回 200、家里连接超时（2026-12-11 用户电视实测）
 url:http://gmxw.7766.org:808/hls/93/index.m3u8
-# CCTV-5+ 源一：cssbyd 线，海外回 200、家里连接超时（2026-12-11 用户电视实测）
-url:http://cssbyd.imwork.net:8082/hls/6/index.m3u8
-# CCTV-6 源一：sagrad 线，海外回 302、家里加载失败（2026-12-11 用户电视实测）
-url:http://sagrad.org:8181/3m1080p/cctv6.m3u8
 # CCTV-7 源一：192.151 机器，家里加载失败（2026-12-11 用户电视实测）；同机 cctv1hd 海外分片 404
 url:http://192.151.150.154/live/cctv7hd.m3u8
-# 173.208.234.146 整台分片 404：播放列表回 200 但分片全 404，同机 5 条全是空壳（2026-12-11 海外实测 4 条、洪金宝同型）
-url:http://173.208.234.146/live/cctv2.m3u8
-url:http://173.208.234.146/live/cctv6.m3u8
-url:http://173.208.234.146/live/vlldh.m3u8
-url:http://173.208.234.146/live/vlhjb.m3u8
-url:http://173.208.234.146/live/gdgg.m3u8
 
 # --- 串台（挂错台名） ---
 # CCTV-6 新补的线：两抓拉帧都是 CCTV-7 国防军事画面，不是卖药广告、是串台（2026-12-08 拉帧实证）
 url:http://183.250.156.180:9999/newlive/live/hls/7/live.m3u8
 # CCTV-1 源一：拉帧画面是西藏卫视，串台（2026-12-09 拉帧实证）
 url:http://120.76.248.139/live/bfgd/4200000489.m3u8
-# CCTV-13 线2：拉帧是 TVU 发送机测试图（彩条+时钟），根本不是新闻画面，占位馈源
-url:https://event.pull.hebtv.com/jishi/cp1.m3u8
 # CCTV-13 线3：拉帧是中国蓝新闻画面，挂 CCTV-13 名下是串台
 url:http://ali-m-l.cztv.com/channels/lantian/channel21/1080p.m3u8
-# 河南卫视线3：拉帧是梨园频道（戏曲舞台），不是河南卫视，官方流贴错台
-url:https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=985ebb910dd1e9ad9603ffd7670bd155&wsTime=1791183481
 # 黑龙江卫视线3：拉帧台标是「姚江文化」（浙江余姚的地方台），串台
 url:http://l.cztvcloud.com/channels/lantian/SXyuyao3/720p.m3u8
 # 延边卫视三条线全是同一个浙江新昌的流（SXxinchang2），拉帧是眼科广告+生活频道台标，跟延边卫视毫无关系；地址还带垃圾后缀，三条全拉
 url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8$LR•IPV4『线路20』
 url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8#
 url:http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8##http://l.cztvcloud.com/channels/lantian/SXxinchang2/720p.m3u8
-# 西藏卫视线2：两抓拉帧都是浙江卫视，串台实锤，同机其它台号不动
-url:http://59.39.89.130:60901/tsfile/live/0125_3.m3u8?key=txiptv&playlive=1&authid=0
-# CCTV-4 源一：antik 线，拉帧台标是「CCTV-4 中文国际·欧洲」，放的是欧洲版、不是中文国际主 feed（2026-12-11 拉帧实证）
-url:https://dash2.antik.sk/live/test_cctv_tizen/playlist.m3u8
 # 华视唯一一条：这条就是台视新闻的流（同机 list 4013 的 chunklist1），挂华视名下是串台；拉掉后华视暂无其它线，台视新闻还剩 playlist 与 chunklist0（2026-12-11 用户令拉黑）
 url:http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
-# 中天新闻源二：抖音 CDN 的 flv 串流，不是中天新闻的官方线，串台（2026-12-11 用户令拉黑）
-url:http://128.14.206.166/pull-f5.flive.douyincdn.com/live/ztxw.flv
 
 # --- 卖药广告轮播（192.151.150.154，2026-12-08 拉帧实证） ---
 # CCTV-9：广告轮播
@@ -134,5 +134,3 @@ url:http://192.151.150.154/live/cctv1hd.m3u8
 # --- 卖药广告（其它机器） ---
 # CCTV-1 源一：jdshipin 调度地址，落点不稳，同一天里能播、没画面、播不了都出现过，源一不能放这种线；只拉这一条，jdshipin 整站还供着翡翠台/凤凰等 24 个台，不能整站拉黑
 url:http://php.jdshipin.com/TVOD/iptv.php?id=rthk33
-# CCTV-5 第二条：电视实证播「五活百岁汤」卖药广告，盗播轮播、非体育台画面
-url:http://173.208.212.130:8181/720p/cctv5.m3u8
