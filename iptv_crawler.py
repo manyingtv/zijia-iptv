@@ -54,6 +54,9 @@ from urllib.parse import quote
 # ---------------------------------------------------------------- 源与模板
 # 源表全部实拉验过（条数/模板内候选数见交付说明）；给的是别人现成的大列表，
 # 本爬虫只做聚合+校验，不依赖任何一家的配置通道。
+# 2026-12-11 用户令砍掉基本没好货的 6 家（全量成品里进线 0 条）：YanG-1989（台名对不上）、
+# beijing-unicom（内网组播）、hujingguang-mo（文件只 2 条）、imDazui-ahyd（节目单+内网）、
+# iptv-org-mo（图片+英文台名对不上）、spider-domestic（内网组播+节目单）。iptv-org-hk 全量进了 1 条，保留。
 SOURCES = [
     # 2026-12-10 咕噜排最前（用户拍板）：咕噜 707 条线是现行名单最大供货方，放精品源前面优先测。
     ("gulu-live", "gulu://live"),  # 2026-12-09 新增：咕噜 app 协议现拉直播目录（386 台全走它自家一台中转，死活由三道关筛）
@@ -67,31 +70,25 @@ SOURCES = [
     # 量小但独家货真（验时 12 条独家、给 6 个缺台供货、大半是港澳台）；港澳分文件单列便于看供货。
     ("hujingguang", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u8"),  # 精品源
     ("hujingguang-hk", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/HongKong.m3u8"),  # 精品源（香港分文件）
-    ("hujingguang-mo", "https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/Macao.m3u8"),  # 精品源（澳门分文件）
     ("Guovin", "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"),  # 主力（供货最多）
     # 2026-12-04 晚新增主力（用户拍板）：yyyr-otz 是 iptv-api 的另一实例、机器聚合非精选，
     # 不算精品；但池子与 Guovin 不同，验时 534 条独家新货、能补 44 个缺台，当主力扩容用。
     ("yyyr-otz", "https://raw.githubusercontent.com/yyyr-otz/iptv-api/master/output/result.m3u"),  # 主力（iptv-api 实例）
     ("suxuang", "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u"),  # 主力
     ("zbefine", "https://raw.githubusercontent.com/zbefine/iptv/main/iptv.m3u"),  # 主力
-    ("beijing-unicom", "https://raw.githubusercontent.com/qwerttvv/Beijing-IPTV/master/IPTV-Unicom.m3u"),
     ("vbskycn", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u"),
     ("vbskycn-txt", "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.txt"),
     ("iptv-org-cn", "https://iptv-org.github.io/iptv/countries/cn.m3u"),
     ("iptv-org-hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
-    ("iptv-org-mo", "https://iptv-org.github.io/iptv/countries/mo.m3u"),
     ("iptv-org-tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
-    ("YanG-1989", "https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u"),
     # 2026-12-04 扩源（全部实拉验过，括号内为现行 11 源没有的新候选数）：源只管供货，好坏由三道关筛；
     # 名单里混到的黑名单站地址（freetv.fun 等）由 BLOCKED_HOSTS 进门拦截，进不了候选池。
     ("aptv", "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u"),  # +17
     ("imDazui-5000", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/5000%E4%B8%AA%E7%9B%B4%E6%92%AD%E6%BA%90%E5%85%A8%E9%83%A8%E6%9C%89%E6%95%88.m3u"),  # +43
-    ("imDazui-ahyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E5%AE%89%E5%BE%BD%E7%A7%BB%E5%8A%A8.m3u"),  # +32
     ("imDazui-zjyd", "https://raw.githubusercontent.com/imDazui/Tvlist-awesome-m3u-m3u8/master/m3u/%E6%B5%99%E6%B1%9F%E7%A7%BB%E5%8A%A8.m3u"),  # 2026-12-10 新增：浙江移动 IPTV（170 台），锁浙江移动网，海外验线会冤杀，已加信任放行；用户家里实测杭州 4 台全通
     ("cztv", "https://raw.githubusercontent.com/manyingtv/zijia-iptv/main/cztv.m3u"),  # 2026-12-10 新增：浙江广电官方 CDN（9 台）+ 湖州传媒（3 台），共 12 台，自建源文件；广电公开直链走正常验线，湖州 hugd.com 信任放行
     ("Auroragzyx", "https://raw.githubusercontent.com/Auroragzyx/tvbox-iptv/main/cn_hk_tw.m3u"),  # +218
     ("spider-live", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/live.m3u"),  # +50
-    ("spider-domestic", "https://raw.githubusercontent.com/spider-man-git/iptv-overseas/main/domestic.m3u"),  # +48
     # 2026-12-09 轮播源（只供 ⭐明星轮播组）：虎牙/YY 轮播间的聚合表，房号变得快，
     # 靠每轮重拉 + 三道关保鲜；名字对不上的进不了候选池，常见写法另有别名表认领。
     ("lunbo-dy", "https://raw.githubusercontent.com/mavin521/syiptv/main/dy.m3u"),
