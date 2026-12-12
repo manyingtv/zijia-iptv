@@ -196,8 +196,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 兵团卫视,http://218.13.170.98:9901/tsfile/live/0115_1.m3u8
 延边卫视,http://stream2.jlntv.cn/jlyb/sd/live.m3u8
 延边卫视,https://stream2.jlntv.cn/jlyb/sd/live.m3u8
-厦门卫视,http://118.122.144.115:8888/newlive/live/hls/28/live.m3u8
-厦门卫视,http://221.226.51.220:50081/newlive/live/hls/28/live.m3u8
 三沙卫视,http://116.237.170.51:7788/961023778
 三沙卫视,http://221.226.51.220:50081/newlive/live/hls/38/live.m3u8
 海峡卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236416/index.m3u8
