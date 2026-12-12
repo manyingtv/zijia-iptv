@@ -2,12 +2,10 @@
 CCTV-1,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236222/index.m3u8
 CCTV-2,https://play.kankanlive.com/live/1698234898628961.m3u8
 CCTV-2,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236393/index.m3u8
-CCTV-2,http://221.226.51.220:50081/newlive/live/hls/2/live.m3u8
 CCTV-3,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236244/index.m3u8
 CCTV-3,http://120.40.39.246:352/newlive/live/hls/3/live.m3u8
 CCTV-4,https://play.kankanlive.com/live/1698234936258960.m3u8
 CCTV-4,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236442/index.m3u8
-CCTV-4,http://221.226.51.220:50081/newlive/live/hls/4/live.m3u8
 CCTV-5,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236444/index.m3u8
 CCTV-5+,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236306/index.m3u8
 CCTV-5+,http://116.237.170.51:7788/641886773
@@ -132,7 +130,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 深圳卫视,http://39.165.39.49:85/tsfile/live/1141_1.m3u8?key=txiptv&playlive=0&authid=0
 安徽卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236177/index.m3u8
 安徽卫视,http://58.56.162.102:4466/newlive/live/hls/21/live.m3u8
-安徽卫视,http://221.226.51.220:50081/newlive/live/hls/36/live.m3u8
 山东卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236159/index.m3u8
 山东卫视,http://58.56.162.102:4466/newlive/live/hls/47/live.m3u8
 四川卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236255/index.m3u8
@@ -195,7 +192,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 延边卫视,http://stream2.jlntv.cn/jlyb/sd/live.m3u8
 延边卫视,https://stream2.jlntv.cn/jlyb/sd/live.m3u8
 三沙卫视,http://116.237.170.51:7788/961023778
-三沙卫视,http://221.226.51.220:50081/newlive/live/hls/38/live.m3u8
 海峡卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236416/index.m3u8
 海峡卫视,http://8.138.7.223/tv/xxqg1.php?id=hxws
 农林卫视,http://113.98.11.46:3000/956904896
