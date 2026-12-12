@@ -74,7 +74,6 @@ CGTN阿语,https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8
 风云剧场,http://dassby.qqff.top:99/live/风云剧场/index.m3u8
 风云剧场,http://60.4.28.14:8077/rtp/239.253.93.251:6429
 第一剧场,http://dassby.qqff.top:99/live/第一剧场/index.m3u8
-第一剧场,http://110.72.84.64:808/hls/61/index.m3u8
 怀旧剧场,http://dassby.qqff.top:99/live/怀旧剧场/index.m3u8
 怀旧剧场,http://111.61.236.247:9081/hls/67/index.m3u8
 都市剧场,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221229280/1/index.m3u8?fmt=ts2hls
