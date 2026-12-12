@@ -77,7 +77,6 @@ CGTN阿语,https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8
 怀旧剧场,http://dassby.qqff.top:99/live/怀旧剧场/index.m3u8
 怀旧剧场,http://111.61.236.247:9081/hls/67/index.m3u8
 央视台球,http://dassby.qqff.top:99/live/央视台球/index.m3u8
-高尔夫网球,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221232630/1/index.m3u8?fmt=ts2hls
 高尔夫网球,http://60.4.28.14:8077/rtp/239.253.93.122:6465
 世界地理,http://dassby.qqff.top:99/live/世界地理/index.m3u8
 世界地理,http://111.61.236.247:9081/hls/62/index.m3u8
