@@ -153,10 +153,10 @@ http://dassby.qqff.top:99/live/第一剧场/index.m3u8
 http://dassby.qqff.top:99/live/怀旧剧场/index.m3u8
 #EXTINF:-1 group-title="📺央视频道",怀旧剧场
 http://111.61.236.247:9081/hls/67/index.m3u8
+#EXTINF:-1 group-title="📺央视频道",都市剧场
+http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221229280/1/index.m3u8?fmt=ts2hls
 #EXTINF:-1 group-title="📺央视频道",央视台球
 http://dassby.qqff.top:99/live/央视台球/index.m3u8
-#EXTINF:-1 group-title="📺央视频道",高尔夫网球
-http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221232630/1/index.m3u8?fmt=ts2hls
 #EXTINF:-1 group-title="📺央视频道",高尔夫网球
 http://60.4.28.14:8077/rtp/239.253.93.122:6465
 #EXTINF:-1 group-title="📺央视频道",世界地理
