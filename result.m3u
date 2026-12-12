@@ -386,8 +386,6 @@ http://113.26.202.52:85/tsfile/live/0115_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📡卫视频道",兵团卫视
 http://218.13.170.98:9901/tsfile/live/0115_1.m3u8
 #EXTINF:-1 group-title="📡卫视频道",延边卫视
-https://srs.iyb983.cn/video/CYS/index.m3u8
-#EXTINF:-1 group-title="📡卫视频道",延边卫视
 http://stream2.jlntv.cn/jlyb/sd/live.m3u8
 #EXTINF:-1 group-title="📡卫视频道",延边卫视
 https://stream2.jlntv.cn/jlyb/sd/live.m3u8
@@ -1283,8 +1281,6 @@ http://stream8.jlntv.cn/baishan2/playlist.m3u8?zjild
 http://stream8.jlntv.cn/ljtv/playlist.m3u8
 #EXTINF:-1 group-title="🗺️东北",延边2
 http://stream5.jlntv.cn/wq/playlist.m3u8
-#EXTINF:-1 group-title="🗺️东北",延边朝鲜语
-https://srs.iyb983.cn/video/ybtv1/index.m3u8
 #EXTINF:-1 group-title="🗺️东北",白城新闻
 http://stream2.jlntv.cn/baicheng1/sd/live.m3u8
 #EXTINF:-1 group-title="🗺️东北",白城新闻
