@@ -294,7 +294,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 余杭未来E,http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8
 余杭未来E,http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8?zzhed
 嵊泗新闻综合,http://l.cztvcloud.com/channels/lantian/SXshengsi1/720p.m3u8
-嵊泗新闻综合,http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8?zzhed
 平湖新闻综合,http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8?zzhed
 平湖新闻综合,http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8?zzhed?
 平湖新闻综合,http://l.cztvcloud.com/channels/lantian/SXpinghu1/720p.m3u8
@@ -701,7 +700,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 黑龙江新闻法治频道,https://ls.qingting.fm/live/4974/64k.m3u8
 
 🗺️西南,#genre#
-泸县新闻,https://m3u8channel.ganzitv.com/nmip-media/channellive/channel1/playlist.m3u8
 金川新闻,http://live.jinchuanrmt.com:90/live/zhxw.m3u8?zsicd
 金川新闻,http://live.jinchuanrmt.com:90/live/zhxw.m3u8
 金川新闻,http://139.203.180.9:90/live/zhxw.m3u8
@@ -725,7 +723,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 乐至新闻综合,http://175.155.106.72:89/live1/live1.m3u8?zsicd;http://rmlive.lzxrmtzx.com/live1/live1.m3u8?zsicd
 乐至新闻综合,http://175.155.106.72:89/live1/live1.m3u8
 荥经新闻综合,https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8
-荥经新闻综合,https://file.ysxtv.cn/nmip-media/channellive/channel101492/playlist.m3u8
 青川新闻综合,http://qcfile.qcrmt.com/nmip-media/channellive/channel100933/playlist.m3u8
 井研新闻综合,http://tvfile.jyrmt.cn/nmip-media/channellive/channel104452/playlist.m3u8
 沐川新闻综合,http://tvfile.mcrm.org.cn/nmip-media/channellive/channel103064/playlist.m3u8
