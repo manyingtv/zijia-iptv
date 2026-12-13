@@ -420,8 +420,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 涡阳新闻,http://220.180.124.18:888/live/ch2.m3u8
 涡阳新闻,http://220.180.124.18:888/live/ch0.m3u8
 铜陵新闻,https://ls.qingting.fm/live/21303/64k.m3u8
-亳州新闻,http://zbbf2.ahbztv.com/live/416.m3u8?zanhd
-亳州新闻,http://zbbf2.ahbztv.com/live/416.m3u8
 新余新闻,http://175.178.86.156:8001/hls/w_MGyzT4AuoD4I3TRAoQxjGRQwg74r0M/playlist.m3u8
 新余公共,http://175.178.86.156:8001/hls/EjS3mAHmjLkHp_QRbjPFmrHrjM3zm2rsa/playlist.m3u8
 福建新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=fjxw&zy.m3u8
@@ -451,7 +449,6 @@ CGTN外语纪录,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=cgt
 睢宁新闻综合,https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
 崇明新闻综合,https://p2txnj.njyqkj0ksyz.cc/slowlive/618839028840202594/live.m3u8?zbid=279676481&tpid=158969617
 嘉定新闻综合,http://5730.liveplay.myqcloud.com/live/jcmcTV.m3u8
-祁门新闻综合,http://zbbf2.ahbztv.com/live/416.m3u8?zanhd
 歙县新闻综合,https://ahlive.ahwanyun.cn/live/09c5ad9fdb8a44fbaf152b03f8402589/hls.m3u8
 万载新闻综合,http://live-echotv.cdnvideo.ru/echotv/echotv.sdp/playlist.m3u8
 莆田新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=pt1&zy.m3u8
