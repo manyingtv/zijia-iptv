@@ -143,8 +143,6 @@ http://116.237.170.51:7788/624878970
 http://60.4.28.14:8077/rtp/239.253.93.175:6439
 #EXTINF:-1 group-title="📺央视频道",CHC家庭影院
 http://61.162.52.6:8088/newlive/live/hls/60/live.m3u8
-#EXTINF:-1 group-title="📺央视频道",CHC动作电影
-http://120.238.84.45:9901/tsfile/live/1094_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="📺央视频道",CHC影迷电影
 http://xch819.cn:7788/952383261
 #EXTINF:-1 group-title="📺央视频道",CCTV-4欧洲
