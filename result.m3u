@@ -8,8 +8,6 @@ http://112.27.5.218:9901/tsfile/live/faacts/0001_1.m3u8?key=txiptv&playlive=1&au
 #EXTINF:-1 group-title="📺央视频道",CCTV-2
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-2-HQ/G_CCTV-2-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-2
-https://play.kankanlive.com/live/1698234898628961.m3u8
-#EXTINF:-1 group-title="📺央视频道",CCTV-2
 http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236393/index.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-3
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-3-HQ/G_CCTV-3-HQ.m3u8
@@ -81,8 +79,6 @@ http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236203/index.m3u8
 https://play.kankanlive.com/live/1698423543275916.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-13
 http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236169/index.m3u8
-#EXTINF:-1 group-title="📺央视频道",CCTV-13
-http://183.129.255.66:8480/hls/14/index.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-14
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-14
@@ -93,8 +89,6 @@ http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236317/index.m3u8
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-15-HQ/G_CCTV-15-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-15
 http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236165/index.m3u8
-#EXTINF:-1 group-title="📺央视频道",CCTV-15
-http://183.129.255.66:8480/hls/16/index.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-16
 http://txycdn6.video.qq.com/1370437803.m3u8?time=1797754238&cdn=txycdn&sdtfrom=v401010931632&platform=4010603&butype=31&HLSP2P=1&vkey=nvkey_AQQgIGxmI5-J4Cw0mixzTHkB1y2rE57l7S4CJYkO16VMIYoTENeP0CfplAasfbPILPqGs1wBcOTMWt4PIbDxGLMcctysAUW9_EGh1JaNfczYyOGj4NtwelpLga3x7oCrC9ydSyDZ12Ekdt-WLdf6ldVHUugPwBGf7HmXQ1NG8IDzprtDQw5nOz9QLyBvZ4NJ4H65CeOnLFQWBcz_3YJ9fI3ua0j0lCPXZ2Ak_4mz2udlxDlj0cSf_NDF3esMpVZtoeonmMbJZL-Tk_m8pGZoytYOA3bWlHJ61oZM3b95rTfnYxhEaYhfFPeyiw5SIDtxmxu6ags4S4MXelpfbMxhkUmWEmVTlroF-Cl6THmVU2m0bHIol_R9Cx-7LV57DN3PgJA6r7JMOVjruGLbxeBJ4itASPEMx6xf7DfY5Ic24JbO7jcX98L7KWk9L7b8jdcjMcA5fMX2gnX5-kT-1V28oU0KGt3wUt_WNGFK5lGnI3zX-W8hxD50XC-zRCUFRgoJa1Zmih3Siz7cHaAuo0rVWXRrMnPa8nQO4MnbnPYIxqmRVtLjptsU&drmtype=0
 #EXTINF:-1 group-title="📺央视频道",CCTV-16
@@ -153,8 +147,6 @@ https://dash3.antik.sk/live/test_cgtn_arb_tizen/playlist.m3u8
 http://60.4.28.14:8077/rtp/239.253.93.253:6431
 #EXTINF:-1 group-title="📺央视频道",风云剧场
 http://60.4.28.14:8077/rtp/239.253.93.251:6429
-#EXTINF:-1 group-title="📺央视频道",怀旧剧场
-http://60.4.28.14:8077/rtp/239.253.93.252:6430
 #EXTINF:-1 group-title="📺央视频道",央视台球
 http://60.4.28.14:8077/rtp/239.253.93.231:6409
 #EXTINF:-1 group-title="📺央视频道",高尔夫网球
@@ -167,8 +159,6 @@ http://60.4.28.14:8077/rtp/239.253.93.47:6435
 http://60.4.28.14:8077/rtp/239.253.92.144:6114
 #EXTINF:-1 group-title="📺央视频道",女性时尚
 http://111.61.236.247:9081/hls/59/index.m3u8
-#EXTINF:-1 group-title="📺央视频道",电视指南
-http://60.4.28.14:8077/rtp/239.253.93.249:6427
 #EXTINF:-1 group-title="📺央视频道",央视文化精品
 http://60.4.28.14:8077/rtp/239.253.93.175:6439
 #EXTINF:-1 group-title="📺央视频道",CHC家庭影院
@@ -375,8 +365,6 @@ http://139.213.240.6:4203/rtp/239.0.2.133:5670
 http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236264/index.m3u8
 #EXTINF:-1 group-title="📡卫视频道",山西卫视
 http://119.39.9.8:9901/tsfile/live/0118_1.m3u8
-#EXTINF:-1 group-title="📡卫视频道",山西卫视
-http://58.56.162.102:4466/newlive/live/hls/32/live.m3u8
 #EXTINF:-1 group-title="📡卫视频道",河北卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HEBEI-HQ/G_HEBEI-HQ.m3u8
 #EXTINF:-1 group-title="📡卫视频道",河北卫视
@@ -889,24 +877,14 @@ http://traffic.jbh.tjbh.com/live/bhtv10/playlist.m3u8
 http://jrlive.jrntv.com/live/_definst_/jrxwzhs/playlist.m3u8?zjiangsd
 #EXTINF:-1 group-title="🗺️华东",句容新闻
 http://jrlive.jrntv.com/live/_definst_/jrxwzhs/playlist.m3u8
-#EXTINF:-1 group-title="🗺️华东",镇江新闻
-http://cm-wshls.homecdn.com/live/2aa50.m3u8
-#EXTINF:-1 group-title="🗺️华东",镇江新闻
-http://zjtv-wshls.homecdn.com/live/2aa50.m3u8?wsSession=a263bdc5a26cd01b57a80359-170493712215358&amp;wsIPSercert=f56bd6194d219a5172dbed60eca6e9b0
-#EXTINF:-1 group-title="🗺️华东",镇江新闻
-http://zjtv-wshls.homecdn.com/live/2aa50.m3u8?wsSession=a263bdc5a26cd01b57a80359-170493712215358&wsIPSercert=f56bd6194d219a5172dbed60eca6e9b0
 #EXTINF:-1 group-title="🗺️华东",苏州电影娱乐
 https://live-auth.51kandianshi.com/szgd/csztv4.m3u8
-#EXTINF:-1 group-title="🗺️华东",镇江二套社会民生
-http://zjtv-wshls.homecdn.com/live/2aa16.m3u8
 #EXTINF:-1 group-title="🗺️华东",宜兴新闻
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=yxxwzh&zy.m3u8
 #EXTINF:-1 group-title="🗺️华东",徐州新闻综合
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=xzxwzh&zy.m3u8
 #EXTINF:-1 group-title="🗺️华东",句容影院
 http://jrlive.jrntv.com/live/_definst_/yingshis/playlist.m3u8?zjiangsd
-#EXTINF:-1 group-title="🗺️华东",句容影院
-http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd
 #EXTINF:-1 group-title="🗺️华东",亳州农村
 http://zbbf2.ahbztv.com/live/418.m3u8?zanhd
 #EXTINF:-1 group-title="🗺️华东",亳州农村
@@ -937,8 +915,6 @@ http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=zz1&zy.m3u8
 #EXTINF:-1 group-title="🗺️华东",菏泽新闻
 http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8?shandd
-#EXTINF:-1 group-title="🗺️华东",菏泽新闻
-http://live.hznet.tv:1935/live/live1/500k/tzwj_video.m3u8
 #EXTINF:-1 group-title="🗺️华东",菏泽经济生活
 http://live.hznet.tv:1935/live/live2/500K/tzwj_video.m3u8?shandd
 #EXTINF:-1 group-title="🗺️华东",菏泽经济生活
@@ -1195,10 +1171,6 @@ http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=hnxw&zy.m3u8
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=hndsj&zy.m3u8
 #EXTINF:-1 group-title="🗺️华中",荆门新闻
 http://stream.jmtv.com.cn/xwzh/sd/live.m3u8
-#EXTINF:-1 group-title="🗺️华中",荆门新闻
-http://stream.jmtv.com.cn/xwzh/sd/live.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
-#EXTINF:-1 group-title="🗺️华中",荆门新闻
-https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691
 #EXTINF:-1 group-title="🗺️华中",武汉一台新闻
 http://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=894cfb3bf400ee80f6b4c1a1ed0bd3ab&txTime=760D3C40
 #EXTINF:-1 group-title="🗺️华中",武汉一台新闻
@@ -1450,8 +1422,6 @@ http://live.jinchuanrmt.com:90/live/zhxw.m3u8
 #EXTINF:-1 group-title="🗺️西南",金川新闻
 http://139.203.180.9:90/live/zhxw.m3u8
 #EXTINF:-1 group-title="🗺️西南",广安公共
-http://live1.gatv.com.cn:85/live/GGPD.m3u8
-#EXTINF:-1 group-title="🗺️西南",广安公共
 http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8
 #EXTINF:-1 group-title="🗺️西南",广安公共
 http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8?zsicd
@@ -1505,10 +1475,6 @@ http://183.64.174.171:40123/ch1.m3u8
 http://183.64.174.171:40123/ch1.m3u8?zzhongqd
 #EXTINF:-1 group-title="🗺️西南",璧山新闻综合
 http://222.179.42.129:8181/hls1.m3u8
-#EXTINF:-1 group-title="🗺️西南",荣昌新闻综合
-http://183.64.181.25:40023/rongchang01.m3u8
-#EXTINF:-1 group-title="🗺️西南",荣昌新闻综合
-http://183.64.181.25:40023/rongchang01.m3u8?zzhongqd
 #EXTINF:-1 group-title="🗺️西南",红河新闻综合
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=hhxwzh&zy.m3u8
 #EXTINF:-1 group-title="🗺️西南",迪庆新闻综合
@@ -1537,10 +1503,6 @@ http://play.kankanlive.com/live/1720408089419110.m3u8
 https://play.kankanlive.com/live/1720408089419110.m3u8
 #EXTINF:-1 group-title="🗺️西北",张掖新闻综合
 https://play.kankanlive.com/live/1720583434627241.m3u8
-#EXTINF:-1 group-title="🗺️西北",秦安新闻综合
-http://play.kankanlive.com/live/1683944827526991.m3u8
-#EXTINF:-1 group-title="🗺️西北",西峰新闻综合
-https://play.kankanlive.com/live/1683944827526991.m3u8
 #EXTINF:-1 group-title="🗺️西北",奎屯新闻综合
 http://218.84.12.186:8001/hls/main/playlist.m3u8?zxinjd
 #EXTINF:-1 group-title="🗺️西北",奎屯新闻综合
@@ -1563,10 +1525,6 @@ http://38.64.72.148:80/hls/modn/list/4013/chunklist1.m3u8
 http://38.64.72.148/hls/modn/list/4013/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",台视新闻
 http://38.64.72.148/hls/modn/list/4013/chunklist0.m3u8
-#EXTINF:-1 group-title="🏝️台湾",中视新闻
-https://d2jc41c1shgcol.cloudfront.net/live/ctvnewsqt/playlist.m3u8
-#EXTINF:-1 group-title="🏝️台湾",华视新闻
-https://d2jc41c1shgcol.cloudfront.net/live/ctsnewsqt/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",民视
 http://211.72.174.95:8115/0.ts
 #EXTINF:-1 group-title="🏝️台湾",民视
@@ -1584,21 +1542,13 @@ http://38.64.72.148:80/hls/modn/list/4005/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",TVBS亚洲
 http://38.64.72.148/hls/modn/list/4005/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",TVBS新闻
-https://d2jc41c1shgcol.cloudfront.net/live/tvbsnewsqt/playlist.m3u8
-#EXTINF:-1 group-title="🏝️台湾",TVBS新闻
 http://38.64.72.148/hls/modn/list/4005/chunklist1.m3u8
 #EXTINF:-1 group-title="🏝️台湾",TVBS新闻
 http://38.64.72.148/hls/modn/list/4027/playlist.m3u8
-#EXTINF:-1 group-title="🏝️台湾",中天新闻
-https://d2jc41c1shgcol.cloudfront.net/live/CtiNEWS1/playlist.m3u8
-#EXTINF:-1 group-title="🏝️台湾",东森新闻
-https://d2jc41c1shgcol.cloudfront.net/live/EBCNews/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",东森超视
 http://38.64.72.148:80/hls/modn/list/2013/chunklist1.m3u8
 #EXTINF:-1 group-title="🏝️台湾",东森超视
 http://38.64.72.148:80/hls/modn/list/2013/chunklist0.m3u8
-#EXTINF:-1 group-title="🏝️台湾",三立新闻
-https://d2jc41c1shgcol.cloudfront.net/live/iNEWS/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",人间卫视
 https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/playlist.m3u8
 #EXTINF:-1 group-title="🏝️台湾",人间卫视
@@ -1633,12 +1583,8 @@ https://8.fast.hidns.vip/163189/lhkt
 https://8.fast.hidns.vip/163189/lhxj
 #EXTINF:-1 group-title="🏝️台湾",中视经典
 http://167.88.62.43:64008/0.ts
-#EXTINF:-1 group-title="🏝️台湾",LIVE三立
-https://d2jc41c1shgcol.cloudfront.net/live/setnewsrtmp/playlist.m3u8
 #EXTINF:-1 group-title="🌉港澳",翡翠台
 http://r.jdshipin.com/qClQf
-#EXTINF:-1 group-title="🌉港澳",翡翠台
-http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3
 #EXTINF:-1 group-title="🌉港澳",翡翠台
 https://hrtv.118138.xyz/hr/57-h57-g5Y-w.m3u8
 #EXTINF:-1 group-title="🌉港澳",明珠台
@@ -1655,12 +1601,6 @@ https://h5cdn3.kylintv.tv/live/tvbnews_iphone.m3u8
 http://43.143.112.172:8168/fytv/live.php?uid=13600944913&ukey=123456&id=5&s=2
 #EXTINF:-1 group-title="🌉港澳",TVB Plus
 https://vdm6-hw.nbgdsygs.com/live/h6-2.flv
-#EXTINF:-1 group-title="🌉港澳",ViuTV
-http://r.jdshipin.com/vSJvl
-#EXTINF:-1 group-title="🌉港澳",ViuTV
-https://cdn.qd.je/163189.php?id=viu
-#EXTINF:-1 group-title="🌉港澳",ViuTV
-http://r.jdshipin.com/TcKr2
 #EXTINF:-1 group-title="🌉港澳",ViuTV6
 http://43.143.112.172:8168/fytv/live.php?uid=13600944913&ukey=123456&id=12&s=2
 #EXTINF:-1 group-title="🌉港澳",HOY TV
