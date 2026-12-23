@@ -103,7 +103,6 @@ CCTV-4K,http://106.59.3.189:55555/rtp/239.200.200.202:8784
 CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/index.m3u8
 游戏风云,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221229320/1/index.m3u8?fmt=ts2hls
 游戏风云,http://206.187.210.30/sf/yt.php?l=1&type=play&id=yxfyhd
-游戏风云,http://206.187.210.30/sf/yt.php?l=1&type=play&id=yxfy
 法治天地,http://206.187.210.30/sf/yt.php?l=1&type=play&id=fztd
 文物宝库,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=wwbk&zy.m3u8
 武术世界,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=wspd&zy.m3u8
@@ -170,7 +169,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 云南卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236234/index.m3u8
 云南卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=ynwshd
 陕西卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANXI-HQ/G_SHANXI-HQ.m3u8
-陕西卫视,http://stream.snrtv.com/sxbc-star-aklqJR.m3u8
 陕西卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=snwshd
 辽宁卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_LIAONING-HQ/G_LIAONING-HQ.m3u8
 辽宁卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236161/index.m3u8
@@ -207,7 +205,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 海南卫视,http://139.213.240.6:4203/rtp/239.0.2.40:5670
 甘肃卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GANSU-HQ/G_GANSU-HQ.m3u8
 甘肃卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236201/index.m3u8
-甘肃卫视,http://118.193.115.2:9901/tsfile/live/0139_2.m3u8?key=txiptv
 兵团卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BINGTUAN/G_BINGTUAN.m3u8
 兵团卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236191/index.m3u8
 兵团卫视,http://139.213.240.6:4203/rtp/239.0.2.56:5670
@@ -267,7 +264,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 浙江少儿,http://ali-vl.cztv.com/channels/lantian/channel008/360p.m3u8?a=1000&amp
 浙江新闻,http://ali-xwl.cztv.com/live/channel071080Plxw.m3u8
 浙江新闻,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221233052/1/index.m3u8?fmt=ts2hls
-浙江新闻,http://124.90.45.52:9901/tsfile/live/1011_1.m3u8?key=txiptv&playlive=1&authid=0
 
 🏯浙江地方,#genre#
 杭州综合,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221230497/index.m3u8
@@ -281,14 +277,9 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 嘉兴新闻综合,http://tvfile.jyrmt.cn:80/nmip-media/channellive/channel104452/playlist.m3u8
 嘉兴新闻综合,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221232990/index.m3u8
 湖州新闻综合,https://ali-xwl.cztv.com/live/huzhouds.m3u8
-湖州新闻综合,http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865
 湖州新闻综合,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235527/1/index.m3u8?fmt=ts2hls
 湖州公共,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235526/1/index.m3u8?fmt=ts2hls
-湖州公共,http://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e
-湖州公共,https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e
-湖州文化娱乐,http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887&fbl=
 湖州文化娱乐,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235529/1/index.m3u8?fmt=ts2hls
-湖州文化娱乐,https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887
 绍兴新闻综合,http://206.187.210.30/sf/yt.php?l=1&type=play&id=zjsxtv1
 金华新闻综合,https://ali-xwl.cztv.com/live/jinhuads.m3u8
 金华新闻综合,https://l.cztvcloud.com/channels/lantian/sxchannel07/1080p.m3u8
@@ -467,12 +458,9 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 女神系列2,https://lunbo.ottiptv.cc/huya/11342429
 
 🗺️华东,#genre#
-上海新闻综合,http://206.187.210.30/sf/yt.php?l=1&type=play&id=shxw
 东方影视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=shdsjhd
-东方影视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=shdsj
 第一财经,http://206.187.210.30/sf/yt.php?l=1&type=play&id=dycjhd
 第一财经,http://123.207.224.130:123/shanghai/caijing.php?id=dycj
-第一财经,http://206.187.210.30/sf/yt.php?l=0&type=play&id=dycj
 南京新闻综合,http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8
 南京新闻综合,http://qwrt.ansun.de5.net:7088/%E5%8D%97%E4%BA%AC/%E5%8D%97%E4%BA%AC%E6%96%B0%E9%97%BB%E7%BB%BC%E5%90%88
 苏州新闻综合,https://live-auth.51kandianshi.com/szgd/csztv4k_4k.m3u8
@@ -487,7 +475,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 苏州文化生活,http://36.137.190.15:5021/live_hls/3/playlist.m3u8
 苏州社会经济,http://live-auth.51kandianshi.com/szgd/csztv2.m3u8
 苏州社会经济,https://live-auth.51kandianshi.com/szgd/csztv2.m3u8
-苏州社会经济,http://36.137.190.15:5021/live_hls/2/playlist.m3u8
 靖江新闻,http://visit.jjbctv.com:1935/live/xwzhmb/playlist.m3u8?zjiangsd
 靖江新闻,http://visit.jjbctv.com:1935/live/xwzhmb/playlist.m3u8
 苏州生活资讯,https://live-auth.51kandianshi.com/szgd/csztv5.m3u8
@@ -501,11 +488,8 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 滨海新闻,http://traffic.jbh.tjbh.com/live/bhtv10/playlist.m3u8
 句容新闻,http://jrlive.jrntv.com/live/_definst_/jrxwzhs/playlist.m3u8?zjiangsd
 句容新闻,http://jrlive.jrntv.com/live/_definst_/jrxwzhs/playlist.m3u8
-镇江新闻,http://zjtv-wshls.homecdn.com/live/2aa50.m3u8?wsSession=a263bdc5a26cd01b57a80359-170493712215358&wsIPSercert=f56bd6194d219a5172dbed60eca6e9b0
-镇江新闻,http://zjtv-wshls.homecdn.com/live/2aa50.m3u8?wsSession=a263bdc5a26cd01b57a80359-170493712215358&amp;wsIPSercert=f56bd6194d219a5172dbed60eca6e9b0
 镇江新闻,http://cm-wshls.homecdn.com/live/2aa50.m3u8
 苏州电影娱乐,https://live-auth.51kandianshi.com/szgd/csztv4.m3u8
-镇江二套社会民生,http://zjtv-wshls.homecdn.com/live/2aa16.m3u8
 句容影院,http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd
 句容影院,http://jrlive.jrntv.com/live/_definst_/yingshis/playlist.m3u8?zjiangsd
 亳州农村,http://zbbf2.ahbztv.com/live/418.m3u8
@@ -518,7 +502,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 新余公共,http://175.178.86.156:8001/hls/EjS3mAHmjLkHp_QRbjPFmrHrjM3zm2rsa/playlist.m3u8
 福建新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=fjxw&zy.m3u8
 福建新闻综合,http://206.187.210.30/sf/yt.php?l=1&type=play&id=fjxw
-福建新闻综合,http://120.40.39.246:352/newlive/live/hls/18/live.m3u8
 福州新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=fz1&zy.m3u8
 三明新闻,https://ls.qingting.fm/live/5022100/64k.m3u8
 福州少儿,http://live.zohi.tv/video/s10001-fztv-4/index.m3u8
@@ -529,7 +512,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 菏泽新闻,http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8?shandd
 菏泽新闻,http://live.hznet.tv:1935/live/live1/500k/tzwj_video.m3u8
 菏泽经济生活,http://live.hznet.tv:1935/live/live2/500K/tzwj_video.m3u8?shandd
-菏泽经济生活,http://live.hznet.tv:1935/live/live2/500k/tzwj_video.m3u8
 江苏影视,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jsys&zy.m3u8
 江苏教育,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jsjy&zy.m3u8
 上海都市,http://206.187.210.30/sf/yt.php?l=1&type=play&id=shylhd
@@ -545,12 +527,9 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 山东少儿,http://144.123.165.186:9901/tsfile/live/1030_1.m3u8?key=txiptv&playlive=1&authid=0
 武进新闻综合,https://live.wjyanghu.com/live/CH1.m3u8
 武进新闻综合,http://live.wjyanghu.com/live/CH1.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
-武进新闻综合,https://live.wjyanghu.com/live/CH1.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 武进生活,https://live.wjyanghu.com/live/CH2.m3u8
 武进生活,http://live.wjyanghu.com/live/CH2.m3u8
-武进生活,https://live.wjyanghu.com/live/CH2.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 睢宁新闻综合,https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8
-崇明新闻综合,https://p2txnj.njyqkj0ksyz.cc/slowlive/618839028840202594/live.m3u8?zbid=279676481&tpid=158969617
 崇明新闻综合,http://206.187.210.30/sf/yt.php?l=1&type=play&id=shcmtv1
 宣城新闻综合,http://112.27.5.218:9901/tsfile/live/1004_1.m3u8?key=txiptv&playlive=1&authid=0
 歙县新闻综合,https://ahlive.ahwanyun.cn/live/09c5ad9fdb8a44fbaf152b03f8402589/hls.m3u8
@@ -590,7 +569,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 平潭综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=pttv&zy.m3u8
 文旅纪录,https://nklive.nbs.cn/hls/9b2005c4-046c-422f-ba45-e6adc4f4de07/index.m3u8
 文旅纪录,https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8
-文化旅游,https://live.0593tv.cn/live/d1znvar7tabf.m3u8
 
 🗺️华北,#genre#
 北京新闻,https://ls.qingting.fm/live/339/64k.m3u8
@@ -640,7 +618,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 临汾新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=sxlfxwzh&zy.m3u8
 运城新闻综合,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=sxycxwzh&zy.m3u8
 万荣新闻综合,http://60.222.246.220:19433/hls1.m3u8
-长子新闻综合,https://www.wxhcgbds.com:8081/channelTv/WXTV_1.m3u8?zshanxd
 津南新闻综合,http://play.jinnantv.top/live/JNTV1.m3u8
 津南新闻综合,http://play.jinnantv.top/live/JNTV1.m3u8?ztianjd
 山西经济,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=sxjj&zy.m3u8
@@ -691,8 +668,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 河南新闻,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=hnxw&zy.m3u8
 河南新闻,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=hndsj&zy.m3u8
 湖北综合,http://183.94.146.79:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0
-荆门新闻,https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691
-荆门新闻,http://stream.jmtv.com.cn/xwzh/sd/live.m3u8
 荆门新闻,http://stream.jmtv.com.cn/xwzh/sd/live.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
 武汉一台新闻,https://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=d5f030dd267db26d2311752e7cfcea76&txTime=6B352A80
 武汉一台新闻,http://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=894cfb3bf400ee80f6b4c1a1ed0bd3ab&txTime=760D3C40
@@ -808,7 +783,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 吉林影视频道,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jlyspd&zy.m3u8
 吉林综艺文化频道,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=jlzywhpd&zy.m3u8
 白山新闻综合频道,http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=bsxwzhpd&zy.m3u8
-黑龙江新闻法治频道,https://ls.qingting.fm/live/4974/64k.m3u8
 黑龙江新闻法治频道,http://112.99.193.34:9901/tsfile/live/1024_1.m3u8?
 
 🗺️西南,#genre#
@@ -827,7 +801,6 @@ CCTV-8K,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221235532/inde
 成都高新电视,https://livepgc.chinamcache.com/pgc/d849e3b837e34409b46124c267a8a1cf.m3u8?auth_key=1719565624-0-0-c80453df5f2edc88776ce766e497b52b
 四川科教,http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
 巴中新闻综合,http://ocj2.kksmg.com/ocj1/ocj1.m3u8
-甘孜新闻综合,https://m3u8channel.ganzitv.com/nmip-media/channellive/channel1/playlist.m3u8
 营山新闻综合,https://file.ysxtv.cn/nmip-media/channellive/channel101492/playlist.m3u8
 营山新闻综合,http://tv.drs.ysxtv.cn:8100/channellive/ystv-bak.flv
 乐至新闻综合,http://175.155.106.72:89/live1/live1.m3u8?zsicd;http://rmlive.lzxrmtzx.com/live1/live1.m3u8?zsicd
@@ -987,10 +960,6 @@ LIVE三立,https://d2jc41c1shgcol.cloudfront.net/live/setnewsrtmp/playlist.m3u8
 TVB Plus,https://vdm6-hw.nbgdsygs.com/live/h6-2.flv
 TVB Plus,https://cdn.qd.je/163189/tvbp
 TVB Plus,https://cdn3.indevs.in/stream/tvb/tvbp/stream_0.php?u=admin&p=69fe3eb1f0b037bc2479cb4fbd56551848343f071f939422ef250f04f68b4cee&uid=
-ViuTV,https://10.fast.hidns.vip/163189/viu/video/index.php
-ViuTV,https://10.fast.hidns.vip/163189/viu/
-ViuTV,https://cdn.qd.je/163189/viu
-ViuTV6,https://10.fast.hidns.vip/163189/viu6/
 ViuTV6,http://50.7.38.210:8072/viusix_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 HOY TV,https://fast.hidns.vip/163189/hoy
 HOY TV,http://r.jdshipin.com/sFw4S
@@ -1009,7 +978,6 @@ HOY资讯台,https://cdn.qd.je/163189/hoy78
 凤凰资讯,http://php.jdshipin.com/PLTV/iptv.php?id=fhzx
 凤凰资讯,http://php.jdshipin.com:8880/TVOD/iptv.php?id=fhzx
 凤凰资讯,http://php.jdshipin.com/TVOD/iptv.php?id=fhzx
-凤凰香港,http://bobohome.ignorelist.com:20247/fengshows?id=3.m3u8
 凤凰香港,http://50.7.38.210:8072/hkphoenix_twn/playlist.m3u8?tid=mc2ccf10825296&ct=11722670369&tsum=ba479c99434d981e292f4dbb05af3946
 凤凰香港,http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.m3u8
 TVB娱乐新闻台,https://cdn6.cc.cd/163189/ylxw
