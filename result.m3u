@@ -25,8 +25,6 @@ http://139.213.240.6:4203/rtp/239.0.2.113:5670
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-6-HQ/G_CCTV-6-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-7
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-7-HQ/G_CCTV-7-HQ.m3u8
-#EXTINF:-1 group-title="📺央视频道",CCTV-7
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv7hd
 #EXTINF:-1 group-title="📺央视频道",CCTV-8
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-8-HQ/G_CCTV-8-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-8
@@ -55,8 +53,6 @@ http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236203/index.m3u8
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv12hd
 #EXTINF:-1 group-title="📺央视频道",CCTV-13
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-13-HQ/G_CCTV-13-HQ.m3u8
-#EXTINF:-1 group-title="📺央视频道",CCTV-13
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=cctv13hd
 #EXTINF:-1 group-title="📺央视频道",CCTV-14
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_CCTV-14-HQ/G_CCTV-14-HQ.m3u8
 #EXTINF:-1 group-title="📺央视频道",CCTV-15
@@ -357,8 +353,6 @@ http://139.213.240.6:4203/rtp/239.0.2.125:5670
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HAINAN-HQ/G_HAINAN-HQ.m3u8
 #EXTINF:-1 group-title="📡卫视频道",海南卫视
 http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236232/index.m3u8
-#EXTINF:-1 group-title="📡卫视频道",海南卫视
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=lywshd
 #EXTINF:-1 group-title="📡卫视频道",甘肃卫视
 http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GANSU-HQ/G_GANSU-HQ.m3u8
 #EXTINF:-1 group-title="📡卫视频道",甘肃卫视
@@ -965,22 +959,10 @@ http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=fjfztv3
 #EXTINF:-1 group-title="🗺️华东",漳州新闻
 http://110.42.52.180:6688/live/live.php?token=SB7GrY6k8n&id=zz1&zy.m3u8
-#EXTINF:-1 group-title="🗺️华东",菏泽新闻
-http://live.hznet.tv:1935/live/live1/500k/tzwj_video.m3u8
-#EXTINF:-1 group-title="🗺️华东",菏泽新闻
-http://live.hznet.tv:1935/live/live1/500K/tzwj_video.m3u8?shandd
-#EXTINF:-1 group-title="🗺️华东",菏泽经济生活
-http://live.hznet.tv:1935/live/live2/500k/tzwj_video.m3u8
-#EXTINF:-1 group-title="🗺️华东",菏泽经济生活
-http://live.hznet.tv:1935/live/live2/500K/tzwj_video.m3u8?shandd
-#EXTINF:-1 group-title="🗺️华东",上海都市
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=shylhd
 #EXTINF:-1 group-title="🗺️华东",上海都市
 http://180.165.12.42:50001/tsfile/live/0001_18.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️华东",东方财经
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=dfcj
-#EXTINF:-1 group-title="🗺️华东",五星体育
-http://206.187.210.30/sf/yt.php?l=1&type=play&id=wxtyhd
 #EXTINF:-1 group-title="🗺️华东",五星体育
 http://180.154.73.87:58888/rtp/233.18.204.58:5140
 #EXTINF:-1 group-title="🗺️华东",五星体育
@@ -1209,8 +1191,6 @@ http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdzj
 http://112.92.129.96:9898/hls/4/index.m3u8
 #EXTINF:-1 group-title="🗺️华南",广东新闻
 http://14.157.24.38:2345/rtp/239.77.0.173:5146
-#EXTINF:-1 group-title="🗺️华南",广东新闻
-http://120.238.84.45:9901/tsfile/live/1010_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 group-title="🗺️华南",广东体育
 https://2.fast.hidns.vip/163189/gdty
 #EXTINF:-1 group-title="🗺️华南",广东体育
@@ -1233,8 +1213,6 @@ https://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=6f73647cae387d01a3c213207
 https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
 #EXTINF:-1 group-title="🗺️华南",东莞新闻综合
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=gddgtv1
-#EXTINF:-1 group-title="🗺️华南",广州影视
-http://xhyx.gz.cn:1698/hls/93/index.m3u8
 #EXTINF:-1 group-title="🗺️华南",深圳少儿
 http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdszse
 #EXTINF:-1 group-title="🗺️华南",深圳少儿
