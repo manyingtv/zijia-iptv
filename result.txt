@@ -121,13 +121,11 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 东方卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_DONGFANG-HQ/G_DONGFANG-HQ.m3u8
 东方卫视,http://bp-resource-dfl.bestv.cn/148/3/video.m3u8
 东方卫视,https://bp-resource-dfl.bestv.cn/148/3/video.m3u8
-北京卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_BEIJING-HQ/G_BEIJING-HQ.m3u8
 北京卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236241/index.m3u8
 北京卫视,http://139.213.240.6:4203/rtp/239.0.2.104:5670
 广东卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_GUANGDONG-HQ/G_GUANGDONG-HQ.m3u8
 广东卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236262/index.m3u8
 广东卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=gdwshd
-深圳卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHENZHEN-HQ/G_SHENZHEN-HQ.m3u8
 深圳卫视,http://livepull-tcyzb.sztv.com.cn/4KBack.m3u8
 深圳卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236251/index.m3u8
 安徽卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_ANHUI-HQ/G_ANHUI-HQ.m3u8
@@ -135,7 +133,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 安徽卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=ahwshd
 山东卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SHANDONG-HQ/G_SHANDONG-HQ.m3u8
 山东卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236159/index.m3u8
-四川卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_SICHUAN-HQ/G_SICHUAN-HQ.m3u8
 四川卫视,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236255/index.m3u8
 四川卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=scws
 河南卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_HENAN-HQ/G_HENAN-HQ.m3u8
@@ -210,7 +207,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 延边卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=ybws
 厦门卫视,http://shangyan-livod-cdn.cmsrict.com/gitv_live/G_XIAMEN/G_XIAMEN.m3u8
 厦门卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=xmws
-厦门卫视,http://120.40.39.246:352/newlive/live/hls/28/live.m3u8
 三沙卫视,https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8
 三沙卫视,http://139.213.240.6:4204/rtp/239.0.2.173:5670
 海峡卫视,http://206.187.210.30/sf/yt.php?l=1&type=play&id=hxws
@@ -566,10 +562,7 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 
 🗺️华北,#genre#
 北京新闻,https://ls.qingting.fm/live/339/64k.m3u8
-北京新闻,https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv9_1/index.m3u8?adapt=0&BR=audio
-北京财经,https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv5_1/index.m3u8?adapt=0&BR=audio
 北京财经,http://111.196.133.116:20000/rtp/239.3.1.116:8000
-北京生活,https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv7_1/index.m3u8?adapt=0&BR=audio
 石家庄新闻综合,https://live.sjzntv.cn/rftlive/809631088acd4294b547de1b96bb0001/809631088acd4294b547de1b96bb0001.m3u8
 邯郸公共,https://jwcdnqx.hebyun.com.cn/live/hdgg/1500k/tzwj_video.m3u8?zhebd
 邯郸公共,https://jwcdnqx.hebyun.com.cn/live/hdgg/1500k/tzwj_video.m3u8
@@ -668,7 +661,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 湖北综合,http://183.94.146.79:9901/tsfile/live/0127_1.m3u8?key=txiptv&playlive=1&authid=0
 湖北综合,http://103.38.82.178:5006/proxy/hbtv-433.m3u8
 荆门新闻,http://stream.jmtv.com.cn/xwzh/sd/live.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]
-荆门新闻,https://jingmen-live21.cjyun.org/10101/s10101-jmnews.m3u8?auth_key=1798732799-ced13be0a8ae11efa7dfa7dfd677b8f3-0-9bbdf1e961c3ba64dcd8d00f6d5dfff0
 武汉一台新闻,http://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=894cfb3bf400ee80f6b4c1a1ed0bd3ab&txTime=760D3C40
 武汉一台新闻,http://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=d5f030dd267db26d2311752e7cfcea76&txTime=6B352A80
 武汉一台新闻,https://livestream.hannews.com.cn/hannews/1511-hannews.m3u8?txSecret=d5f030dd267db26d2311752e7cfcea76&txTime=6B352A80
@@ -795,7 +787,6 @@ CCTV-8K,http://104.152.209.49:8181/720p/cctv8k.m3u8
 成都高新电视,https://livepgc.chinamcache.com/pgc/d849e3b837e34409b46124c267a8a1cf.m3u8?auth_key=1719565624-0-0-c80453df5f2edc88776ce766e497b52b
 四川科教,http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8
 巴中新闻综合,http://ocj2.kksmg.com/ocj1/ocj1.m3u8
-甘孜新闻综合,https://m3u8channel.ganzitv.com/nmip-media/channellive/channel1/playlist.m3u8
 营山新闻综合,https://file.ysxtv.cn/nmip-media/channellive/channel101492/playlist.m3u8
 营山新闻综合,http://tv.drs.ysxtv.cn:8100/channellive/ystv-bak.flv
 乐至新闻综合,http://175.155.106.72:89/live1/live1.m3u8?zsicd
