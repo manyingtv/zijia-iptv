@@ -56,20 +56,6 @@ proxies:
   port: 19999
   server: 151.247.44.9
   type: ss
-- name: '[A自家爬虫] 🇸🇬 新加坡 17 | clashfree.cc'
-  type: vless
-  server: 104.17.140.24
-  port: 2053
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  udp: true
-  tls: true
-  servername: tvvtvtv.pages.dev
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: tvvtvtv.pages.dev
 - name: '[A自家爬虫] 🇯🇵 日本 02 | clashfree.cc'
   type: vless
   server: 104.18.39.50
@@ -115,51 +101,6 @@ proxies:
     path: /?ed=2048
     headers:
       Host: channel-proxyahb-vless.proxyahb.workers.dev
-- name: '[A自家爬虫] 🇸🇬 新加坡 02 | clashfree.cc'
-  type: vless
-  server: 188.114.98.0
-  port: 443
-  uuid: d342d11e-d424-4583-b36e-524ab1f0afa4
-  udp: true
-  tls: true
-  servername: wk1.f1w.de5.net
-  client-fingerprint: chrome
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: wk1.f1w.de5.net
-- name: '[A自家爬虫] 🇸🇬 新加坡 05 | clashfree.cc'
-  type: vless
-  server: 104.18.40.121
-  port: 2096
-  uuid: 13a35482-25e7-4939-831f-4fb3b70c493a
-  udp: true
-  tls: true
-  servername: dfdgxdf.pages.dev
-  client-fingerprint: chrome
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: dfdgxdf.pages.dev
-- name: '[A自家爬虫] 🇸🇬 新加坡 11 | clashfree.cc'
-  type: vless
-  server: 172.66.3.218
-  port: 2053
-  uuid: 51a0af77-a60c-4d9b-81a4-f50e1b38d90b
-  udp: true
-  tls: true
-  servername: pilot4f8f.pages.dev
-  client-fingerprint: chrome
-  skip-cert-verify: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: pilot4f8f.pages.dev
 - name: '[A自家爬虫] 🇯🇵 日本 07 | clashfree.cc'
   type: vless
   server: 162.159.228.255
@@ -371,26 +312,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: '[A自家爬虫] 🇰🇷 韩国 03'
-  type: vmess
-  server: 141.164.34.105
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: '[A自家爬虫] 🇰🇷 韩国 05'
-  type: vmess
-  server: 158.247.225.206
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: '[A自家爬虫] 🇯🇵JP_91|728KB/s|B006-260618 [2413bf8ec2b5]'
   cipher: aes-256-gcm
   password: '123456'
@@ -413,20 +334,6 @@ proxies:
   port: 5555
   server: 8.216.8.0
   type: ss
-  udp: true
-- name: '[A自家爬虫] 🇰🇷 韩国 01'
-  type: ss
-  server: 141.164.37.134
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[A自家爬虫] 🇰🇷 韩国 04'
-  type: ss
-  server: 158.247.233.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - name: '[A自家爬虫] 🇯🇵 日本 16'
   type: vless
@@ -533,13 +440,6 @@ proxies:
   port: 5555
   cipher: aes-256-gcm
   password: '123456'
-  udp: true
-- name: '[A自家爬虫] 🇰🇷 韩国 02'
-  type: ss
-  server: 141.164.34.105
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
 - alpn:
   - http/1.1
@@ -679,6 +579,46 @@ proxies:
     headers:
       Host: xx.jimobenpao.com
     path: /
+- name: '[A自家爬虫] 🇯🇵日本 vless-2219643759'
+  network: ws
+  port: 443
+  server: icook.tw
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- name: '[A自家爬虫] 🇯🇵日本 vless-2219643775'
+  network: ws
+  port: 443
+  server: xx.jimobenpao.com
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
+- name: '[A自家爬虫] 🇯🇵日本 vless-2170057666'
+  network: ws
+  port: 443
+  server: 188.114.96.3
+  servername: jp3.yohototo.top
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
+- name: '[A自家爬虫] 🇯🇵日本 vless-2219643739'
+  network: ws
+  port: 443
+  server: 172.67.74.177
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
 - name: '[A自家爬虫] 🇭🇰 香港 11 [TROJAN]'
   type: trojan
   server: peaceful-lamprey.otter826.click
@@ -721,6 +661,45 @@ proxies:
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
+  port: 443
+  server: fan.571589.xyz
+  skip-cert-verify: true
+  sni: fan.571589.xyz
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- cipher: aes-256-gcm
+  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
+  password: '123456'
+  port: 5555
+  server: 8.211.174.60
+  type: ss
+- cipher: aes-256-gcm
+  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
+  password: '123456'
+  port: 5555
+  server: 8.216.9.151
+  type: ss
+- cipher: aes-256-gcm
+  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
+  password: '123456'
+  port: 5555
+  server: 8.216.14.14
+  type: ss
+- cipher: aes-256-gcm
+  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
+  password: '123456'
+  port: 5555
+  server: 8.216.18.189
+  type: ss
 - alterId: 0
   cipher: auto
   name: '[A自家爬虫] 🇭🇰香港 vmess-2176193689'
@@ -966,85 +945,6 @@ proxies:
   cipher: aes-256-gcm
   password: '123456'
   udp: true
-- name: '[A自家爬虫] 🇯🇵日本 vless-2219643759'
-  network: ws
-  port: 443
-  server: icook.tw
-  servername: xx.jimobenpao.com
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-- name: '[A自家爬虫] 🇯🇵日本 vless-2219643775'
-  network: ws
-  port: 443
-  server: xx.jimobenpao.com
-  servername: xx.jimobenpao.com
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-- name: '[A自家爬虫] 🇯🇵日本 vless-2170057666'
-  network: ws
-  port: 443
-  server: 188.114.96.3
-  servername: jp3.yohototo.top
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4e4f1f70-5e56-4a76-bb9d-db087f4690c4
-- name: '[A自家爬虫] 🇯🇵日本 vless-2219643739'
-  network: ws
-  port: 443
-  server: 172.67.74.177
-  servername: xx.jimobenpao.com
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  udp: true
-  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
-- name: '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
-  port: 443
-  server: 18.182.134.122
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
-  port: 443
-  server: fan.571589.xyz
-  skip-cert-verify: true
-  sni: fan.571589.xyz
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
-  password: '123456'
-  port: 5555
-  server: 8.211.174.60
-  type: ss
-- cipher: aes-256-gcm
-  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
-  password: '123456'
-  port: 5555
-  server: 8.216.9.151
-  type: ss
-- cipher: aes-256-gcm
-  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
-  password: '123456'
-  port: 5555
-  server: 8.216.14.14
-  type: ss
-- cipher: aes-256-gcm
-  name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
-  password: '123456'
-  port: 5555
-  server: 8.216.18.189
-  type: ss
 - cipher: aes-256-gcm
   name: '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #12'
   password: '123456'
@@ -1093,6 +993,133 @@ proxies:
   server: 103.248.150.238
   type: socks5
   username: tB4vN7qP
+- name: '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos[🎵]_dokng.com_b9e2992f | 1301ms'
+  password: EGJDy5Kg
+  port: 42000
+  server: 103.248.150.66
+  sub_tag: R002-260618
+  type: socks5
+  udp: true
+  username: paZFN3JA
+  x-toolall-mihomo: true
+- name: '[A自家爬虫] 🇯🇵日本 [freeSub] U⚪🇯🇵ukn_dokng.com_4900a88a | 2142ms'
+  password: EGJDy5Kg
+  port: 42000
+  server: 103.248.150.50
+  type: socks5
+  username: paZFN3JA
+- name: '[A自家爬虫] 🇯🇵JP_51|690KB/s|B007-260618 [0032af7b15b0]'
+  client-fingerprint: chrome
+  password: UX82473651
+  port: 443
+  server: logical-kodiak.otter826.click
+  skip-cert-verify: false
+  sub_tag: B007-260618
+  type: trojan
+  udp: true
+  network: tcp
+  sni: logical-kodiak.otter826.click
+- name: '[A自家爬虫] 🇯🇵JP_72|692KB/s|A004-260618 [9a7dc324640d]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.33
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_46|647KB/s|A004-260618 [1f764f58ae8a]'
+  alterId: 0
+  cipher: auto
+  network: raw
+  port: 11371
+  server: 136.176.200.6
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_84|687KB/s|A004-260618 [3aba00d81d76]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 11371
+  server: 82.47.148.15
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_85|600KB/s|A004-260618 [5885ddb18355]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.17
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_81|737KB/s|A004-260618 [68830f0a160f]'
+  alterId: 0
+  cipher: auto
+  network: tcp
+  port: 1270
+  server: 82.47.148.8
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_77|618KB/s|P002-260618 [6d155312b3ea]'
+  alterId: 0
+  cipher: auto
+  port: 1270
+  server: 163.8.44.17
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
+- name: '[A自家爬虫] 🇯🇵JP_56|721KB/s|A004-260618 [87ac23b0c607]'
+  cipher: aes-256-gcm
+  password: '123456'
+  port: 5555
+  server: 8.216.9.15
+  sub_tag: A004-260618
+  type: ss
+  udp: true
+- name: '[A自家爬虫] 🇯🇵日本 vless-2219643779'
+  network: ws
+  port: 443
+  server: 104.21.89.251
+  servername: xx.jimobenpao.com
+  skip-cert-verify: false
+  tls: true
+  type: vless
+  udp: true
+  uuid: 54a84681-99f5-4cff-b42a-832746b0877d
 proxy-groups:
 - name: 自动选择
   type: url-test
@@ -1106,13 +1133,9 @@ proxy-groups:
   - '[A自家爬虫] 🇸🇬 新加坡|@ripaojiedian 2'
   - '[A自家爬虫] 新加坡2|@ripaojiedian'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625...'
-  - '[A自家爬虫] 🇸🇬 新加坡 17 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵 日本 02 | clashfree.cc'
   - '[A自家爬虫] 🇭🇰 香港 03 | clashfree.cc'
   - '[A自家爬虫] 🇭🇰 香港 04 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 02 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 05 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 11 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵 日本 07 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵JP_41|681KB/s|A004-260618 [dfe9d78ddcae]'
   - '[A自家爬虫] 🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]'
@@ -1133,13 +1156,9 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰香港 vmess-2176188981'
   - '[A自家爬虫] 🇭🇰香港 vmess-2170064714'
   - '[A自家爬虫] 🇭🇰香港 vmess-2170268380'
-  - '[A自家爬虫] 🇰🇷 韩国 03'
-  - '[A自家爬虫] 🇰🇷 韩国 05'
   - '[A自家爬虫] 🇯🇵JP_91|728KB/s|B006-260618 [2413bf8ec2b5]'
   - '[A自家爬虫] 🇯🇵JP_69|715KB/s|M003-260806 [de98ebdb6b16]'
   - '[A自家爬虫] 🇯🇵日本 shadowsocks-2072887536'
-  - '[A自家爬虫] 🇰🇷 韩国 01'
-  - '[A自家爬虫] 🇰🇷 韩国 04'
   - '[A自家爬虫] 🇯🇵 日本 16'
   - '[A自家爬虫] 🇯🇵 日本 36'
   - '[A自家爬虫] 🇯🇵 日本 39'
@@ -1148,7 +1167,6 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵 日本 49'
   - '[A自家爬虫] 🇯🇵 日本 52'
   - '[A自家爬虫] 🇯🇵 日本 04'
-  - '[A自家爬虫] 🇰🇷 韩国 02'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸US_2|3.3MB/s'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸US_1|2.0MB/s'
   - '[A自家爬虫] 🇯🇵日本 🇸🇬 新加坡 | SGP #8'
@@ -1158,12 +1176,22 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵日本 🇺🇸 美国 | USA #3'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸 美国 | USA #9'
   - '[A自家爬虫] 🇯🇵日本 🇩🇪 德国 | DEU #3'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643759'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643775'
+  - '[A自家爬虫] 🇯🇵日本 vless-2170057666'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643739'
   - '[A自家爬虫] 🇭🇰 香港 11 [TROJAN]'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625... #1'
   - '[A自家爬虫] 🇭🇰香港 [freeSub] D🔴🇭🇰hos_dokng.com_f050c4a1 | 1327ms'
   - '[A自家爬虫] 🇭🇰香港 [zhuhaiuk] HK - zhuhai.uk 02 | 1538ms'
   - '[A自家爬虫] 🇹🇼TW_2|3.7MB/s'
   - '[A自家爬虫] 🇹🇼台湾 [freeSub] A🟢🇹🇼res[🤖💬🎵🎞️]_dokng.com_afa9ea3b | 2725ms'
+  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
+  - '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
   - '[A自家爬虫] 🇭🇰香港 vmess-2176193689'
   - '[A自家爬虫] 🇭🇰香港 shadowsocks-2212107387'
   - '[A自家爬虫] HK - zhuhai.uk'
@@ -1192,16 +1220,6 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰HK-219.76.13.181-7810'
   - '[A自家爬虫] 🇯🇵 日本 20'
   - '[A自家爬虫] 🇯🇵 日本 21'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643759'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643775'
-  - '[A自家爬虫] 🇯🇵日本 vless-2170057666'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643739'
-  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
-  - '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #12'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #14'
   - '[A自家爬虫] 🇯🇵JP_61|677KB/s|A004-260618 [426d84de95a5]'
@@ -1210,6 +1228,17 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵mob[🤖💬🔮🧩]_dokng.com_9fae457d | 963ms'
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos_dokng.com_e317194e | 768ms'
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos_dokng.com_f7ab4083 | 1017ms'
+  - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos[🎵]_dokng.com_b9e2992f | 1301ms'
+  - '[A自家爬虫] 🇯🇵日本 [freeSub] U⚪🇯🇵ukn_dokng.com_4900a88a | 2142ms'
+  - '[A自家爬虫] 🇯🇵JP_51|690KB/s|B007-260618 [0032af7b15b0]'
+  - '[A自家爬虫] 🇯🇵JP_72|692KB/s|A004-260618 [9a7dc324640d]'
+  - '[A自家爬虫] 🇯🇵JP_46|647KB/s|A004-260618 [1f764f58ae8a]'
+  - '[A自家爬虫] 🇯🇵JP_84|687KB/s|A004-260618 [3aba00d81d76]'
+  - '[A自家爬虫] 🇯🇵JP_85|600KB/s|A004-260618 [5885ddb18355]'
+  - '[A自家爬虫] 🇯🇵JP_81|737KB/s|A004-260618 [68830f0a160f]'
+  - '[A自家爬虫] 🇯🇵JP_77|618KB/s|P002-260618 [6d155312b3ea]'
+  - '[A自家爬虫] 🇯🇵JP_56|721KB/s|A004-260618 [87ac23b0c607]'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643779'
 - name: 节点选择
   type: select
   proxies:
@@ -1220,13 +1249,9 @@ proxy-groups:
   - '[A自家爬虫] 🇸🇬 新加坡|@ripaojiedian 2'
   - '[A自家爬虫] 新加坡2|@ripaojiedian'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625...'
-  - '[A自家爬虫] 🇸🇬 新加坡 17 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵 日本 02 | clashfree.cc'
   - '[A自家爬虫] 🇭🇰 香港 03 | clashfree.cc'
   - '[A自家爬虫] 🇭🇰 香港 04 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 02 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 05 | clashfree.cc'
-  - '[A自家爬虫] 🇸🇬 新加坡 11 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵 日本 07 | clashfree.cc'
   - '[A自家爬虫] 🇯🇵JP_41|681KB/s|A004-260618 [dfe9d78ddcae]'
   - '[A自家爬虫] 🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]'
@@ -1247,13 +1272,9 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰香港 vmess-2176188981'
   - '[A自家爬虫] 🇭🇰香港 vmess-2170064714'
   - '[A自家爬虫] 🇭🇰香港 vmess-2170268380'
-  - '[A自家爬虫] 🇰🇷 韩国 03'
-  - '[A自家爬虫] 🇰🇷 韩国 05'
   - '[A自家爬虫] 🇯🇵JP_91|728KB/s|B006-260618 [2413bf8ec2b5]'
   - '[A自家爬虫] 🇯🇵JP_69|715KB/s|M003-260806 [de98ebdb6b16]'
   - '[A自家爬虫] 🇯🇵日本 shadowsocks-2072887536'
-  - '[A自家爬虫] 🇰🇷 韩国 01'
-  - '[A自家爬虫] 🇰🇷 韩国 04'
   - '[A自家爬虫] 🇯🇵 日本 16'
   - '[A自家爬虫] 🇯🇵 日本 36'
   - '[A自家爬虫] 🇯🇵 日本 39'
@@ -1262,7 +1283,6 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵 日本 49'
   - '[A自家爬虫] 🇯🇵 日本 52'
   - '[A自家爬虫] 🇯🇵 日本 04'
-  - '[A自家爬虫] 🇰🇷 韩国 02'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸US_2|3.3MB/s'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸US_1|2.0MB/s'
   - '[A自家爬虫] 🇯🇵日本 🇸🇬 新加坡 | SGP #8'
@@ -1272,12 +1292,22 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵日本 🇺🇸 美国 | USA #3'
   - '[A自家爬虫] 🇯🇵日本 🇺🇸 美国 | USA #9'
   - '[A自家爬虫] 🇯🇵日本 🇩🇪 德国 | DEU #3'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643759'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643775'
+  - '[A自家爬虫] 🇯🇵日本 vless-2170057666'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643739'
   - '[A自家爬虫] 🇭🇰 香港 11 [TROJAN]'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625... #1'
   - '[A自家爬虫] 🇭🇰香港 [freeSub] D🔴🇭🇰hos_dokng.com_f050c4a1 | 1327ms'
   - '[A自家爬虫] 🇭🇰香港 [zhuhaiuk] HK - zhuhai.uk 02 | 1538ms'
   - '[A自家爬虫] 🇹🇼TW_2|3.7MB/s'
   - '[A自家爬虫] 🇹🇼台湾 [freeSub] A🟢🇹🇼res[🤖💬🎵🎞️]_dokng.com_afa9ea3b | 2725ms'
+  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
+  - '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
+  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
   - '[A自家爬虫] 🇭🇰香港 vmess-2176193689'
   - '[A自家爬虫] 🇭🇰香港 shadowsocks-2212107387'
   - '[A自家爬虫] HK - zhuhai.uk'
@@ -1306,16 +1336,6 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰HK-219.76.13.181-7810'
   - '[A自家爬虫] 🇯🇵 日本 20'
   - '[A自家爬虫] 🇯🇵 日本 21'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643759'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643775'
-  - '[A自家爬虫] 🇯🇵日本 vless-2170057666'
-  - '[A自家爬虫] 🇯🇵日本 vless-2219643739'
-  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
-  - '[A自家爬虫] 🇯🇵JP_2|1.4MB/s'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625...'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #3'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #5'
-  - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #8'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #12'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #14'
   - '[A自家爬虫] 🇯🇵JP_61|677KB/s|A004-260618 [426d84de95a5]'
@@ -1324,5 +1344,16 @@ proxy-groups:
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵mob[🤖💬🔮🧩]_dokng.com_9fae457d | 963ms'
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos_dokng.com_e317194e | 768ms'
   - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos_dokng.com_f7ab4083 | 1017ms'
+  - '[A自家爬虫] 🇯🇵日本 [freeSub] D🔴🇯🇵hos[🎵]_dokng.com_b9e2992f | 1301ms'
+  - '[A自家爬虫] 🇯🇵日本 [freeSub] U⚪🇯🇵ukn_dokng.com_4900a88a | 2142ms'
+  - '[A自家爬虫] 🇯🇵JP_51|690KB/s|B007-260618 [0032af7b15b0]'
+  - '[A自家爬虫] 🇯🇵JP_72|692KB/s|A004-260618 [9a7dc324640d]'
+  - '[A自家爬虫] 🇯🇵JP_46|647KB/s|A004-260618 [1f764f58ae8a]'
+  - '[A自家爬虫] 🇯🇵JP_84|687KB/s|A004-260618 [3aba00d81d76]'
+  - '[A自家爬虫] 🇯🇵JP_85|600KB/s|A004-260618 [5885ddb18355]'
+  - '[A自家爬虫] 🇯🇵JP_81|737KB/s|A004-260618 [68830f0a160f]'
+  - '[A自家爬虫] 🇯🇵JP_77|618KB/s|P002-260618 [6d155312b3ea]'
+  - '[A自家爬虫] 🇯🇵JP_56|721KB/s|A004-260618 [87ac23b0c607]'
+  - '[A自家爬虫] 🇯🇵日本 vless-2219643779'
 rules:
 - MATCH,节点选择
