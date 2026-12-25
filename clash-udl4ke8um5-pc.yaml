@@ -50,22 +50,6 @@ proxies:
   server: 91.124.168.9
   type: ss
   udp: true
-- name: '[A自家爬虫] 🇺🇸US_252|13.8MB/s|M003-260806 [2d3c6b97d127]'
-  cipher: rc4-md5
-  password: 14fFPrbezE3HDZzsMOr6
-  port: 8080
-  server: 79.110.53.169
-  sub_tag: M003-260806
-  type: ss
-  udp: true
-- name: '[A自家爬虫] 🇺🇸US_671|9.3MB/s|B006-260618 [6a16232b51da]'
-  cipher: chacha20-ietf-poly1305
-  password: G5p6ww4o67HB
-  port: 443
-  server: 108.181.9.202
-  sub_tag: B006-260618
-  type: ss
-  udp: true
 - name: '[A自家爬虫] 🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]'
   alterId: 0
   cipher: auto
@@ -389,6 +373,12 @@ proxies:
   tls: true
   type: http
   username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
+  port: 443
+  server: 18.182.134.122
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: '[A自家爬虫] 🇭🇰香港 vless-2155457302'
   network: tcp
   port: 443
@@ -574,6 +564,48 @@ proxies:
   type: trojan
   password: 96983eb4-c8f1-316e-ab00-500014ed3d8b
   skip-cert-verify: false
+- name: '[A自家爬虫] 🇭🇰HK-103.24.95.119-0744'
+  server: yh1.dtku41.xyz
+  port: 8080
+  type: vmess
+  uuid: 34c0bb5e-c120-432d-9c58-bd7d82c7397b
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: 34c0bb5e-c120-432d-9c58-bd7d82c7397b-vm
+    headers:
+      Host: uh-lawyers-instruments-kernel.trycloudflare.com
+- name: '[A自家爬虫] 🇭🇰HK-103.24.95.119-0745'
+  server: yh2.dtku41.xyz
+  port: 8080
+  type: vmess
+  uuid: 9258153a-dc97-4e39-9037-009abfc4fed0
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: 9258153a-dc97-4e39-9037-009abfc4fed0-vm
+    headers:
+      Host: per-essex-patterns-bowling.trycloudflare.com
+- name: '[A自家爬虫] 🇭🇰HK-207.46.147.148-1653'
+  server: fullaccesstohongkongnet.azurewebsites.net
+  port: 443
+  type: vmess
+  uuid: 274f11c6-f69b-40b9-8966-f39e06e97be7
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: fullaccesstohongkongnet.azurewebsites.net
 proxy-groups:
 - name: 自动选择
   type: url-test
@@ -586,8 +618,6 @@ proxy-groups:
   - '[A自家爬虫] 美国5|@ripaojiedian'
   - '[A自家爬虫] 🇸🇬 新加坡|@ripaojiedian 2'
   - '[A自家爬虫] 新加坡2|@ripaojiedian'
-  - '[A自家爬虫] 🇺🇸US_252|13.8MB/s|M003-260806 [2d3c6b97d127]'
-  - '[A自家爬虫] 🇺🇸US_671|9.3MB/s|B006-260618 [6a16232b51da]'
   - '[A自家爬虫] 🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625...'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #6'
@@ -623,6 +653,7 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰香港 [zhuhaiuk] HK - zhuhai.uk 02 | 1538ms'
   - '[A自家爬虫] 🇹🇼TW_2|3.7MB/s'
   - '[A自家爬虫] 🇹🇼台湾 [freeSub] A🟢🇹🇼res[🤖💬🎵🎞️]_dokng.com_afa9ea3b | 2725ms'
+  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
   - '[A自家爬虫] 🇭🇰香港 vless-2155457302'
   - '[A自家爬虫] 🇭🇰香港 vmess-2176193689'
   - '[A自家爬虫] 🇭🇰香港 shadowsocks-2212107387'
@@ -645,6 +676,9 @@ proxy-groups:
   - '[A自家爬虫] 🇹🇼TW-220.128.128.151-3942'
   - '[A自家爬虫] 🇹🇼TW-60.250.80.130-3981'
   - '[A自家爬虫] 🇹🇼TW-220.128.135.193-4000'
+  - '[A自家爬虫] 🇭🇰HK-103.24.95.119-0744'
+  - '[A自家爬虫] 🇭🇰HK-103.24.95.119-0745'
+  - '[A自家爬虫] 🇭🇰HK-207.46.147.148-1653'
 - name: 节点选择
   type: select
   proxies:
@@ -654,8 +688,6 @@ proxy-groups:
   - '[A自家爬虫] 美国5|@ripaojiedian'
   - '[A自家爬虫] 🇸🇬 新加坡|@ripaojiedian 2'
   - '[A自家爬虫] 新加坡2|@ripaojiedian'
-  - '[A自家爬虫] 🇺🇸US_252|13.8MB/s|M003-260806 [2d3c6b97d127]'
-  - '[A自家爬虫] 🇺🇸US_671|9.3MB/s|B006-260618 [6a16232b51da]'
   - '[A自家爬虫] 🇯🇵JP_60|647KB/s|A004-260618 [7164ca6b751c]'
   - '[A自家爬虫] 🇭🇰[www.v2nodes.com] ss-HK-1625...'
   - '[A自家爬虫] 🇯🇵[www.v2nodes.com] ss-JP-1625... #6'
@@ -691,6 +723,7 @@ proxy-groups:
   - '[A自家爬虫] 🇭🇰香港 [zhuhaiuk] HK - zhuhai.uk 02 | 1538ms'
   - '[A自家爬虫] 🇹🇼TW_2|3.7MB/s'
   - '[A自家爬虫] 🇹🇼台湾 [freeSub] A🟢🇹🇼res[🤖💬🎵🎞️]_dokng.com_afa9ea3b | 2725ms'
+  - '[A自家爬虫] 🇯🇵JP_1|4.5MB/s'
   - '[A自家爬虫] 🇭🇰香港 vless-2155457302'
   - '[A自家爬虫] 🇭🇰香港 vmess-2176193689'
   - '[A自家爬虫] 🇭🇰香港 shadowsocks-2212107387'
@@ -713,5 +746,8 @@ proxy-groups:
   - '[A自家爬虫] 🇹🇼TW-220.128.128.151-3942'
   - '[A自家爬虫] 🇹🇼TW-60.250.80.130-3981'
   - '[A自家爬虫] 🇹🇼TW-220.128.135.193-4000'
+  - '[A自家爬虫] 🇭🇰HK-103.24.95.119-0744'
+  - '[A自家爬虫] 🇭🇰HK-103.24.95.119-0745'
+  - '[A自家爬虫] 🇭🇰HK-207.46.147.148-1653'
 rules:
 - MATCH,节点选择
